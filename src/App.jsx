@@ -145,9 +145,19 @@ export default function App() {
         </div>
       </section>
       <section className="about wrap" id="sobre">
-        <Reveal className="about-grid">
-          <div className="about-brand"><img src="/orbit-symbol-purple.png" width="240" height="170" alt="Símbolo original da Orbit Web" /><span>Design, tecnologia e comunicação.</span></div>
-          <div className="about-copy"><p className="section-label">Sobre a Orbit Web</p><h2>Seu projeto acompanhado de perto.</h2><p>Sou Suyane Cardoso, desenvolvedora de sites e profissional de marketing digital. Criei a Orbit Web para unir desenvolvimento, design e estratégia digital, ajudando empresas e profissionais a construírem uma presença online que represente sua marca.</p><p>Você conversa diretamente comigo, da primeira ideia até a entrega. O atendimento é remoto para clientes de todo o Brasil, com propostas personalizadas para cada necessidade.</p><a className="inline-link" href={site.instagram} target="_blank" rel="noopener noreferrer">Conheça a Orbit no Instagram <Arrow /></a></div>
+        <Reveal className="about-grid founder-grid">
+          <figure className="founder-photo">
+            <img src="/founder/suyane-cardoso.webp" width="864" height="1536" loading="lazy" alt="Suyane Cardoso, fundadora da Orbit Web" />
+            <figcaption><strong>Suyane Cardoso</strong><span>Fundadora da Orbit Web</span></figcaption>
+          </figure>
+          <div className="about-copy">
+            <p className="section-label">Quem está por trás da Orbit Web</p>
+            <h2>Seu projeto acompanhado de perto.</h2>
+            <p className="founder-role">Desenvolvimento web e marketing digital</p>
+            <p>Sou Suyane Cardoso, fundadora da Orbit Web. Meu trabalho une desenvolvimento, design e estratégia digital para ajudar empresas e profissionais a construírem uma presença online que represente sua marca.</p>
+            <p>Você conversa diretamente comigo, da primeira ideia até a entrega. Atendo clientes de todo o Brasil, com propostas personalizadas para cada necessidade.</p>
+            <a className="inline-link" href={site.instagram} target="_blank" rel="noopener noreferrer">Conheça a Orbit no Instagram <Arrow /></a>
+          </div>
         </Reveal>
       </section>
       <section className="advantages wrap" aria-labelledby="advantages-heading">
