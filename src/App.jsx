@@ -125,14 +125,14 @@ export default function App() {
       </section>
       <section className="portfolio wrap" id="portfolio">
         <Reveal className="section-heading">
-          <div><p className="section-label">Portfólio</p><h2>Projetos que saíram do papel.</h2></div>
-          <p>Conheça trabalhos desenvolvidos para profissionais e empresas de diferentes segmentos.</p>
+          <div><p className="section-label">Portfólio</p><h2>Alguns dos nossos projetos.</h2></div>
+          <p>Uma seleção dos trabalhos que desenvolvemos para empresas e profissionais de diferentes segmentos.</p>
         </Reveal>
         <div className="filters" role="group" aria-label="Filtrar projetos">
-          {['Todos','Fitness','Comércio','Saúde'].map(f => <button key={f} aria-pressed={filter === f} onClick={() => { setFilter(f); setExpanded(false) }}>{f}{f === 'Todos' && <span>{projects.length}</span>}</button>)}
+          {['Todos','Fitness','Comércio','Saúde'].map(f => <button key={f} aria-pressed={filter === f} onClick={() => { setFilter(f); setExpanded(false) }}>{f}</button>)}
         </div>
         <div className="project-grid">{items.map(project => <ProjectCard project={project} key={project.id} />)}</div>
-        {filter === 'Todos' && projects.length > 6 && <div className="more-row"><button className="button-secondary" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? 'Mostrar menos projetos' : 'Ver todos os projetos'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button></div>}
+        {filter === 'Todos' && projects.length > 6 && <div className="more-row"><button className="button-secondary" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? 'Mostrar menos projetos' : 'Ver mais projetos'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button></div>}
         <a className="inline-link" href={wa} target="_blank" rel="noopener noreferrer">Quero um projeto para minha empresa <Arrow /></a>
       </section>
       <section className="services" id="servicos">
