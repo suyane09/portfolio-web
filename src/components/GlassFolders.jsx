@@ -73,8 +73,8 @@ function Folder({folder,index,open,onToggle,onSelect}) {
     document.addEventListener('pointerdown',outside)
     return ()=>{document.removeEventListener('keydown',key);document.removeEventListener('pointerdown',outside)}
   },[open,onToggle])
-  return <div ref={root} className="orbit-folder" data-open={open||undefined} data-entered={entered||undefined} data-position={index} style={{height:354*scale}}>
-    <div className="of-stage" style={{transform:'translateY('+82*scale+'px) scale('+scale+')'}}>
+  return <div ref={root} className="orbit-folder" data-open={open||undefined} data-entered={entered||undefined} data-position={index} style={{height:376*scale}}>
+    <div className="of-stage" style={{transform:'translateY('+104*scale+'px) scale('+scale+')'}}>
       <div className="of-shadow" aria-hidden="true"/>
       <div className="of-back" style={{clipPath:"path('"+backPath+"')"}} aria-hidden="true">
         <Marble art={arts[index]} seed={3+index*4} entered={entered}/>
@@ -82,7 +82,7 @@ function Folder({folder,index,open,onToggle,onSelect}) {
       </div>
       <svg className="of-back-rim" viewBox="0 0 340 272" aria-hidden="true"><path d={backPath}/></svg>
       <div className="of-files" id={'of-files-'+uid} aria-hidden={!open}>
-        {folder.items.map((item,i)=><button key={item.name} type="button" className="of-sheet" tabIndex={open ? 0 : -1} style={{'--depth':folder.items.length-1-i,'--slot':i-1,zIndex:i+1}} onClick={()=>onSelect(item)}>
+        {folder.items.map((item,i)=><button key={item.name} type="button" className="of-sheet" tabIndex={open ? 0 : -1} style={{'--depth':folder.items.length-1-i,'--slot':i-(folder.items.length-1)/2,zIndex:i+1}} onClick={()=>onSelect(item)}>
           <span className="of-sheet-head"><strong>{item.name}</strong><span>↗</span></span>
           <span className="of-lines" aria-hidden="true"><i/><i/><i/><i/></span>
         </button>)}
@@ -95,7 +95,12 @@ function Folder({folder,index,open,onToggle,onSelect}) {
           <path d={frontPath} stroke={'url(#of-rim-'+uid+')'}/>
         </svg>
         <button ref={toggle} type="button" className="of-hit" aria-label={(open?'Fechar ':'Abrir ')+folder.label+', '+folder.items.length+' itens'} aria-expanded={open} aria-controls={'of-files-'+uid} onClick={onToggle}>
-          <span className="of-label"><strong>{folder.label}</strong><span>{folder.items.length} itens</span></span>
+          <span className="of-label">
+            <strong>{folder.label}</strong>
+            <span className="of-count">{folder.items.length} itens</span>
+            <span className="of-summary">{folder.summary}</span>
+          </span>
+          <span className="of-cta" aria-hidden="true">{open?'Fechar pasta':'Explorar serviços'}</span>
           <span className="of-action" aria-hidden="true">{open?'−':'+'}</span>
         </button>
       </div>
@@ -107,15 +112,41 @@ export default function GlassFolders({services}){
   const [active,setActive]=useState(null)
   const [selected,setSelected]=useState(null)
   const dialog=useRef(null)
-  const social=services[3], marketing=services[4]
   const folders=[
-    {label:'Sites e sistemas',items:services.slice(0,3).map(s=>({name:s.title,title:s.title,detail:s.desc,includes:s.includes,service:s.title}))},
-    {label:'Social media',items:['Calendário editorial','Artes e Reels','Métricas e desempenho'].map((name,i)=>({name,title:social.includes[i],detail:social.desc,service:social.title}))},
-    {label:'Marketing digital',items:['Análise de perfil','Campanhas','Posicionamento'].map((name,i)=>({name,title:marketing.includes[i],detail:marketing.desc,service:marketing.title}))}
+    {
+      label:'Sites e sistemas',
+      summary:'Sites próprios, lojas virtuais e soluções sob medida.',
+      items:[
+        {...services[0],name:'Sites profissionais',title:'Sites profissionais',detail:'Um site próprio para divulgar sua empresa, apresentar seus serviços e facilitar o contato de novos clientes.',service:services[0].title,includes:['Layout personalizado e responsivo para celular e computador.','Botões de WhatsApp, formulários e informações de contato.','Configuração básica de SEO para facilitar a indexação no Google.','Possibilidade de domínio próprio conforme a disponibilidade.']},
+        {...services[1],name:'Lojas e catálogos',title:'Lojas e catálogos digitais',detail:'Apresente seus produtos em um catálogo ou loja com a identidade da sua marca e uma jornada de pedido adequada ao negócio.',service:services[1].title,includes:['Produtos organizados por categorias, com fotos, descrições e valores.','Opções de consulta e pedido conforme o projeto, inclusive pelo WhatsApp.','Integrações, pagamentos e demais recursos definidos na proposta.']},
+        {...services[2],name:'Sistemas sob medida',title:'Sistemas sob medida',detail:'Uma solução para organizar a operação do seu negócio, reduzir tarefas manuais e centralizar informações.',service:services[2].title,includes:['Mapeamento da rotina e das necessidades do negócio.','Painéis, controle de pedidos, agendamentos ou gestão, conforme o escopo.','Acesso, dados e funcionalidades combinados antes do desenvolvimento.']},
+        {name:'Prazos e pagamento',title:'Investimento, pagamento e entrega',detail:'Você recebe uma proposta personalizada antes de contratar, com tudo o que será desenvolvido e as condições do projeto.',service:'Desenvolvimento web',includes:['O valor e o prazo dependem da complexidade e das funcionalidades.','Normalmente, o pagamento é dividido em entrada e saldo na entrega.','Sites institucionais podem ter valor único de desenvolvimento, sem mensalidade obrigatória da Orbit.','Domínio, hospedagem, serviços de terceiros, suporte e manutenções são informados na proposta.']}
+      ]
+    },
+    {
+      label:'Social media',
+      summary:'Planejamento, conteúdo profissional e acompanhamento do Instagram.',
+      items:[
+        {name:'Planejamento editorial',title:'Planejamento editorial',detail:'O conteúdo nasce de uma análise da marca, do público e dos objetivos comerciais, evitando publicações sem estratégia.',service:'Gestão de redes sociais',includes:['Calendário com temas, formatos e frequência acordada.','Pautas e legendas alinhadas à identidade da empresa.','Conteúdo informativo, institucional, promocional e de relacionamento, conforme a estratégia.']},
+        {name:'Criação de conteúdo',title:'Artes, stories e edição de Reels',detail:'Produção de conteúdo visual com a identidade da marca, pensado para apresentar serviços e produtos com clareza.',service:'Gestão de redes sociais',includes:['Artes para feed, carrosséis e stories.','Edição de Reels a partir de materiais combinados com o cliente.','Legendas, chamadas para ação e formatos definidos no pacote.']},
+        {name:'Métricas e ajustes',title:'Acompanhamento de desempenho',detail:'A análise das métricas ajuda a orientar o conteúdo seguinte e entender quais formatos geram mais interesse.',service:'Gestão de redes sociais',includes:['Acompanhamento de alcance, interações e crescimento do perfil, quando os dados estiverem disponíveis.','Identificação dos conteúdos com melhor desempenho.','Ajustes de temas e formatos a partir dos indicadores.']},
+        {name:'Pacotes e rotina',title:'Como funciona o acompanhamento',detail:'A gestão pode ser contratada de forma independente do desenvolvimento de um site. O pacote é definido conforme as necessidades da empresa.',service:'Gestão de redes sociais',includes:['Quantidade de publicações, vídeos e stories definida na proposta.','Alinhamento da identidade, materiais, calendário e aprovações.','Entregas e acompanhamento conforme o período contratado.','Investimento informado antes da contratação, de acordo com o volume de conteúdo.']}
+      ]
+    },
+    {
+      label:'Marketing digital',
+      summary:'Posicionamento, campanhas e estratégias de divulgação.',
+      items:[
+        {name:'Diagnóstico e público',title:'Diagnóstico da presença digital',detail:'Entendemos como a marca se apresenta hoje, quem deseja alcançar e quais oportunidades podem ser trabalhadas.',service:'Marketing digital',includes:['Análise do perfil, público e concorrência.','Identificação de pontos fortes e oportunidades de melhoria.','Definição de prioridades e objetivos para orientar as ações.']},
+        {name:'Posicionamento',title:'Estratégia e posicionamento',detail:'Organizamos a comunicação para fortalecer a marca e apresentar seus diferenciais de maneira clara e consistente.',service:'Marketing digital',includes:['Direção de comunicação e proposta de valor.','Planejamento de temas e mensagens direcionadas ao público.','Estratégias para tornar o perfil, o site e os canais de contato mais coerentes.']},
+        {name:'Campanhas e conversão',title:'Campanhas e oportunidades comerciais',detail:'Planejamento de iniciativas de divulgação voltadas aos objetivos do negócio, como atrair interessados e facilitar a conversão.',service:'Marketing digital',includes:['Planejamento de campanhas, ofertas e ações sazonais.','Chamadas para ação e estratégias de comunicação direcionadas.','Acompanhamento dos indicadores e ajustes conforme os dados disponíveis.']},
+        {name:'Escopo e investimento',title:'Contratação e investimento',detail:'A estratégia é personalizada para o momento da empresa. Os canais, entregas, prazos e investimento são definidos antes de iniciar.',service:'Marketing digital',includes:['Você pode contratar o marketing separadamente ou combinar com social media e desenvolvimento web.','O orçamento considera as ações, os canais e o acompanhamento desejado.','Eventuais custos externos, como verba de anúncios, são especificados quando fizerem parte da proposta.','Os objetivos orientam o trabalho; resultados dependem do mercado, do público e da execução.']}
+      ]
+    }
   ]
   useEffect(()=>{if(selected&&dialog.current&&!dialog.current.open)dialog.current.showModal()},[selected])
   return <div className="orbit-folders">
-    <p className="of-instruction">Abra uma pasta e escolha o serviço que deseja conhecer.</p>
+    <p className="of-instruction">Abra uma pasta para consultar os serviços, as entregas e as condições de contratação.</p>
     <div className="of-grid">
       {folders.map((f,i)=><Folder key={f.label} folder={f} index={i} open={active===i} onToggle={()=>setActive(a=>a===i?null:i)} onSelect={setSelected}/>)}
     </div>
@@ -126,7 +157,7 @@ export default function GlassFolders({services}){
         <h3 id="of-dialog-title">{selected.title}</h3>
         <p>{selected.detail}</p>
         {selected.includes&&<ul>{selected.includes.map(item=><li key={item}>{item}</li>)}</ul>}
-        <a className="button-primary" href={whatsappLink('Olá! Gostaria de saber mais sobre '+selected.title.toLowerCase()+'.')} target="_blank" rel="noopener noreferrer">Solicitar informações ↗</a>
+        <a className="button-primary" href={whatsappLink('Olá! Vim pelo site da Orbit Web e gostaria de receber mais informações sobre '+selected.service.toLowerCase()+' ('+selected.name+').')} target="_blank" rel="noopener noreferrer">Solicitar informações ↗</a>
       </div>}
     </dialog>
   </div>
