@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { projects as originalProjects } from './data/projects'
 import { site, whatsappLink, whatsappMessages } from './config/site'
 import QuoteForm from './components/QuoteForm'
+import GlassFolders from './components/GlassFolders'
 
 const featured = {
   id: 'alisson-souza',
@@ -157,6 +158,7 @@ export default function App() {
             <div><p className="section-label">Serviços</p><h2>O que podemos desenvolver para você.</h2></div>
             <p>Desenvolvimento, gestão de redes sociais e estratégias de divulgação. Você pode contratar cada serviço separadamente ou combinar soluções.</p>
           </Reveal>
+          <GlassFolders services={services} />
           <div className="service-list">{services.map((service,i) => <Reveal key={service.title} className="service glass-service" delay={(i % 2) * 80}><div><h3>{service.title}</h3><p>{service.detail}</p></div><div className="service-content"><p>{service.desc}</p><ul className="service-includes">{service.includes.map(item => <li key={item}>{item}</li>)}</ul></div><a href={whatsappLink(`Olá! Gostaria de saber mais sobre ${service.title.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" aria-label={`Consultar ${service.title}`}><Arrow /></a></Reveal>)}</div>
         </div>
       </section>
