@@ -3,6 +3,7 @@ import { projects as originalProjects } from './data/projects'
 import { site, whatsappLink, whatsappMessages } from './config/site'
 import QuoteForm from './components/QuoteForm'
 import GlassFolders from './components/GlassFolders'
+import OrbitSculpture from './components/OrbitSculpture'
 
 const featured = {
   id: 'alisson-souza',
@@ -132,7 +133,7 @@ export default function App() {
           </div>
           <div className="orbit-sculpture" aria-hidden="true">
             <div className="orbit-sculpture-glow"></div>
-            <img src="/orbit-hero-sculpture.webp" width="1440" height="1080" alt="" fetchPriority="high" draggable="false" />
+            <OrbitSculpture />
           </div>
         </div>
         <div className="wrap orbit-project-strip">
