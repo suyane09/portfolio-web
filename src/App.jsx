@@ -23,13 +23,13 @@ const projects = [
   ...originalProjects.map(p => ({ ...p, category: p.id === 'beatriz-reis' ? 'Saúde' : 'Fitness' })),
 ]
 const marketingProjects = [
-  { title: 'Alisson Souza', category: 'Fitness · Personal trainer', theme: 'marketing-fitness', description: 'Conteúdo educativo para fortalecer o posicionamento profissional e apresentar a metodologia de treino com clareza.', deliverables: ['Planejamento editorial','Carrosséis e artes','Edição de Reels'], instagram: 'https://www.instagram.com/alissondesoouza/', images: [
-    {src:'/marketing/alisson-carrossel.webp', width:864, alt:'Capa do carrossel de seleção de exercícios de Alisson Souza'},
-    {src:'/marketing/alisson-educativo.webp', width:864, alt:'Arte educativa sobre glúteos e tríceps de Alisson Souza'},
+  { title: 'Alisson Souza', category: 'Fitness · Personal trainer', theme: 'marketing-fitness', description: 'Conteúdo educativo para fortalecer o posicionamento profissional e apresentar a metodologia de treino com clareza.', deliverables: ['Planejamento editorial','Stories e capas de Reels','Edição de vídeos'], instagram: 'https://www.instagram.com/alissondesoouza/', images: [
+    {src:'/marketing/alisson-story-novas-metas.webp', width:810, height:1440, alt:'Story de Alisson Souza: uma nova semana, novas metas'},
+    {src:'/marketing/alisson-capa-reel-descanso.webp', width:810, height:1440, alt:'Capa de Reel de Alisson Souza sobre descanso entre as séries'},
   ]},
   { title: 'Lumini Semijoias', category: 'Moda · Acessórios', theme: 'marketing-jewelry', description: 'Direção visual para valorizar as peças, apresentar coleções e criar campanhas sazonais com a identidade da marca.', deliverables: ['Conteúdo de produto','Artes para feed e stories','Campanhas sazonais'], instagram: 'https://www.instagram.com/luminii.semijoias/', images: [
-    {src:'/marketing/lumini-produto.webp', width:864, alt:'Conteúdo visual de anéis da Lumini Semijoias'},
-    {src:'/marketing/lumini-natal.webp', width:608, alt:'Arte de Natal para stories da Lumini Semijoias'},
+    {src:'/marketing/lumini-riviera-natal.webp', width:960, height:1440, alt:'Riviera vermelha da Lumini Semijoias em composição natalina'},
+    {src:'/marketing/lumini-conjunto-azul.webp', width:960, height:1200, alt:'Conjunto de semijoias azuis da Lumini em decoração de Natal'},
   ]},
 ]
 const services = [
@@ -170,7 +170,7 @@ export default function App() {
         <div className="marketing-grid">
           {marketingProjects.map((project,index) => <Reveal className="marketing-card" delay={index * 85} key={project.title}>
             <div className={'marketing-artwork '+project.theme}>
-              {project.images.map(image => <a key={image.src} href={image.src} target="_blank" rel="noopener noreferrer" aria-label={'Ampliar '+image.alt}><img src={image.src} width={image.width} height="1080" alt={image.alt} loading="lazy" /><span className="art-expand"><Arrow /></span></a>)}
+              {project.images.map(image => <a key={image.src} href={image.src} target="_blank" rel="noopener noreferrer" aria-label={'Ampliar '+image.alt}><img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" /><span className="art-expand"><Arrow /></span></a>)}
             </div>
             <div className="marketing-card-copy">
               <p className="marketing-category">{project.category}</p>
