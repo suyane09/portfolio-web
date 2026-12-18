@@ -54,21 +54,37 @@ function Arrow({ diagonal = true }) {
 function Brand() {
   return <a href="#inicio" className="brand" aria-label="Orbit Web, início"><img src="/orbit-symbol-purple.png" width="62" height="44" alt="" /><span>orbit<span className="brand-accent">web.</span></span></a>
 }
-function Reveal({ children, className = '' }) {
+function Reveal({ children, className = '', delay = 0, motion = 'up' }) {
   const ref = useRef(null)
   useEffect(() => {
     const el = ref.current
-    if (!el || !window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { el.classList.add('revealed'); io.disconnect() }
-    }, { threshold: .12 })
+    if (!el || !window.IntersectionObserver) return
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (preference.matches) return
+    const bounds = el.getBoundingClientRect()
+    if (bounds.top <= window.innerHeight && bounds.bottom >= 0) return
+    el.classList.add('reveal-pending')
+    const reveal = () => {
+      el.classList.remove('reveal-pending')
+      el.classList.add('revealed')
+      io.disconnect()
+    }
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) reveal()
+    }, { threshold: .06, rootMargin: '0px 0px -3% 0px' })
     io.observe(el)
-    return () => io.disconnect()
+    const onMotionChange = e => { if (e.matches) reveal() }
+    preference.addEventListener?.('change', onMotionChange)
+    return () => {
+      io.disconnect()
+      preference.removeEventListener?.('change', onMotionChange)
+      el.classList.remove('reveal-pending', 'revealed')
+    }
   }, [])
-  return <div ref={ref} className={`reveal ${className}`}>{children}</div>
+  return <div ref={ref} className={`reveal ${className}`} data-reveal={motion} style={{'--reveal-delay': `${delay}ms`}}>{children}</div>
 }
-function ProjectCard({ project }) {
-  return <Reveal className="project">
+function ProjectCard({ project, index = 0 }) {
+  return <Reveal className="project" delay={(index % 3) * 85}>
     <a href={project.url} className="project-link" target="_blank" rel="noopener noreferrer" aria-label={`Visitar site de ${project.title}`}>
       <div className="project-image"><img src={project.image} alt={`Captura real do site de ${project.title}`} loading="lazy" width="1400" height="960" /><span className="project-open"><Arrow /></span></div>
       <div className="project-info"><div><p>{project.type}</p><h3>{project.title}</h3></div><Arrow /></div>
@@ -131,7 +147,7 @@ export default function App() {
         <div className="filters" role="group" aria-label="Filtrar projetos">
           {['Todos','Fitness','Comércio','Saúde'].map(f => <button key={f} aria-pressed={filter === f} onClick={() => { setFilter(f); setExpanded(false) }}>{f}</button>)}
         </div>
-        <div className="project-grid">{items.map(project => <ProjectCard project={project} key={project.id} />)}</div>
+        <div className="project-grid">{items.map((project,index) => <ProjectCard project={project} index={index} key={project.id} />)}</div>
         {filter === 'Todos' && projects.length > 6 && <div className="more-row"><button className="button-secondary" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? 'Mostrar menos projetos' : 'Ver mais projetos'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button></div>}
         <a className="inline-link" href={wa} target="_blank" rel="noopener noreferrer">Quero um projeto para minha empresa <Arrow /></a>
       </section>
@@ -141,11 +157,11 @@ export default function App() {
             <div><p className="section-label">Serviços</p><h2>O que podemos desenvolver para você.</h2></div>
             <p>Desenvolvimento, gestão de redes sociais e estratégias de divulgação. Você pode contratar cada serviço separadamente ou combinar soluções.</p>
           </Reveal>
-          <div className="service-list">{services.map(service => <Reveal key={service.title} className="service"><div><h3>{service.title}</h3><p>{service.detail}</p></div><div className="service-content"><p>{service.desc}</p><ul className="service-includes">{service.includes.map(item => <li key={item}>{item}</li>)}</ul></div><a href={whatsappLink(`Olá! Gostaria de saber mais sobre ${service.title.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" aria-label={`Consultar ${service.title}`}><Arrow /></a></Reveal>)}</div>
+          <div className="service-list">{services.map((service,i) => <Reveal key={service.title} className="service glass-service" delay={(i % 2) * 80}><div><h3>{service.title}</h3><p>{service.detail}</p></div><div className="service-content"><p>{service.desc}</p><ul className="service-includes">{service.includes.map(item => <li key={item}>{item}</li>)}</ul></div><a href={whatsappLink(`Olá! Gostaria de saber mais sobre ${service.title.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" aria-label={`Consultar ${service.title}`}><Arrow /></a></Reveal>)}</div>
         </div>
       </section>
       <section className="about wrap" id="sobre">
-        <Reveal className="about-grid founder-grid">
+        <Reveal className="about-grid founder-grid" motion="soft">
           <figure className="founder-photo">
             <img src="/founder/suyane-cardoso.webp" width="864" height="1536" loading="lazy" alt="Suyane Cardoso, fundadora da Orbit Web" />
             <figcaption><strong>Suyane Cardoso</strong><span>Fundadora da Orbit Web</span></figcaption>
@@ -162,18 +178,18 @@ export default function App() {
       </section>
       <section className="advantages wrap" aria-labelledby="advantages-heading">
         <Reveal className="section-heading"><div><p className="section-label">Por que escolher a Orbit</p><h2 id="advantages-heading">Soluções feitas para o seu negócio.</h2></div></Reveal>
-        <div className="advantages-grid">{advantages.map(([title,desc]) => <Reveal className="advantage" key={title}><h3>{title}</h3><p>{desc}</p></Reveal>)}</div>
+        <div className="advantages-grid">{advantages.map(([title,desc],i) => <Reveal className="advantage glass-card" key={title} delay={i * 85}><h3>{title}</h3><p>{desc}</p></Reveal>)}</div>
       </section>
       <section className="process wrap" id="processo">
         <Reveal className="section-heading"><div><p className="section-label">Como funciona</p><h2>Como trabalhamos.</h2></div></Reveal>
-        <div className="steps">{steps.map(([title,desc],i) => <Reveal className="step" key={title}><b>0{i+1}</b><h3>{title}</h3><p>{desc}</p></Reveal>)}</div>
+        <div className="steps">{steps.map(([title,desc],i) => <Reveal className="step glass-card" key={title} delay={i * 70}><b>0{i+1}</b><h3>{title}</h3><p>{desc}</p></Reveal>)}</div>
       </section>
       <section className="faq wrap" id="duvidas">
         <Reveal className="section-heading"><div><p className="section-label">Dúvidas frequentes</p><h2>O que você precisa saber.</h2></div><p>Informações para ajudar você a escolher o serviço ideal e iniciar seu projeto com clareza.</p></Reveal>
-        <div className="faq-list">{questions.map(([question,answer]) => <details key={question}><summary>{question}<span aria-hidden="true"></span></summary><p>{answer}</p></details>)}</div>
+        <Reveal className="faq-list" motion="soft">{questions.map(([question,answer]) => <details key={question}><summary>{question}<span aria-hidden="true"></span></summary><p>{answer}</p></details>)}</Reveal>
       </section>
       <section className="contact" id="contato"><div className="wrap">
-        <Reveal className="contact-grid">
+        <Reveal className="contact-grid glass-contact" motion="soft">
           <div><p className="section-label">Vamos trabalhar juntos?</p><h2>Vamos construir o próximo passo da sua marca.</h2></div>
           <div className="contact-copy"><p>Me conte um pouco sobre o seu negócio e receba uma proposta personalizada.</p><a className="button-primary" href={wa} target="_blank" rel="noopener noreferrer">Conversar no WhatsApp <Arrow /></a><button className="inline-link" onClick={() => setQuote(!quote)} aria-expanded={quote} aria-controls="quote-form">{quote ? 'Fechar formulário −' : 'Prefiro preencher um formulário +'}</button></div>
         </Reveal>
