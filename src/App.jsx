@@ -22,15 +22,31 @@ const projects = [
   ...originalProjects.map(p => ({ ...p, category: p.id === 'beatriz-reis' ? 'Saúde' : 'Fitness' })),
 ]
 const services = [
-  { title: 'Sites e páginas profissionais', desc: 'Apresente sua marca, serviços e resultados em um site exclusivo, rápido e adaptado ao celular.', detail: 'Institucionais, landing pages e links na bio' },
-  { title: 'Lojas e catálogos digitais', desc: 'Mostre seus produtos, facilite a escolha e crie um caminho direto até o pedido.', detail: 'Catálogos, lojas virtuais e cardápios' },
-  { title: 'Sistemas sob medida', desc: 'Organize a rotina do seu negócio com ferramentas pensadas para os seus processos.', detail: 'Gestão, pedidos e agendamentos' },
-  { title: 'Marketing digital', desc: 'Planejamento de conteúdo e identidade visual para construir uma presença mais consistente nas redes sociais.', detail: 'Social media, artes, Reels e estratégia' },
+  { title: 'Sites profissionais', desc: 'Apresente sua empresa com credibilidade e transforme visitas em oportunidades de contato.', detail: 'Institucionais, landing pages e links na bio', includes: ['Design personalizado e responsivo', 'WhatsApp e formulários de contato', 'SEO básico para facilitar a indexação no Google'] },
+  { title: 'Lojas e catálogos digitais', desc: 'Organize seus produtos e serviços em uma vitrine própria, com uma experiência de compra mais simples.', detail: 'Lojas virtuais, catálogos e cardápios', includes: ['Produtos organizados por categorias', 'Jornada de pedido adaptada ao negócio', 'Integrações conforme a necessidade'] },
+  { title: 'Sistemas sob medida', desc: 'Centralize informações e facilite tarefas do dia a dia com uma solução desenvolvida para sua operação.', detail: 'Gestão, pedidos e agendamentos', includes: ['Mapeamento dos processos', 'Painéis e funcionalidades personalizadas', 'Acesso e organização de dados conforme o projeto'] },
+  { title: 'Gestão de redes sociais', desc: 'Cuide da presença da sua marca no Instagram com conteúdos relevantes, consistência e identidade profissional.', detail: 'Social media e produção de conteúdo', includes: ['Calendário editorial e legendas', 'Artes, stories, carrosséis e edição de Reels', 'Acompanhamento de métricas e desempenho'] },
+  { title: 'Marketing digital', desc: 'Defina como sua marca pode se posicionar, alcançar o público certo e gerar mais oportunidades comerciais.', detail: 'Estratégia, posicionamento e campanhas', includes: ['Análise do perfil, público e concorrência', 'Planejamento de campanhas e divulgação', 'Estratégias de comunicação e conversão'] },
+]
+const advantages = [
+  ['Identidade própria', 'Cada projeto é pensado para o seu negócio, sem depender de um modelo genérico.'],
+  ['Foco no cliente', 'Sites e conteúdos organizados para apresentar seu trabalho e facilitar o primeiro contato.'],
+  ['Atendimento direto', 'Você acompanha o desenvolvimento, aprova as etapas e conversa diretamente comigo.'],
+]
+const questions = [
+  ['Quanto custa um site?', 'O orçamento depende das páginas, funcionalidades, integrações e identidade visual do projeto. A proposta apresenta o valor e o que está incluído antes da contratação.'],
+  ['Preciso pagar mensalidade pelo site?', 'Sites institucionais podem ser contratados por um valor único de desenvolvimento. Domínio, hospedagem, serviços de terceiros e futuras manutenções, quando necessários, são informados separadamente na proposta.'],
+  ['Como funciona o pagamento?', 'As condições são combinadas na proposta. Em projetos de desenvolvimento, normalmente trabalhamos com uma entrada para iniciar e o saldo na entrega.'],
+  ['Posso contratar apenas o marketing ou a gestão do Instagram?', 'Sim. Você pode contratar a gestão de redes sociais ou o planejamento de marketing mesmo que seu negócio já tenha um site. A frequência de publicações e as entregas são definidas no pacote mensal ou pontual.'],
+  ['Qual é o prazo de entrega?', 'O prazo é informado na proposta e varia conforme a complexidade do projeto, o envio dos materiais e as aprovações.'],
+  ['O site funciona em celulares e pode ter domínio próprio?', 'Sim. Os projetos web são desenvolvidos para diferentes tamanhos de tela. Também podemos configurar um domínio próprio, conforme a disponibilidade e as condições definidas no orçamento.'],
+  ['Posso solicitar alterações depois da entrega?', 'Sim. O suporte, as manutenções incluídas e eventuais serviços adicionais são definidos na proposta de cada projeto.'],
 ]
 const steps = [
-  ['Briefing', 'Entendo sua marca, seus objetivos e o que você precisa para o projeto.'],
-  ['Criação', 'Desenvolvo a solução com a sua identidade e compartilho uma prévia para aprovação.'],
-  ['Entrega e suporte', 'Reviso o resultado no celular e computador, publico e oriento você no uso.'],
+  ['Diagnóstico', 'Entendo sua marca, seu público, suas necessidades e os objetivos que deseja alcançar.'],
+  ['Proposta', 'Você recebe o escopo, o prazo, o investimento e as condições de contratação.'],
+  ['Criação e aprovação', 'Desenvolvo o projeto ou o planejamento de conteúdo e compartilho as etapas para sua aprovação.'],
+  ['Entrega e acompanhamento', 'No desenvolvimento, reviso e publico o projeto. No marketing, acompanho as entregas e os indicadores conforme o serviço contratado.'],
 ]
 function Arrow({ diagonal = true }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={diagonal ? 'M6 18 18 6M6 6h12v12' : 'M3 12h17m-7-7 7 7-7 7'} /></svg>
@@ -78,7 +94,7 @@ export default function App() {
       <div className="wrap header-inner">
         <Brand />
         <nav id="mobile-links" className={menu ? 'navigation open' : 'navigation'} aria-label="Menu principal">
-          {[['#portfolio','Portfólio'],['#servicos','Serviços'],['#sobre','Sobre']].map(([href,label]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>)}
+          {[['#portfolio','Portfólio'],['#servicos','Serviços'],['#sobre','Sobre'],['#duvidas','Dúvidas']].map(([href,label]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>)}
           <a className="nav-contact" href="#contato" onClick={() => setMenu(false)}>Pedir orçamento <Arrow /></a>
         </nav>
         <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="mobile-links">{menu ? 'Fechar −' : 'Menu +'}</button>
@@ -87,9 +103,9 @@ export default function App() {
     <main id="conteudo">
       <section className="hero wrap" id="inicio">
         <div className="hero-copy">
-          <p className="section-label">Estúdio digital · Alagoas, Brasil</p>
+          <p className="section-label">Tecnologia e marketing digital · Alagoas, Brasil</p>
           <h1>Seu negócio merece uma presença <em>à altura.</em></h1>
-          <p className="hero-lead">Desenvolvimento de sites, sistemas e marketing digital para marcas que querem se destacar e conquistar novos clientes.</p>
+          <p className="hero-lead">Desenvolvemos sites, sistemas e estratégias de marketing digital para empresas e profissionais que querem fortalecer sua marca e conquistar novos clientes.</p>
           <div className="hero-actions">
             <a className="button-primary" href={wa} target="_blank" rel="noopener noreferrer">Vamos conversar <Arrow /></a>
             <a className="button-secondary" href="#portfolio">Conheça nossos projetos <Arrow diagonal={false} /></a>
@@ -123,20 +139,28 @@ export default function App() {
         <div className="wrap">
           <Reveal className="section-heading">
             <div><p className="section-label">Serviços</p><h2>O que podemos desenvolver para você.</h2></div>
-            <p>Da criação do seu site à estratégia para o Instagram, soluções alinhadas à realidade do seu negócio.</p>
+            <p>Desenvolvimento, gestão de redes sociais e estratégias de divulgação. Você pode contratar cada serviço separadamente ou combinar soluções.</p>
           </Reveal>
-          <div className="service-list">{services.map(service => <Reveal key={service.title} className="service"><div><h3>{service.title}</h3><p>{service.detail}</p></div><p>{service.desc}</p><a href={whatsappLink(`Olá! Gostaria de saber mais sobre ${service.title.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" aria-label={`Consultar ${service.title}`}><Arrow /></a></Reveal>)}</div>
+          <div className="service-list">{services.map(service => <Reveal key={service.title} className="service"><div><h3>{service.title}</h3><p>{service.detail}</p></div><div className="service-content"><p>{service.desc}</p><ul className="service-includes">{service.includes.map(item => <li key={item}>{item}</li>)}</ul></div><a href={whatsappLink(`Olá! Gostaria de saber mais sobre ${service.title.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" aria-label={`Consultar ${service.title}`}><Arrow /></a></Reveal>)}</div>
         </div>
       </section>
       <section className="about wrap" id="sobre">
         <Reveal className="about-grid">
           <div className="about-brand"><img src="/orbit-symbol-purple.png" width="240" height="170" alt="Símbolo original da Orbit Web" /><span>Design, tecnologia e comunicação.</span></div>
-          <div className="about-copy"><p className="section-label">Sobre a Orbit Web</p><h2>Seu projeto acompanhado de perto.</h2><p>Sou Suyane Cardoso, desenvolvedora de sites e profissional de marketing digital. Criei a Orbit Web para ajudar negócios a terem uma presença online profissional, com soluções que respeitam a identidade de cada marca.</p><p>Você conversa diretamente comigo, da primeira ideia até a entrega. Sem complicação, sem projetos genéricos.</p><a className="inline-link" href={site.instagram} target="_blank" rel="noopener noreferrer">Conheça a Orbit no Instagram <Arrow /></a></div>
+          <div className="about-copy"><p className="section-label">Sobre a Orbit Web</p><h2>Seu projeto acompanhado de perto.</h2><p>Sou Suyane Cardoso, desenvolvedora de sites e profissional de marketing digital. Criei a Orbit Web para unir desenvolvimento, design e estratégia digital, ajudando empresas e profissionais a construírem uma presença online que represente sua marca.</p><p>Você conversa diretamente comigo, da primeira ideia até a entrega. O atendimento é remoto para clientes de todo o Brasil, com propostas personalizadas para cada necessidade.</p><a className="inline-link" href={site.instagram} target="_blank" rel="noopener noreferrer">Conheça a Orbit no Instagram <Arrow /></a></div>
         </Reveal>
       </section>
+      <section className="advantages wrap" aria-labelledby="advantages-heading">
+        <Reveal className="section-heading"><div><p className="section-label">Por que escolher a Orbit</p><h2 id="advantages-heading">Soluções feitas para o seu negócio.</h2></div></Reveal>
+        <div className="advantages-grid">{advantages.map(([title,desc]) => <Reveal className="advantage" key={title}><h3>{title}</h3><p>{desc}</p></Reveal>)}</div>
+      </section>
       <section className="process wrap" id="processo">
-        <Reveal className="section-heading"><div><p className="section-label">Como funciona</p><h2>Da conversa à entrega.</h2></div></Reveal>
+        <Reveal className="section-heading"><div><p className="section-label">Como funciona</p><h2>Como trabalhamos.</h2></div></Reveal>
         <div className="steps">{steps.map(([title,desc],i) => <Reveal className="step" key={title}><b>0{i+1}</b><h3>{title}</h3><p>{desc}</p></Reveal>)}</div>
+      </section>
+      <section className="faq wrap" id="duvidas">
+        <Reveal className="section-heading"><div><p className="section-label">Dúvidas frequentes</p><h2>O que você precisa saber.</h2></div><p>Informações para ajudar você a escolher o serviço ideal e iniciar seu projeto com clareza.</p></Reveal>
+        <div className="faq-list">{questions.map(([question,answer]) => <details key={question}><summary>{question}<span aria-hidden="true"></span></summary><p>{answer}</p></details>)}</div>
       </section>
       <section className="contact" id="contato"><div className="wrap">
         <Reveal className="contact-grid">
