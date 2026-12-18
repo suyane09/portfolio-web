@@ -82,3 +82,158 @@
 @media(max-width:800px){.service.glass-service{padding:22px 20px}.hero-caption{padding:14px 7px 6px}.glass-contact{padding:26px}.glass-card{padding:20px}}
 @media(max-width:560px){.hero-project{padding:7px;border-radius:11px}.hero-caption{padding:12px 7px 5px}.hero-preview{border-radius:6px}.service.glass-service{padding:20px 17px;gap:12px 13px;border-radius:11px}.service.glass-service>a{width:41px;height:41px}.glass-card{padding:22px}.advantages-grid,.steps{gap:14px}.glass-contact{gap:24px;padding:21px 17px;border-radius:12px}.contact h2{font-size:clamp(34px,10vw,46px)}.reveal[data-reveal="up"].reveal-pending{transform:translate3d(0,17px,0)}}
 @media(prefers-reduced-motion:reduce){.reveal.reveal-pending,.reveal.revealed{opacity:1!important;transform:none!important}}
+
+
+/* Vidro flutuante inspirado no acabamento do portfólio de arquitetura.
+   Adaptado à paleta da Orbit: branco fosco, grafite e reflexos lilás. */
+:root {
+  --frost-border: rgba(255,255,255,.74);
+  --frost-shadow: 0 12px 36px rgba(38,27,62,.11), inset 0 1px 0 rgba(255,255,255,.78);
+}
+.header {
+  top: 10px;
+  margin-top: 10px;
+  background: transparent;
+  border: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.header-inner {
+  height: 72px;
+  padding: 6px 10px 6px 17px;
+  gap: clamp(12px,2vw,30px);
+  border: 1px solid rgba(170,153,197,.38);
+  border-radius: 999px;
+  background: linear-gradient(130deg,rgba(255,255,255,.48),rgba(245,240,253,.24)),rgba(250,249,246,.72);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: var(--frost-shadow);
+}
+.nav-contact {
+  border-radius: 999px;
+  border-color: rgba(120,92,173,.38);
+  background: rgba(255,255,255,.50);
+}
+.menu-toggle { border-radius: 999px; background: rgba(255,255,255,.5); }
+html { scroll-padding-top: 100px; }
+
+.hero-project {
+  background: linear-gradient(140deg,rgba(255,255,255,.74),rgba(231,222,247,.24)),rgba(255,255,255,.43);
+  border-color: rgba(170,153,197,.38);
+  box-shadow: 0 20px 55px rgba(45,33,68,.09),inset 0 1px 0 rgba(255,255,255,.89);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+}
+.hero-caption {
+  position: relative;
+  z-index: 2;
+  margin: -12px 7px 0;
+  padding: 13px 14px 12px;
+  border: 1px solid rgba(255,255,255,.78);
+  border-radius: 11px;
+  background: rgba(250,249,246,.88);
+  box-shadow: 0 6px 20px rgba(45,33,68,.075);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+}
+
+.project-link {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 7px;
+  border: 1px solid rgba(174,159,198,.42);
+  border-radius: 15px;
+  background: linear-gradient(140deg,rgba(255,255,255,.67),rgba(237,231,248,.24));
+  box-shadow: 0 7px 23px rgba(44,32,73,.055),inset 0 1px 0 rgba(255,255,255,.85);
+  transition: border-color .25s ease,box-shadow .25s ease;
+}
+.project-image { border-radius: 9px; }
+.project-info {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  margin: -25px 6px 0;
+  padding: 11px 12px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(236,225,255,.28);
+  background: linear-gradient(135deg,rgba(255,255,255,.09),rgba(111,74,184,.09)),rgba(30,25,40,.91);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 7px 19px rgba(28,20,44,.16),inset 0 1px 0 rgba(255,255,255,.09);
+}
+.project-info > div { min-width: 0; }
+.project-info h3 { color: #fff; font-size: clamp(19px,1.95vw,27px); overflow-wrap: anywhere; }
+.project-info p { color: #e0d9ef; font-size: 11px; }
+.project-info > svg { color: #d5c3ff; }
+.project-link:hover .project-info > svg { color: #fff; }
+.project-open {
+  top: 9px; bottom: auto;
+  background: rgba(250,249,246,.76);
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  box-shadow: 0 4px 14px #0002;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+@media (hover:hover) and (pointer:fine) {
+  .project-link:hover {
+    border-color: rgba(103,64,204,.40);
+    box-shadow: 0 14px 32px rgba(49,32,86,.12),inset 0 1px 0 rgba(255,255,255,.85);
+  }
+}
+.service.glass-service {
+  border-color: rgba(232,217,255,.23);
+  background: linear-gradient(138deg,rgba(255,255,255,.075),rgba(194,168,255,.025)),rgba(42,35,59,.54);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(130%);
+  box-shadow: 0 9px 26px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.service.glass-service:hover {
+  background: linear-gradient(138deg,rgba(255,255,255,.10),rgba(194,168,255,.035)),rgba(42,35,59,.58);
+}
+.glass-card {
+  background: linear-gradient(135deg,rgba(255,255,255,.82),rgba(239,232,249,.26)),rgba(255,255,255,.37);
+  border-color: rgba(170,153,197,.39);
+  -webkit-backdrop-filter: blur(16px) saturate(128%);
+  backdrop-filter: blur(16px) saturate(128%);
+}
+.glass-contact, .quote-panel .form {
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(255,255,255,.78);
+  box-shadow: var(--frost-shadow);
+}
+@media (max-width: 760px) {
+  .header-inner { height: 65px; padding: 5px 7px 5px 11px; }
+  .menu-toggle { display: block; font-size: 13px; }
+  .navigation { display: none; }
+  .navigation.open {
+    display: flex;
+    position: absolute;
+    top: calc(100% + 9px);
+    left: 0; right: 0;
+    padding: 19px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    font-size: 16px;
+    border-radius: 17px;
+    border: 1px solid rgba(170,153,197,.38);
+    background: rgba(250,249,246,.98);
+    box-shadow: 0 14px 30px rgba(38,27,62,.13);
+  }
+  .navigation .nav-contact { justify-content: space-between; font-size: 14px; }
+  html { scroll-padding-top: 88px; }
+}
+@media (max-width: 560px) {
+  .header { top: 7px; margin-top: 7px; }
+  .header-inner { width: calc(100% - 24px); height: 60px; gap: 8px; }
+  .header-inner .brand { font-size: 24px; }
+  .header-inner .brand img { width: 39px; height: 36px; }
+  .hero-caption { margin: -8px 3px 0; padding: 10px 9px; }
+  .project-link { padding: 6px; }
+  .project-info { margin: -18px 4px 0; padding: 10px 11px; }
+  .project-info h3 { font-size: 22px; }
+}
