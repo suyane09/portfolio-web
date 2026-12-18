@@ -312,8 +312,8 @@ html { scroll-padding-top: 100px; }
   position:absolute; inset:0; width:100%; height:100%;
   display:block; opacity:0; transition:opacity .35s; pointer-events:none;
 }
-.orbit-scene[data-renderer="3d"] canvas {opacity:1}
-.orbit-scene[data-renderer="3d"] .orbit-scene-fallback {opacity:0}
+.orbit-scene[data-renderer="3d"] canvas[data-orbit-gpu],.orbit-scene[data-renderer="software-3d"] canvas[data-orbit-cpu] {opacity:1}
+.orbit-scene[data-renderer] .orbit-scene-fallback {opacity:0}
 .orbit-scene-fallback {
   position:absolute; width:67%; aspect-ratio:1; opacity:1;
   transition:opacity .35s; pointer-events:none;
@@ -388,3 +388,4 @@ html { scroll-padding-top: 100px; }
 }
 @media(max-width:365px) { .orbit-home-actions{gap:12px;flex-wrap:wrap} }
 @media(prefers-reduced-motion:reduce) { .orbit-scene canvas,.orbit-scene-fallback {transition:none} }
+

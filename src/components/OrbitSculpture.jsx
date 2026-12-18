@@ -65,8 +65,7 @@ function center(t) {
   const radius = 1.18 + .54 * Math.cos(t)
   return [radius * Math.cos(2*t), radius * Math.sin(2*t), .54 * Math.sin(t)]
 }
-function sculptureMesh() {
-  const rings = 160, sides = 36
+function sculptureMesh(rings = 160, sides = 36) {
   const vertices = [], indices = []
   const point = (t,a) => {
     const c=center(t)
@@ -96,9 +95,117 @@ function sculptureMesh() {
   return {vertices:new Float32Array(vertices),indices:new Uint16Array(indices)}
 }
 
-export function startOrbit(canvas, scene) {
+// Software rasterizer for browsers without WebGL. It uses the same mesh,
+// perspective and directional lighting, not a flat image or CSS imitation.
+function startSoftwareOrbit(canvas,scene) {
+  const ctx=canvas?.getContext('2d',{alpha:true})
+  if(!ctx) return ()=>{}
+  const small=window.matchMedia('(max-width: 600px)').matches
+  const rings=small?92:128,sides=small?26:32
+  const {vertices}=sculptureMesh(rings,sides)
+  const count=vertices.length/6
+  const screen=new Float32Array(count*6)
+  const faces=[]
+  for(let i=0;i<rings;i++)for(let j=0;j<sides;j++){
+    const a=i*(sides+1)+j
+    faces.push({a,b:a+sides+1,c:a+sides+2,d:a+1,z:0})
+  }
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
+  const light=normalize([-.6,.8,1]),bounce=normalize([.85,-.3,.5])
+  const softbox=normalize([-.48,.82,.75]),sidebox=normalize([.9,.36,.2]),bottom=normalize([-.4,-.7,.65])
+  const dot=(x,y,z,l)=>Math.max(0,x*l[0]+y*l[1]+z*l[2])
+  const byte=n=>Math.min(255,Math.max(0,Math.round(255*n)))
+  let raf=0,last=0,elapsed=0,visible=true,disposed=false,tx=0,ty=0,px=0,py=0
+  function draw(now){
+    raf=0
+    if(disposed||!visible||document.hidden)return
+    if(last&&now-last<40&&!reduced.matches){raf=requestAnimationFrame(draw);return}
+    if(last&&!reduced.matches)elapsed+=Math.min((now-last)/1000,.09)
+    last=now
+    px+=(tx-px)*.115;py+=(ty-py)*.115
+    const rect=scene.getBoundingClientRect()
+    if(rect.width<1||rect.height<1)return
+    const dpr=Math.min(window.devicePixelRatio||1,1.55)
+    const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr)
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+    const t=reduced.matches?0:elapsed
+    const x=.62+.19*Math.sin(t*.37)+(reduced.matches?0:py*.23)
+    const y=.22+t*.16+(reduced.matches?0:px*.38)
+    const z=-.49+.09*Math.sin(t*.29)
+    const cx=Math.cos(x),sx=Math.sin(x),cy=Math.cos(y),sy=Math.sin(y),cz=Math.cos(z),sz=Math.sin(z)
+    const aspect=w/h,fit=3.30*Math.min(1,aspect/1.22)
+    const floating=.07*Math.sin(t*.82)
+    // Rotate all positions and normals once per frame, then project in perspective.
+    for(let i=0;i<count;i++){
+      const k=i*6
+      for(let n=0;n<2;n++){
+        const o=k+n*3
+        const vx=vertices[o],vy=vertices[o+1],vz=vertices[o+2]
+        const xx=cy*vx+sy*vz,zz=-sy*vx+cy*vz
+        const yy=cx*vy-sx*zz,pz=sx*vy+cx*zz
+        const rx=cz*xx-sz*yy,ry=sz*xx+cz*yy
+        if(n===0){
+          const scale=fit*h*.5/(6.6-pz)
+          screen[o]=w*.5+rx*scale;screen[o+1]=h*.5-(ry+floating)*scale;screen[o+2]=pz
+        }else{screen[o]=rx;screen[o+1]=ry;screen[o+2]=pz}
+      }
+    }
+    for(const f of faces){
+      const a=f.a*6,b=f.b*6,c=f.c*6,d=f.d*6
+      f.z=(screen[a+2]+screen[b+2]+screen[c+2]+screen[d+2])*.25
+    }
+    faces.sort((a,b)=>a.z-b.z)
+    ctx.clearRect(0,0,w,h)
+    ctx.lineWidth=.65*dpr
+    ctx.lineJoin='round'
+    for(const f of faces){
+      const a=f.a*6,b=f.b*6,c=f.c*6,d=f.d*6
+      let nx=screen[a+3]+screen[b+3]+screen[c+3]+screen[d+3],
+        ny=screen[a+4]+screen[b+4]+screen[c+4]+screen[d+4],
+        nz=screen[a+5]+screen[b+5]+screen[c+5]+screen[d+5]
+      const len=Math.hypot(nx,ny,nz)||1;nx/=len;ny/=len;nz/=len
+      const mx=(screen[a]+screen[b]+screen[c]+screen[d])*.25
+      const my=(screen[a+1]+screen[b+1]+screen[c+1]+screen[d+1])*.25
+      const invScale=(6.6-f.z)/(fit*h*.5)
+      let vx=-(mx-w*.5)*invScale,vy=(my-h*.5)*invScale,vz=6.6-f.z
+      const vl=Math.hypot(vx,vy,vz);vx/=vl;vy/=vl;vz/=vl
+      const ndv=nx*vx+ny*vy+nz*vz
+      if(ndv<-.08)continue
+      const rx=2*ndv*nx-vx,ry=2*ndv*ny-vy,rz=2*ndv*nz-vz
+      const diff=dot(nx,ny,nz,light),bce=dot(nx,ny,nz,bounce)
+      const rim=Math.pow(1-Math.max(0,ndv),3)
+      const top=Math.pow(dot(rx,ry,rz,softbox),12)*.78
+      const strip=Math.pow(dot(rx,ry,rz,sidebox),30)*.78
+      const lower=Math.pow(dot(rx,ry,rz,bottom),10)*.67
+      const u=Math.min(1,Math.max(0,(ry+.35)/1.29)),upper=u*u*(3-2*u)
+      const red=byte(.095+.295*diff+.08*bce+.065*upper+.65*top+.46*strip+.18*lower+.20*rim)
+      const green=byte(.034+.136*diff+.025*bce+.045*upper+.59*top+.33*strip+.10*lower+.13*rim)
+      const blue=byte(.24+.55*diff+.25*bce+.12*upper+.82*top+.9*strip+.37*lower+.35*rim)
+      ctx.fillStyle=ctx.strokeStyle='rgb('+red+','+green+','+blue+')'
+      ctx.beginPath();ctx.moveTo(screen[a],screen[a+1]);ctx.lineTo(screen[b],screen[b+1]);ctx.lineTo(screen[c],screen[c+1]);ctx.lineTo(screen[d],screen[d+1]);ctx.closePath();ctx.fill();ctx.stroke()
+    }
+    scene.dataset.renderer='software-3d'
+    if(!reduced.matches)raf=requestAnimationFrame(draw)
+  }
+  const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0;last=0}
+  const schedule=()=>{if(!disposed&&visible&&!document.hidden&&!raf){last=0;raf=requestAnimationFrame(draw)}}
+  const resize=new ResizeObserver(schedule);resize.observe(scene)
+  const intersection=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;visible?schedule():stop()},{rootMargin:'80px'})
+  intersection.observe(scene)
+  const onVisibility=()=>document.hidden?stop():schedule()
+  const onMotion=()=>{stop();schedule()}
+  const onPointer=e=>{if(e.pointerType!=='mouse'||reduced.matches)return;const r=scene.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1}
+  const leave=()=>{tx=0;ty=0}
+  document.addEventListener('visibilitychange',onVisibility)
+  reduced.addEventListener('change',onMotion)
+  scene.addEventListener('pointermove',onPointer);scene.addEventListener('pointerleave',leave)
+  schedule()
+  return()=>{disposed=true;stop();resize.disconnect();intersection.disconnect();document.removeEventListener('visibilitychange',onVisibility);reduced.removeEventListener('change',onMotion);scene.removeEventListener('pointermove',onPointer);scene.removeEventListener('pointerleave',leave);delete scene.dataset.renderer}
+}
+
+export function startOrbit(canvas, scene, fallbackCanvas) {
   const gl=canvas.getContext('webgl',{alpha:true,antialias:true,depth:true, powerPreference:'low-power',failIfMajorPerformanceCaveat:false})
-  if(!gl) return ()=>{}
+  if(!gl) return startSoftwareOrbit(fallbackCanvas,scene)
   function shader(type,src) {
     const s=gl.createShader(type)
     gl.shaderSource(s,src); gl.compileShader(s)
@@ -149,7 +256,7 @@ export function startOrbit(canvas, scene) {
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
       gl.viewport(0,0,w,h)
       const aspect=w/h
-      const fit=3.05*Math.min(1,aspect/1.18)
+      const fit=3.30*Math.min(1,aspect/1.22)
       gl.uniform2f(scale,fit/aspect,fit)
       const t=reduced.matches?0:elapsed
       gl.uniform3f(rotation,.62+.19*Math.sin(t*.37)+(reduced.matches?0:py*.23),.22+t*.16+(reduced.matches?0:px*.38),-.49+.09*Math.sin(t*.29))
@@ -203,22 +310,23 @@ export function startOrbit(canvas, scene) {
     if(program)gl.deleteProgram(program)
     if(vertex)gl.deleteShader(vertex)
     if(fragment)gl.deleteShader(fragment)
-    return ()=>{}
+    return startSoftwareOrbit(fallbackCanvas,scene)
   }
 }
 
 export default function OrbitSculpture(){
-  const canvas=useRef(null),scene=useRef(null)
+  const canvas=useRef(null),fallbackCanvas=useRef(null),scene=useRef(null)
   useEffect(()=>{
     const el=scene.current,cv=canvas.current
-    let dispose=startOrbit(cv,el)
-    const restore=()=>{dispose=startOrbit(cv,el)}
+    let dispose=startOrbit(cv,el,fallbackCanvas.current)
+    const restore=()=>{dispose=startOrbit(cv,el,fallbackCanvas.current)}
     el.addEventListener('orbitrestore',restore)
     return()=>{el.removeEventListener('orbitrestore',restore);dispose()}
   },[])
   return <div className="orbit-scene" ref={scene}>
     <div className="orbit-scene-shadow" />
     <div className="orbit-scene-fallback"><i/><i/></div>
-    <canvas ref={canvas} aria-hidden="true" />
+    <canvas ref={canvas} data-orbit-gpu aria-hidden="true" />
+    <canvas ref={fallbackCanvas} data-orbit-cpu aria-hidden="true" />
   </div>
 }
