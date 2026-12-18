@@ -3,52 +3,154 @@ import { projects as originalProjects } from './data/projects'
 import { site, whatsappLink, whatsappMessages } from './config/site'
 import QuoteForm from './components/QuoteForm'
 
+const featured = {
+  id: 'alisson-souza',
+  title: 'Alisson Souza',
+  type: 'Site institucional · Personal trainer',
+  category: 'Fitness',
+  image: '/projects/alisson-souza.webp',
+  url: 'https://alissonsouza.vercel.app/',
+  description: 'Uma experiência digital para apresentar a consultoria, os resultados dos alunos e facilitar o contato pelo WhatsApp.',
+}
 const projects = [
-  { id: 'procopio-team', title: 'Procópio Team', type: 'Site para nutricionista · Nutrição esportiva', image: '/projects/procopio.jpg', url: 'https://procopioteam.com.br/', category: 'Saúde', color: '#342c1c' },
-  { id: 'imperio-optico', title: 'Império Óptico', type: 'Página de links · Ótica', image: '/projects/imperio-optico.jpg', url: 'https://imperiooptico.vercel.app/', category: 'Comércio', color: '#332d1c' },
-  { id: 'joao-veloso', title: 'João Veloso Personal', type: 'Site para personal trainer · Método VERTEX', image: '/projects/joao-veloso.webp', url: 'https://joaovelosopersonal.vercel.app/', category: 'Fitness', color: '#2b2737' },
-  { id: 'albuquerque', title: 'Albuquerque Imports', type: 'Página de links · Varejo', image: '/projects/albuquerque-desktop.webp', url: 'https://albuquerqueimports.vercel.app/', category: 'Comércio', color: '#213729' },
-  { id: 'sinesios', title: 'Sinesios iPhones', type: 'Página de links · Tecnologia', image: '/projects/sinesios.webp', url: 'https://sinesiosiphone.vercel.app/', category: 'Comércio', color: '#183e4c' },
-  ...originalProjects.map((p,i) => ({...p, category: p.id === 'beatriz-reis' ? 'Saúde' : 'Fitness', color: ['#252c30','#332b21','#283323','#3a2735','#444139'][i]}))
+  featured,
+  { id: 'procopio-team', title: 'Procópio Team', type: 'Site institucional · Nutrição esportiva', image: '/projects/procopio.jpg', url: 'https://procopioteam.com.br/', category: 'Saúde' },
+  { id: 'imperio-optico', title: 'Império Óptico', type: 'Página de links · Ótica', image: '/projects/imperio-optico.jpg', url: 'https://imperiooptico.vercel.app/', category: 'Comércio' },
+  { id: 'joao-veloso', title: 'João Veloso Personal', type: 'Site institucional · Método VERTEX', image: '/projects/joao-veloso.webp', url: 'https://joaovelosopersonal.vercel.app/', category: 'Fitness' },
+  { id: 'albuquerque', title: 'Albuquerque Imports', type: 'Página de links · Varejo', image: '/projects/albuquerque-desktop.webp', url: 'https://albuquerqueimports.vercel.app/', category: 'Comércio' },
+  { id: 'sinesios', title: 'Sinesios iPhones', type: 'Página de links · Tecnologia', image: '/projects/sinesios.webp', url: 'https://sinesiosiphone.vercel.app/', category: 'Comércio' },
+  ...originalProjects.map(p => ({ ...p, category: p.id === 'beatriz-reis' ? 'Saúde' : 'Fitness' })),
 ]
 const services = [
- ['01','Sites que posicionam.','Sua marca apresentada com clareza, personalidade e um caminho simples até o primeiro contato.','Institucionais / Landing pages / Link na bio'],
- ['02','Lojas que conectam.','Uma experiência de compra pensada para seus produtos, seus clientes e a rotina do seu negócio.','Catálogos / Lojas virtuais / WhatsApp'],
- ['03','Sistemas que simplificam.','Menos tarefas espalhadas. Mais organização com ferramentas construídas para a sua operação.','Cardápios / Pedidos / Gestão / Agendamentos']
+  { title: 'Sites e páginas profissionais', desc: 'Apresente sua marca, serviços e resultados em um site exclusivo, rápido e adaptado ao celular.', detail: 'Institucionais, landing pages e links na bio' },
+  { title: 'Lojas e catálogos digitais', desc: 'Mostre seus produtos, facilite a escolha e crie um caminho direto até o pedido.', detail: 'Catálogos, lojas virtuais e cardápios' },
+  { title: 'Sistemas sob medida', desc: 'Organize a rotina do seu negócio com ferramentas pensadas para os seus processos.', detail: 'Gestão, pedidos e agendamentos' },
+  { title: 'Marketing digital', desc: 'Planejamento de conteúdo e identidade visual para construir uma presença mais consistente nas redes sociais.', detail: 'Social media, artes, Reels e estratégia' },
 ]
-const steps = [ ['Entender','Uma conversa sobre sua marca, seu público e o que você quer alcançar.'], ['Criar','Estrutura, direção visual e desenvolvimento com você acompanhando cada etapa.'], ['Colocar no ar','Revisão no celular e no computador, publicação e orientação para os próximos passos.'] ]
-function Arrow({diagonal = true}) { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={diagonal ? 'M5 19 19 5M5 5h14v14' : 'M4 12h16m-6-6 6 6-6 6'} /></svg> }
-function Brand() { return <a href="#inicio" className="brand" aria-label="OrbitWeb, início"><img src="/orbit-symbol-purple.png" width="120" height="80" alt="OrbitWeb"/></a> }
-function Reveal({children, className=''}) { const ref = useRef(null); useEffect(()=>{ const el=ref.current; if(!el || !window.IntersectionObserver)return; const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){el.classList.add('revealed');io.disconnect()}},{threshold:.08});io.observe(el);return()=>io.disconnect()},[]); return <div ref={ref} className={`reveal ${className}`}>{children}</div> }
-function Showcase() {
- const [index,setIndex]=useState(0); const [paused,setPaused]=useState(false); const [hovered,setHovered]=useState(false); const [reduced,setReduced]=useState(false); const touch=useRef(null)
- useEffect(()=>{const m=matchMedia('(prefers-reduced-motion: reduce)');const sync=()=>setReduced(m.matches);sync();m.addEventListener('change',sync);return()=>m.removeEventListener('change',sync)},[])
- useEffect(()=>{if(paused||hovered||reduced)return; const id=setInterval(()=>setIndex(i=>(i+1)%projects.length),4800);return()=>clearInterval(id)},[paused,hovered,reduced])
- const move=(n)=>setIndex(i=>(i+n+projects.length)%projects.length)
- const p=projects[index]
- return <div className="showcase" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setHovered(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setHovered(false)}} onTouchStart={e=>touch.current=e.touches[0].clientX} onTouchEnd={e=>{if(touch.current!==null){const d=e.changedTouches[0].clientX-touch.current;if(Math.abs(d)>45)move(d<0?1:-1);touch.current=null}}}>
-   <div className="showcase-top"><span><i/> PROJETOS REAIS. MARCAS REAIS.</span><span>SELEÇÃO ORBIT — 2026</span></div>
-   <div className="showcase-stage" style={{'--project-color':p.color}}>
-    <div className="showcase-word" aria-hidden="true">{p.category}</div>
-    <a key={p.id} className="showcase-browser" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`Visitar ${p.title}`}><div className="browser-bar"><span>● ● ●</span><span>{new URL(p.url).hostname}</span><Arrow/></div><div className="browser-screen"><img src={p.image} alt={`Site ${p.title} desenvolvido pela OrbitWeb`} width="1400" height="960" fetchPriority="high"/></div><span className="visit-bubble"><Arrow/> Explorar projeto</span></a>
-    <div className="showcase-caption" aria-live={paused?'polite':'off'}><div><p>{p.type}</p><h2>{p.title}</h2></div><span>{String(index+1).padStart(2,'0')} / {String(projects.length).padStart(2,'0')}</span></div>
-   </div>
-   <div className="showcase-controls" style={{flexWrap:'wrap'}}><div className="slide-dots">{projects.map((p,i)=><button key={p.id} onClick={()=>setIndex(i)} aria-label={`Mostrar ${p.title}`} aria-current={index===i?'true':undefined}><span/></button>)}</div><div className="slide-actions"><button onClick={()=>setPaused(!paused)} aria-label={paused?'Reproduzir projetos':'Pausar projetos'}>{paused?'Reproduzir':'Pausar'} <span aria-hidden="true">{paused?'▷':'Ⅱ'}</span></button><button onClick={()=>move(-1)} aria-label="Projeto anterior">←</button><button onClick={()=>move(1)} aria-label="Próximo projeto">→</button></div></div>
- </div>
+const steps = [
+  ['Briefing', 'Entendo sua marca, seus objetivos e o que você precisa para o projeto.'],
+  ['Criação', 'Desenvolvo a solução com a sua identidade e compartilho uma prévia para aprovação.'],
+  ['Entrega e suporte', 'Reviso o resultado no celular e computador, publico e oriento você no uso.'],
+]
+function Arrow({ diagonal = true }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={diagonal ? 'M6 18 18 6M6 6h12v12' : 'M3 12h17m-7-7 7 7-7 7'} /></svg>
 }
-export default function App(){
- const [menu,setMenu]=useState(false);const [filter,setFilter]=useState('Todos');const [quote,setQuote]=useState(false)
- const wa=whatsappLink(whatsappMessages.general)
- return <>
- <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
- <header className="header"><Brand/><nav id="mobile-links" aria-label="Principal" className={menu?'navigation open':'navigation'}>{[['#portfolio','Projetos'],['#servicos','O que fazemos'],['#sobre','O estúdio']].map(([url,label])=><a key={url} href={url} onClick={()=>setMenu(false)}>{label}</a>)}<a href="#contato" className="nav-contact" onClick={()=>setMenu(false)}>Vamos conversar <Arrow/></a></nav><button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-controls="mobile-links" aria-label={menu?'Fechar menu':'Abrir menu'}>{menu?'Fechar −':'Menu +'}</button></header>
- <main id="conteudo">
- <section className="hero wrap" id="inicio"><div className="eyebrow hero-eyebrow"><span>ESTÚDIO INDEPENDENTE DE DESIGN & TECNOLOGIA</span><span className="hero-location">ALAGOAS, BRASIL ↗</span></div><h1>Seu próximo<br/>nível é <span className="digital">digital<span className="period">.</span><svg viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="300" cy="83" rx="294" ry="63"/></svg></span></h1><div className="hero-bottom"><p>Design que chama atenção.<br/>Tecnologia que faz acontecer.<br/><span>Sites, lojas e sistemas com a sua identidade.</span></p><a className="round-link" href="#contato" aria-label="Vamos tirar sua ideia do papel? Entre em contato"><span>Vamos tirar sua<br/>ideia do papel?</span><span className="round-icon"><Arrow/></span></a></div><Showcase/><div className="hero-foot"><span>FEITO SOB MEDIDA. DO INÍCIO AO AR.</span><a href="#portfolio">Explore nossos trabalhos <span>↓</span></a></div></section>
- <section className="intro wrap" id="sobre"><Reveal><div className="eyebrow"><span>01 / A ÓRBITA DA SUA MARCA</span><span>ESTRATÉGIA + DESIGN + CÓDIGO</span></div><h2>Uma boa presença digital<br/>não passa despercebida.<br/><span>A sua também não precisa passar.</span></h2><div className="intro-bottom"><span className="orbit-symbol" aria-hidden="true">✳</span><p>A OrbitWeb é um estúdio independente liderado por Suyane Cardoso. Transformo ideias em experiências digitais com personalidade, atenção aos detalhes e contato direto em cada etapa.</p><p>Do primeiro site ao sistema que organiza sua empresa, cada projeto parte do que torna o seu negócio único.</p></div></Reveal></section>
- <section id="portfolio" className="portfolio wrap"><Reveal><div className="eyebrow"><span>02 / TRABALHOS SELECIONADOS</span><span>DESIGN QUE SAIU DO PAPEL</span></div><div className="section-title"><h2>Ideias em<br/><span>movimento.</span></h2><p>Negócios diferentes.<br/>A mesma atenção a cada detalhe.</p></div></Reveal><div className="filters" role="group" aria-label="Filtrar projetos">{['Todos','Fitness','Comércio','Saúde'].map(f=><button key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}{f==='Todos'&&<sup>{projects.length.toString().padStart(2,'0')}</sup>}</button>)}</div><div className="project-grid">{projects.filter(p=>filter==='Todos'||p.category===filter).map((p,i)=><Reveal key={p.id} className="project"><a href={p.url} target="_blank" rel="noopener noreferrer" className="project-image" style={{'--project-color':p.color}} aria-label={`Visitar o site ${p.title}`}><div className="project-frame"><div className="mini-browser"><span>● ● ●</span><span>{new URL(p.url).hostname}</span></div><img src={p.image} alt={`Página inicial de ${p.title}`} loading="lazy" width="1400" height="960"/></div><span className="project-open"><Arrow/></span></a><div className="project-info"><div><p>{p.type}</p><h3><a href={p.url} target="_blank" rel="noopener noreferrer">{p.title}</a></h3></div><span>{String(i+1).padStart(2,'0')}</span></div></Reveal>)}</div><a className="text-link" href={wa} target="_blank" rel="noopener noreferrer">Seu projeto pode ser o próximo <Arrow/></a></section>
- <section id="servicos" className="services"><div className="wrap"><Reveal><div className="eyebrow"><span>03 / O QUE FAZEMOS</span><span>DA IDEIA À EXPERIÊNCIA</span></div><div className="section-title"><h2>Bonito de ver.<br/><span>Simples de usar.</span></h2><p>Uma solução digital precisa impressionar.<br/>E funcionar para o seu negócio.</p></div></Reveal><div className="service-list">{services.map(([n,title,desc,tags])=><Reveal key={n}><details className="service" open={n==='01'}><summary><span className="service-number">{n}</span><h3>{title}</h3><span className="service-plus">+</span></summary><div className="service-description"><p>{desc}</p><span>{tags}</span><a href={whatsappLink(`Olá! Quero saber mais sobre ${title.toLowerCase()}`)} target="_blank" rel="noopener noreferrer">Conversar sobre meu projeto <Arrow/></a></div></details></Reveal>)}</div></div></section>
- <section id="processo" className="process wrap"><Reveal><div className="eyebrow"><span>04 / COMO ACONTECE</span><span>VOCÊ PARTICIPA. A ORBIT CONSTRÓI.</span></div><div className="section-title"><h2>Próximos em<br/><span>cada etapa.</span></h2><p>Contato direto, decisões claras<br/>e um projeto feito com você.</p></div><div className="steps">{steps.map(([title,desc],i)=><article key={title}><span>0{i+1}<Arrow/></span><h3>{title}</h3><p>{desc}</p></article>)}</div></Reveal></section>
- <section id="contato" className="contact"><div className="wrap"><div className="eyebrow"><span>05 / O PRÓXIMO PASSO É SEU</span><span><i/> VAMOS CRIAR JUNTOS</span></div><Reveal><p className="contact-kicker">Tem uma ideia? A gente dá forma.</p><a className="contact-title" href={wa} target="_blank" rel="noopener noreferrer">Vamos fazer<br/>acontecer<span>?</span><Arrow/></a><div className="contact-bottom"><p>Conte o que você imagina.<br/>Vamos encontrar o melhor caminho para sua marca.</p><a href={wa} target="_blank" rel="noopener noreferrer" className="pill">Conversar no WhatsApp <Arrow/></a><button className="text-link" onClick={()=>setQuote(!quote)} aria-expanded={quote} aria-controls="quote-form">{quote?'Fechar formulário −':'Prefiro preencher um formulário +'}</button></div>{quote&&<div id="quote-form" className="quote-panel"><QuoteForm/></div>}</Reveal></div></section>
- </main><footer className="footer wrap"><div className="footer-top"><Brand/><p>Design com intenção.<br/>Tecnologia com propósito.</p><a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram <Arrow/></a><a href="#inicio">Voltar ao topo ↑</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} OrbitWeb</span><span>De Alagoas para o seu próximo passo.</span><span>Todos os direitos reservados.</span></div></footer>
- </>
+function Brand() {
+  return <a href="#inicio" className="brand" aria-label="Orbit Web, início"><img src="/orbit-symbol-purple.png" width="62" height="44" alt="" /><span>orbit<span className="brand-accent">web.</span></span></a>
+}
+function Reveal({ children, className = '' }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { el.classList.add('revealed'); io.disconnect() }
+    }, { threshold: .12 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return <div ref={ref} className={`reveal ${className}`}>{children}</div>
+}
+function ProjectCard({ project }) {
+  return <Reveal className="project">
+    <a href={project.url} className="project-link" target="_blank" rel="noopener noreferrer" aria-label={`Visitar site de ${project.title}`}>
+      <div className="project-image"><img src={project.image} alt={`Captura real do site de ${project.title}`} loading="lazy" width="1400" height="960" /><span className="project-open"><Arrow /></span></div>
+      <div className="project-info"><div><p>{project.type}</p><h3>{project.title}</h3></div><Arrow /></div>
+    </a>
+  </Reveal>
+}
+export default function App() {
+  const [menu, setMenu] = useState(false)
+  const [filter, setFilter] = useState('Todos')
+  const [quote, setQuote] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const wa = whatsappLink(whatsappMessages.general)
+  const filtered = projects.filter(p => filter === 'Todos' || p.category === filter)
+  const items = filter === 'Todos' && !expanded ? filtered.slice(0, 6) : filtered
+  useEffect(() => {
+    const close = e => { if(e.key === 'Escape') setMenu(false) }
+    addEventListener('keydown', close)
+    return () => removeEventListener('keydown', close)
+  }, [])
+  return <>
+    <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header className="header">
+      <div className="wrap header-inner">
+        <Brand />
+        <nav id="mobile-links" className={menu ? 'navigation open' : 'navigation'} aria-label="Menu principal">
+          {[['#portfolio','Portfólio'],['#servicos','Serviços'],['#sobre','Sobre']].map(([href,label]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>)}
+          <a className="nav-contact" href="#contato" onClick={() => setMenu(false)}>Pedir orçamento <Arrow /></a>
+        </nav>
+        <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="mobile-links">{menu ? 'Fechar −' : 'Menu +'}</button>
+      </div>
+    </header>
+    <main id="conteudo">
+      <section className="hero wrap" id="inicio">
+        <div className="hero-copy">
+          <p className="section-label">Estúdio digital · Alagoas, Brasil</p>
+          <h1>Seu negócio merece uma presença <em>à altura.</em></h1>
+          <p className="hero-lead">Desenvolvimento de sites, sistemas e marketing digital para marcas que querem se destacar e conquistar novos clientes.</p>
+          <div className="hero-actions">
+            <a className="button-primary" href={wa} target="_blank" rel="noopener noreferrer">Vamos conversar <Arrow /></a>
+            <a className="button-secondary" href="#portfolio">Conheça nossos projetos <Arrow diagonal={false} /></a>
+          </div>
+          <p className="hero-note">Atendimento direto e projetos feitos sob medida.</p>
+        </div>
+        <div className="hero-project">
+          <a className="hero-preview" href={featured.url} target="_blank" rel="noopener noreferrer" aria-label="Visitar o site Alisson Souza">
+            <img src={featured.image} width="1334" height="926" alt="Página inicial do site de Alisson Souza, com a identidade visual preta, branca e laranja" fetchPriority="high" />
+            <span className="preview-visit"><Arrow /></span>
+          </a>
+          <div className="hero-caption">
+            <div><p>Projeto em destaque</p><h2>Alisson Souza <span>· Personal trainer</span></h2></div>
+            <a href={featured.url} target="_blank" rel="noopener noreferrer">Ver site <Arrow /></a>
+          </div>
+        </div>
+      </section>
+      <section className="portfolio wrap" id="portfolio">
+        <Reveal className="section-heading">
+          <div><p className="section-label">Portfólio</p><h2>Projetos que saíram do papel.</h2></div>
+          <p>Conheça trabalhos desenvolvidos para profissionais e empresas de diferentes segmentos.</p>
+        </Reveal>
+        <div className="filters" role="group" aria-label="Filtrar projetos">
+          {['Todos','Fitness','Comércio','Saúde'].map(f => <button key={f} aria-pressed={filter === f} onClick={() => { setFilter(f); setExpanded(false) }}>{f}{f === 'Todos' && <span>{projects.length}</span>}</button>)}
+        </div>
+        <div className="project-grid">{items.map(project => <ProjectCard project={project} key={project.id} />)}</div>
+        {filter === 'Todos' && projects.length > 6 && <div className="more-row"><button className="button-secondary" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? 'Mostrar menos projetos' : 'Ver todos os projetos'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button></div>}
+        <a className="inline-link" href={wa} target="_blank" rel="noopener noreferrer">Quero um projeto para minha empresa <Arrow /></a>
+      </section>
+      <section className="services" id="servicos">
+        <div className="wrap">
+          <Reveal className="section-heading">
+            <div><p className="section-label">Serviços</p><h2>O que podemos desenvolver para você.</h2></div>
+            <p>Da criação do seu site à estratégia para o Instagram, soluções alinhadas à realidade do seu negócio.</p>
+          </Reveal>
+          <div className="service-list">{services.map(service => <Reveal key={service.title} className="service"><div><h3>{service.title}</h3><p>{service.detail}</p></div><p>{service.desc}</p><a href={whatsappLink(`Olá! Gostaria de saber mais sobre ${service.title.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" aria-label={`Consultar ${service.title}`}><Arrow /></a></Reveal>)}</div>
+        </div>
+      </section>
+      <section className="about wrap" id="sobre">
+        <Reveal className="about-grid">
+          <div className="about-brand"><img src="/orbit-symbol-purple.png" width="240" height="170" alt="Símbolo original da Orbit Web" /><span>Design, tecnologia e comunicação.</span></div>
+          <div className="about-copy"><p className="section-label">Sobre a Orbit Web</p><h2>Seu projeto acompanhado de perto.</h2><p>Sou Suyane Cardoso, desenvolvedora de sites e profissional de marketing digital. Criei a Orbit Web para ajudar negócios a terem uma presença online profissional, com soluções que respeitam a identidade de cada marca.</p><p>Você conversa diretamente comigo, da primeira ideia até a entrega. Sem complicação, sem projetos genéricos.</p><a className="inline-link" href={site.instagram} target="_blank" rel="noopener noreferrer">Conheça a Orbit no Instagram <Arrow /></a></div>
+        </Reveal>
+      </section>
+      <section className="process wrap" id="processo">
+        <Reveal className="section-heading"><div><p className="section-label">Como funciona</p><h2>Da conversa à entrega.</h2></div></Reveal>
+        <div className="steps">{steps.map(([title,desc],i) => <Reveal className="step" key={title}><b>0{i+1}</b><h3>{title}</h3><p>{desc}</p></Reveal>)}</div>
+      </section>
+      <section className="contact" id="contato"><div className="wrap">
+        <Reveal className="contact-grid">
+          <div><p className="section-label">Vamos trabalhar juntos?</p><h2>Vamos construir o próximo passo da sua marca.</h2></div>
+          <div className="contact-copy"><p>Me conte um pouco sobre o seu negócio e receba uma proposta personalizada.</p><a className="button-primary" href={wa} target="_blank" rel="noopener noreferrer">Conversar no WhatsApp <Arrow /></a><button className="inline-link" onClick={() => setQuote(!quote)} aria-expanded={quote} aria-controls="quote-form">{quote ? 'Fechar formulário −' : 'Prefiro preencher um formulário +'}</button></div>
+        </Reveal>
+        {quote && <div id="quote-form" className="quote-panel"><QuoteForm /></div>}
+      </div></section>
+    </main>
+    <footer className="footer"><div className="wrap footer-inner">
+      <Brand /><p>Sites · Sistemas · Marketing digital</p>
+      <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram <Arrow /></a>
+      <a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp <Arrow /></a>
+      <span>© {new Date().getFullYear()} Orbit Web</span>
+    </div></footer>
+  </>
 }

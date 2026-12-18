@@ -14,6 +14,8 @@ export const projectTypes = [
   'Sistema para restaurante ou lanchonete',
   'Página de evento ou campanha',
   'Manutenção de site existente',
+  'Marketing digital / Social media',
+  'Sistema sob medida',
   'Ainda não sei, quero conversar',
 ]
 

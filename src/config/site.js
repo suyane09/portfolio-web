@@ -5,7 +5,7 @@
 export const site = {
     name: 'OrbitWeb',
    nameParts: ['Orbit', 'Web'],
-  descriptor: 'Sites, lojas virtuais e sistemas para pequenos negócios.',
+  descriptor: 'Sites, lojas, sistemas e marketing digital.',
   whatsappNumber: '5582982143150',
 
   email: '',
