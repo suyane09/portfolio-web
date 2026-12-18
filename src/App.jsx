@@ -118,26 +118,26 @@ export default function App() {
       </div>
     </header>
     <main id="conteudo">
-      <section className="hero wrap" id="inicio">
-        <div className="hero-copy">
-          <p className="section-label">Tecnologia e marketing digital · Alagoas, Brasil</p>
-          <h1>Seu negócio merece uma presença <em>à altura.</em></h1>
-          <p className="hero-lead">Desenvolvemos sites, sistemas e estratégias de marketing digital para empresas e profissionais que querem fortalecer sua marca e conquistar novos clientes.</p>
-          <div className="hero-actions">
-            <a className="button-primary" href={wa} target="_blank" rel="noopener noreferrer">Vamos conversar <Arrow /></a>
-            <a className="button-secondary" href="#portfolio">Conheça nossos projetos <Arrow diagonal={false} /></a>
+      <section className="orbit-home" id="inicio" aria-labelledby="orbit-home-title">
+        <div className="wrap orbit-home-layout">
+          <div className="hero-copy orbit-home-copy">
+            <p className="orbit-home-kicker"><span aria-hidden="true"></span> Desenvolvimento web e marketing digital</p>
+            <h1 id="orbit-home-title">Sua marca em <em>outra órbita.</em></h1>
+            <p className="hero-lead">Desenvolvemos sites, sistemas e estratégias de marketing digital para fortalecer sua marca, apresentar seu trabalho e conquistar novos clientes.</p>
+            <div className="hero-actions orbit-home-actions">
+              <a className="button-primary" href={wa} target="_blank" rel="noopener noreferrer">Começar um projeto <Arrow /></a>
+              <a className="orbit-work-link" href="#portfolio"><span className="orbit-work-icon"><Arrow diagonal={false}/></span> Conhecer projetos</a>
+            </div>
+            <p className="hero-note">Atendimento direto · Projetos sob medida · Todo o Brasil</p>
           </div>
-          <p className="hero-note">Atendimento direto e projetos feitos sob medida.</p>
+          <div className="orbit-sculpture" aria-hidden="true">
+            <div className="orbit-sculpture-glow"></div>
+            <img src="/orbit-hero-sculpture.webp" width="1440" height="1080" alt="" fetchPriority="high" draggable="false" />
+          </div>
         </div>
-        <div className="hero-project">
-          <a className="hero-preview" href={featured.url} target="_blank" rel="noopener noreferrer" aria-label="Visitar o site Alisson Souza">
-            <img src={featured.image} width="1334" height="926" alt="Página inicial do site de Alisson Souza, com a identidade visual preta, branca e laranja" fetchPriority="high" />
-            <span className="preview-visit"><Arrow /></span>
-          </a>
-          <div className="hero-caption">
-            <div><p>Projeto em destaque</p><h2>Alisson Souza <span>· Personal trainer</span></h2></div>
-            <a href={featured.url} target="_blank" rel="noopener noreferrer">Ver site <Arrow /></a>
-          </div>
+        <div className="wrap orbit-project-strip">
+          <p>Alguns projetos realizados</p>
+          {projects.slice(0,4).map(project => <a href={project.url} key={project.id} target="_blank" rel="noopener noreferrer" aria-label={'Visitar o site de '+project.title}>{project.title}<Arrow /></a>)}
         </div>
       </section>
       <section className="portfolio wrap" id="portfolio">

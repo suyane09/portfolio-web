@@ -237,3 +237,139 @@ html { scroll-padding-top: 100px; }
   .project-info { margin: -18px 4px 0; padding: 10px 11px; }
   .project-info h3 { font-size: 22px; }
 }
+
+
+/* Abertura editorial da Orbit: escultura autoral inspirada no movimento orbital. */
+.orbit-home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 85% 38%,rgba(223,207,250,.47),transparent 61%),var(--paper);
+}
+.orbit-home-layout {
+  min-height: clamp(460px,45vw,620px);
+  display: grid;
+  grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+  gap: clamp(6px,2vw,35px);
+  align-items: center;
+  padding-block: clamp(35px,4vw,65px) clamp(20px,3.5vw,53px);
+}
+.orbit-home-copy { z-index: 2; position: relative; padding-bottom: 8px; }
+.orbit-home-kicker {
+  font-size: 12px;
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #565061;
+  border: 1px solid rgba(174,159,198,.38);
+  background: rgba(255,255,255,.43);
+  border-radius: 100px;
+  padding: 7px 13px;
+  line-height: 1.4;
+}
+.orbit-home-kicker span { width: 7px; height: 7px; border-radius: 50%; background: var(--purple); flex-shrink: 0; }
+.orbit-home h1 {
+  font-size: clamp(58px,6.3vw,107px);
+  line-height: .98;
+  letter-spacing: -.07em;
+  margin: 20px 0 24px;
+  max-width: 7.5em;
+  text-wrap: balance;
+}
+.orbit-home h1 em { font-style: normal; color: var(--purple); }
+.orbit-home .hero-lead { max-width: 535px; color:#575260; line-height:1.6; font-size:clamp(16px,1.35vw,19px); }
+.orbit-home-actions { gap: 20px; margin-top: 30px; }
+.orbit-home-actions .button-primary { border-radius: 999px; min-height: 51px; padding-inline: 22px 17px; }
+.orbit-work-link {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 14px; font-weight: 600;
+  color: var(--ink);
+}
+.orbit-work-icon {
+  display: grid; place-items: center; width: 43px; height: 43px;
+  border-radius: 50%; border: 1px solid rgba(112,81,165,.42);
+  background: rgba(255,255,255,.41); transition: background .25s,color .25s;
+}
+.orbit-work-icon svg { width: 17px; height:17px; }
+.orbit-work-link:hover { color: var(--purple); }
+.orbit-work-link:hover .orbit-work-icon { background: var(--purple); color: white; }
+.orbit-home .hero-note { font-size: 12px; margin-top: 21px; line-height: 1.5; }
+.orbit-sculpture {
+  position: relative; align-self: stretch; display: grid; place-items: center;
+  min-width: 0; min-height: 360px;
+}
+.orbit-sculpture-glow {
+  position: absolute; inset: 4% -10% 1% -2%; pointer-events: none;
+  background: radial-gradient(ellipse at 65% 50%,rgba(156,116,225,.20),rgba(209,189,248,.15) 37%,transparent 70%);
+  filter: blur(30px);
+}
+.orbit-sculpture img {
+  position: relative; width: 115%; max-width: none; height: auto;
+  aspect-ratio:4/3; object-fit:contain;
+  mix-blend-mode: multiply;
+  transform-origin: 54% 55%;
+  -webkit-mask-image: linear-gradient(to right,transparent,#000 11%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 91%,transparent);
+  mask-image: linear-gradient(to right,transparent,#000 11%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 91%,transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  user-select: none; pointer-events:none;
+  animation: orbit-float 9s ease-in-out infinite;
+}
+@keyframes orbit-float {
+  0%,100% { transform: translate3d(0,0,0) rotate(-2deg) scale(1.015); }
+  50% { transform: translate3d(0,-17px,0) rotate(1.7deg) scale(1.045); }
+}
+.orbit-project-strip {
+  display: grid; grid-template-columns: 1.15fr repeat(4,minmax(0,1fr));
+  gap: 0; align-items: stretch;
+  padding: 21px 0 22px;
+  border-top: 1px solid rgba(165,150,190,.31);
+  border-bottom: 1px solid rgba(165,150,190,.25);
+}
+.orbit-project-strip p {
+  align-self: center; font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .06em; color: #665c72; padding-right:12px; line-height:1.35;
+}
+.orbit-project-strip a {
+  font-size: 14px; font-weight: 650; color: #40394a; min-width:0;
+  padding: 4px 17px; border-left: 1px solid rgba(174,159,198,.33);
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  line-height:1.4; transition: color .25s;
+}
+.orbit-project-strip a svg { width: 14px; height:14px; flex-shrink:0; color:#7254ac; }
+.orbit-project-strip a:hover {color:var(--purple)}
+.orbit-home + .portfolio { border-top:0; }
+@media(max-width:1050px) {
+  .orbit-home h1 {font-size:clamp(53px,6.5vw,80px)}
+  .orbit-home-layout {gap:12px;min-height:490px}
+  .orbit-home-actions {gap:12px}
+}
+@media(max-width:800px) {
+  .orbit-home-layout {grid-template-columns:minmax(0,1fr);gap:6px;min-height:auto;padding-top:46px;padding-bottom:12px}
+  .orbit-home-copy {max-width:660px}
+  .orbit-home h1 {font-size:clamp(60px,10.7vw,92px);max-width:8em;margin-bottom:20px}
+  .orbit-sculpture {min-height:0;aspect-ratio:1.38;max-width:630px;width:100%;justify-self:center}
+  .orbit-sculpture img {width:100%}
+  .orbit-project-strip {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0;padding-block:15px 19px}
+  .orbit-project-strip p {grid-column:1/-1;padding-bottom:3px}
+  .orbit-project-strip a {padding:5px 12px}
+  .orbit-project-strip a:nth-child(2),.orbit-project-strip a:nth-child(4){border-left:0;padding-left:0}
+}
+@media(max-width:560px) {
+  .orbit-home-layout {padding-top:40px;padding-bottom:12px;gap:12px}
+  .orbit-home-kicker {font-size:10.5px;padding:7px 10px}
+  .orbit-home h1 {font-size:clamp(47px,13vw,64px);line-height:1.01;letter-spacing:-.06em;margin:17px 0 16px;text-wrap:initial}
+  .orbit-home .hero-lead {font-size:16px;line-height:1.6}
+  .orbit-home-actions {flex-direction:row;align-items:center;gap:14px;margin-top:24px}
+  .orbit-home-actions .button-primary {font-size:13px;padding:12px 14px;min-height:45px;gap:8px}
+  .orbit-home-actions .button-primary svg {width:17px;height:17px}
+  .orbit-work-link {font-size:12px;gap:6px}
+  .orbit-work-icon {width:34px;height:34px}
+  .orbit-work-icon svg {width:14px;height:14px}
+  .orbit-home .hero-note {margin-top:17px;font-size:11px}
+  .orbit-sculpture {aspect-ratio:1.25;margin-top:-7px;min-height:0}
+  .orbit-sculpture img {width:112%}
+  .orbit-project-strip a {font-size:12px}
+}
+@media(max-width:365px) { .orbit-home-actions{gap:12px;flex-wrap:wrap} }
+@media(prefers-reduced-motion:reduce) { .orbit-sculpture img {animation:none;transform:none} }
