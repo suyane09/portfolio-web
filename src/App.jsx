@@ -22,6 +22,16 @@ const projects = [
   { id: 'sinesios', title: 'Sinesios iPhones', type: 'Página de links · Tecnologia', image: '/projects/sinesios.webp', url: 'https://sinesiosiphone.vercel.app/', category: 'Comércio' },
   ...originalProjects.map(p => ({ ...p, category: p.id === 'beatriz-reis' ? 'Saúde' : 'Fitness' })),
 ]
+const marketingProjects = [
+  { title: 'Alisson Souza', category: 'Fitness · Personal trainer', theme: 'marketing-fitness', description: 'Conteúdo educativo para fortalecer o posicionamento profissional e apresentar a metodologia de treino com clareza.', deliverables: ['Planejamento editorial','Carrosséis e artes','Edição de Reels'], instagram: 'https://www.instagram.com/alissondesoouza/', images: [
+    {src:'/marketing/alisson-carrossel.webp', width:864, alt:'Capa do carrossel de seleção de exercícios de Alisson Souza'},
+    {src:'/marketing/alisson-educativo.webp', width:864, alt:'Arte educativa sobre glúteos e tríceps de Alisson Souza'},
+  ]},
+  { title: 'Lumini Semijoias', category: 'Moda · Acessórios', theme: 'marketing-jewelry', description: 'Direção visual para valorizar as peças, apresentar coleções e criar campanhas sazonais com a identidade da marca.', deliverables: ['Conteúdo de produto','Artes para feed e stories','Campanhas sazonais'], instagram: 'https://www.instagram.com/luminii.semijoias/', images: [
+    {src:'/marketing/lumini-produto.webp', width:864, alt:'Conteúdo visual de anéis da Lumini Semijoias'},
+    {src:'/marketing/lumini-natal.webp', width:608, alt:'Arte de Natal para stories da Lumini Semijoias'},
+  ]},
+]
 const services = [
   { title: 'Sites profissionais', desc: 'Apresente sua empresa com credibilidade e transforme visitas em oportunidades de contato.', detail: 'Institucionais, landing pages e links na bio', includes: ['Design personalizado e responsivo', 'WhatsApp e formulários de contato', 'SEO básico para facilitar a indexação no Google'] },
   { title: 'Lojas e catálogos digitais', desc: 'Organize seus produtos e serviços em uma vitrine própria, com uma experiência de compra mais simples.', detail: 'Lojas virtuais, catálogos e cardápios', includes: ['Produtos organizados por categorias', 'Jornada de pedido adaptada ao negócio', 'Integrações conforme a necessidade'] },
@@ -111,7 +121,7 @@ export default function App() {
       <div className="wrap header-inner">
         <Brand />
         <nav id="mobile-links" className={menu ? 'navigation open' : 'navigation'} aria-label="Menu principal">
-          {[['#portfolio','Portfólio'],['#servicos','Serviços'],['#sobre','Sobre'],['#duvidas','Dúvidas']].map(([href,label]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>)}
+          {[['#portfolio','Portfólio'],['#marketing','Marketing'],['#servicos','Serviços'],['#sobre','Sobre'],['#duvidas','Dúvidas']].map(([href,label]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>)}
           <a className="nav-contact" href="#contato" onClick={() => setMenu(false)}>Pedir orçamento <Arrow /></a>
         </nav>
         <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="mobile-links">{menu ? 'Fechar −' : 'Menu +'}</button>
@@ -142,7 +152,7 @@ export default function App() {
       </section>
       <section className="portfolio wrap" id="portfolio">
         <Reveal className="section-heading">
-          <div><p className="section-label">Portfólio</p><h2>Alguns dos nossos projetos.</h2></div>
+          <div><p className="section-label">Portfólio web</p><h2>Alguns dos nossos projetos.</h2></div>
           <p>Uma seleção dos trabalhos que desenvolvemos para empresas e profissionais de diferentes segmentos.</p>
         </Reveal>
         <div className="filters" role="group" aria-label="Filtrar projetos">
@@ -151,6 +161,30 @@ export default function App() {
         <div className="project-grid">{items.map((project,index) => <ProjectCard project={project} index={index} key={project.id} />)}</div>
         {filter === 'Todos' && projects.length > 6 && <div className="more-row"><button className="button-secondary" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? 'Mostrar menos projetos' : 'Ver mais projetos'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button></div>}
         <a className="inline-link" href={wa} target="_blank" rel="noopener noreferrer">Quero um projeto para minha empresa <Arrow /></a>
+      </section>
+      <section className="marketing wrap" id="marketing" aria-labelledby="marketing-heading">
+        <Reveal className="section-heading">
+          <div><p className="section-label">Marketing &amp; social media</p><h2 id="marketing-heading">Alguns dos nossos trabalhos de marketing.</h2></div>
+          <p>Conteúdo que respeita a identidade de cada marca, com estratégia, direção visual e comunicação pensadas para o público certo.</p>
+        </Reveal>
+        <div className="marketing-grid">
+          {marketingProjects.map((project,index) => <Reveal className="marketing-card" delay={index * 85} key={project.title}>
+            <div className={'marketing-artwork '+project.theme}>
+              {project.images.map(image => <a key={image.src} href={image.src} target="_blank" rel="noopener noreferrer" aria-label={'Ampliar '+image.alt}><img src={image.src} width={image.width} height="1080" alt={image.alt} loading="lazy" /><span className="art-expand"><Arrow /></span></a>)}
+            </div>
+            <div className="marketing-card-copy">
+              <p className="marketing-category">{project.category}</p>
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <ul className="marketing-deliverables">{project.deliverables.map(item => <li key={item}>{item}</li>)}</ul>
+              <a className="inline-link" href={project.instagram} target="_blank" rel="noopener noreferrer">Conhecer perfil <Arrow /></a>
+            </div>
+          </Reveal>)}
+        </div>
+        <div className="marketing-contact">
+          <p>Quer uma comunicação profissional para o seu negócio?</p>
+          <a className="button-primary" href={whatsappLink('Olá! Conheci o portfólio da Orbit Web e gostaria de uma proposta de marketing digital para minha empresa.')} target="_blank" rel="noopener noreferrer">Solicitar proposta de marketing <Arrow /></a>
+        </div>
       </section>
       <section className="services" id="servicos">
         <div className="wrap">

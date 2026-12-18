@@ -435,3 +435,29 @@ main, .orbit-home, .portfolio, .services, .contact, .footer { min-width:0; max-w
   .orbit-home-actions { flex-direction:column; align-items:center; }
 }
 @media(prefers-reduced-motion:reduce) { .orbit-sculpture img { transform:translateX(-3.5%); } }
+
+/* Portfólio de marketing — peças reais de cada marca, sem recorte. */
+.marketing {padding-block:clamp(54px,7vw,100px);border-top:1px solid var(--line)}
+.marketing .section-heading h2{max-width:16ch}
+.marketing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.marketing-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(161,146,185,.3);border-radius:18px;background:rgba(255,255,255,.62);box-shadow:0 8px 24px rgba(51,36,76,.05)}
+.marketing-artwork{display:flex;align-items:center;justify-content:center;gap:10px;padding:clamp(12px,2vw,25px);height:clamp(230px,29vw,390px);overflow:hidden}
+.marketing-fitness{background:#ede9e6}
+.marketing-jewelry{background:#e8e0d5}
+.marketing-artwork>a{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;max-width:49%;height:100%}
+.marketing-artwork img{width:auto;max-width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 9px #201b1b18);transition:transform .3s}
+.marketing-artwork>a:hover img{transform:scale(1.025)}
+.art-expand{position:absolute;right:6px;bottom:6px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:white;background:#17151dcf;box-shadow:0 1px 8px #0002}
+.art-expand svg{width:15px;height:15px}
+.marketing-card-copy{padding:24px;display:flex;flex:1;flex-direction:column;gap:12px}
+.marketing-category{font-size:12px;color:var(--purple);font-weight:650}
+.marketing-card-copy h3{font-size:clamp(25px,2.7vw,34px)}
+.marketing-card-copy>p:not(.marketing-category){font-size:15px;line-height:1.6;color:var(--muted)}
+.marketing-deliverables{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:2px 0 6px}
+.marketing-deliverables li{font-size:12px;font-weight:550;border:1px solid #ded8e5;background:#f7f4fa;border-radius:50px;padding:7px 10px;line-height:1.3;color:#4b405b}
+.marketing-card-copy .inline-link{align-self:flex-start;margin-top:auto;padding-top:5px}
+.marketing-contact{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:26px}
+.marketing-contact p{font-size:15px;font-weight:550;line-height:1.5}
+@media(min-width:901px) and (max-width:1150px){.navigation{gap:17px;font-size:13px}.navigation .nav-contact{white-space:nowrap;gap:8px;padding-inline:12px;font-size:13px}.header-inner{gap:16px}}
+@media(max-width:900px){.marketing-artwork{height:clamp(210px,32vw,360px)}}
+@media(max-width:650px){.marketing-grid{grid-template-columns:minmax(0,1fr);gap:20px}.marketing-artwork{height:clamp(225px,76vw,400px)}.marketing-card-copy{padding:20px}.marketing-contact{align-items:flex-start;flex-direction:column;gap:14px}.marketing-contact .button-primary{max-width:100%}}
