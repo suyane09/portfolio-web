@@ -55,6 +55,9 @@ const advantages = [
   ['Identidade própria', 'Cada projeto é pensado para o seu negócio, sem depender de um modelo genérico.'],
   ['Foco no cliente', 'Sites e conteúdos organizados para apresentar seu trabalho e facilitar o primeiro contato.'],
   ['Atendimento direto', 'Você acompanha o desenvolvimento, aprova as etapas e conversa diretamente comigo.'],
+  ['Investimento transparente', 'Escopo, prazo, condições de pagamento e suporte definidos na proposta, antes de iniciar.'],
+  ['Experiência em diferentes telas', 'Design responsivo, navegação clara e caminhos diretos para contato.'],
+  ['Estratégia além do visual', 'Estrutura pensada para apresentar serviços, facilitar decisões e acompanhar oportunidades de contato.'],
 ]
 const questions = [
   ['Quanto custa um site?', 'O orçamento depende das páginas, funcionalidades, integrações e identidade visual do projeto. A proposta apresenta o valor e o que está incluído antes da contratação.'],
@@ -68,8 +71,9 @@ const questions = [
 const steps = [
   ['Diagnóstico', 'Entendo sua marca, seu público, suas necessidades e os objetivos que deseja alcançar.'],
   ['Proposta', 'Você recebe o escopo, o prazo, o investimento e as condições de contratação.'],
-  ['Criação e aprovação', 'Desenvolvo o projeto ou o planejamento de conteúdo e compartilho as etapas para sua aprovação.'],
-  ['Entrega e acompanhamento', 'No desenvolvimento, reviso e publico o projeto. No marketing, acompanho as entregas e os indicadores conforme o serviço contratado.'],
+  ['Criação e aprovação', 'Após a confirmação da contratação, desenvolvo a solução e apresento as etapas para sua aprovação.'],
+  ['Revisão e entrega', 'Reviso conteúdo, navegação e funcionamento antes da publicação. No marketing, valido os materiais antes das entregas.'],
+  ['Acompanhamento', 'Oriento sobre o uso da solução e realizo o suporte ou acompanhamento previsto na proposta.'],
 ]
 function Arrow({ diagonal = true }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={diagonal ? 'M6 18 18 6M6 6h12v12' : 'M3 12h17m-7-7 7 7-7 7'} /></svg>
@@ -254,7 +258,7 @@ export default function App() {
         <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="mobile-links">{menu ? 'Fechar −' : 'Menu +'}</button>
       </div>
     </header>
-    <main id="conteudo">
+    <main id="conteudo" tabIndex={-1}>
       <section className="orbit-home" id="inicio" aria-labelledby="orbit-home-title">
         <div className="wrap orbit-home-layout">
           <div className="hero-copy orbit-home-copy">
@@ -291,8 +295,8 @@ export default function App() {
           {portfolioFilters.map(f => <button key={f} aria-pressed={filter === f} onClick={() => { setFilter(f); setExpanded(false) }}>{f}</button>)}
         </div>
         <style>{`@media(min-width: 901px){.project-grid.featured-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}`}</style>
-        <div className={featuredView ? "project-grid featured-project-grid" : "project-grid"}>{items.map((project,index) => <ProjectCard project={project} index={index} key={project.id} onProject={setSelectedProject}/>)}</div>
-        {filter === 'Todos' && projects.length > featuredProjects.length && <div className="more-row"><button className="button-secondary" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? 'Mostrar menos projetos' : 'Ver mais projetos'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button></div>}
+        <div id="portfolio-projects" className={featuredView ? "project-grid featured-project-grid" : "project-grid"}>{items.map((project,index) => <ProjectCard project={project} index={index} key={project.id} onProject={setSelectedProject}/>)}</div>
+        {filter === 'Todos' && projects.length > featuredProjects.length && <div className="more-row"><button className="button-secondary" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} aria-controls="portfolio-projects">{expanded ? 'Mostrar menos projetos' : 'Ver mais projetos'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button></div>}
         <a className="inline-link" href={wa} target="_blank" rel="noopener noreferrer">Quero um projeto para minha empresa <Arrow /></a>
         <nav className="orbit-segment-links" id="segmentos" aria-label="Sites por segmento">
           <h3>Encontre uma solução para o seu segmento.</h3>
@@ -342,7 +346,7 @@ export default function App() {
       <section className="about wrap" id="sobre">
         <Reveal className="about-grid founder-grid" motion="soft">
           <figure className="founder-photo">
-            <img src="/founder/suyane-cardoso.webp" width="864" height="1536" loading="lazy" alt="Suyane Cardoso, fundadora da Orbit Web" />
+            <img src="/founder/suyane-cardoso.webp" width="864" height="1536" loading="lazy" decoding="async" alt="Suyane Cardoso, fundadora da Orbit Web" />
             <figcaption><strong>Suyane Cardoso</strong><span>Fundadora da Orbit Web</span></figcaption>
           </figure>
           <div className="about-copy">
@@ -360,7 +364,7 @@ export default function App() {
         <div className="advantages-grid">{advantages.map(([title,desc],i) => <Reveal className="advantage glass-card" key={title} delay={i * 85}><h3>{title}</h3><p>{desc}</p></Reveal>)}</div>
       </section>
       <section className="process wrap" id="processo">
-        <Reveal className="section-heading"><div><p className="section-label">Como funciona</p><h2>Como trabalhamos.</h2></div></Reveal>
+        <Reveal className="section-heading"><div><p className="section-label">Como funciona</p><h2>Da primeira conversa à entrega.</h2></div><p>Você conhece as condições antes de contratar e acompanha cada etapa do projeto.</p></Reveal>
         <div className="steps">{steps.map(([title,desc],i) => <Reveal className="step glass-card" key={title} delay={i * 70}><b>0{i+1}</b><h3>{title}</h3><p>{desc}</p></Reveal>)}</div>
       </section>
       <section className="faq wrap" id="duvidas">
