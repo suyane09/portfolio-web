@@ -102,6 +102,109 @@ function ProjectCard({ project, index = 0 }) {
     </a>
   </Reveal>
 }
+
+const projectStories = [
+  { name: 'Alisson Souza', area: 'Personal trainer', label: 'Resultado informado pela Orbit', headline: '3 consultorias em menos de 24h', copy: 'Resultado registrado após a publicação. O site apresenta sua metodologia, os serviços de consultoria e o contato direto pelo WhatsApp.', image: '/projects/alisson-souza.webp', url: 'https://alissonsouza.vercel.app/', highlight: true },
+  { name: 'João Veloso Personal', area: 'Personal trainer', label: 'Projeto realizado', headline: 'Método e serviços em um só lugar', copy: 'Site institucional para apresentar o método VERTEX, os serviços e a identidade do profissional.', image: '/projects/joao-veloso.webp', url: 'https://joaovelosopersonal.vercel.app/' },
+  { name: 'Procópio Team', area: 'Nutrição esportiva', label: 'Projeto realizado', headline: 'Uma presença digital própria', copy: 'Site institucional desenvolvido com a identidade da marca para apresentar seu trabalho em nutrição esportiva.', image: '/projects/procopio.jpg', url: 'https://procopioteam.com.br/' },
+  { name: 'Império Óptico', area: 'Comércio', label: 'Projeto realizado', headline: 'Informações e contatos organizados', copy: 'Página de links personalizada para centralizar os principais canais de contato da ótica.', image: '/projects/imperio-optico.jpg', url: 'https://imperiooptico.vercel.app/' },
+  { name: 'Lumini Semijoias', area: 'Marketing e social media', label: 'Trabalho realizado', headline: 'Conteúdo alinhado à identidade da marca', copy: 'Artes de produto e campanha sazonal desenvolvidas para apresentar as coleções e valorizar os detalhes das peças.', image: '/marketing/lumini-conjunto-azul.webp', url: '#marketing' },
+]
+const storiesStyles = `
+  .orbit-stories {padding-block:clamp(52px,7vw,94px);border-top:1px solid var(--line);min-width:0}
+  .orbit-stories .section-heading {margin-bottom:25px}
+  .orbit-stories .section-heading h2 {max-width:14ch}
+  .orbit-stories-shell {min-width:0;position:relative;padding:clamp(16px,2.8vw,38px);border-radius:26px;border:1px solid rgba(130,99,180,.2);background:radial-gradient(ellipse at 12% 4%,rgba(182,149,239,.32),transparent 59%),radial-gradient(ellipse at 94% 100%,rgba(210,194,252,.52),transparent 61%),linear-gradient(125deg,#f2eef7,#f9f8fa 60%,#ede9f5);}
+  .orbit-stories-track {display:flex;gap:16px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#c8b9df transparent;padding:3px 2px 14px;min-width:0;max-width:100%;align-items:stretch;-webkit-overflow-scrolling:touch}
+  .orbit-stories-track::-webkit-scrollbar {height:5px}
+  .orbit-stories-track::-webkit-scrollbar-thumb {background:#c8b9df;border-radius:9px}
+  .orbit-story-card {flex:0 0 calc((100% - 32px)/3);min-width:0;display:flex;flex-direction:column;gap:14px;scroll-snap-align:start;padding:22px;border:1px solid rgba(255,255,255,.82);border-radius:20px;background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.43));box-shadow:0 7px 16px rgba(46,25,78,.07),inset 0 0 0 1px rgba(114,78,172,.09);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .orbit-story-card.is-highlight {background:linear-gradient(150deg,#fdfaff,#e7ddf8);border-color:#fff;box-shadow:0 8px 18px rgba(80,43,133,.12),inset 0 0 0 1px rgba(119,70,190,.13)}
+  .orbit-story-person {display:flex;align-items:center;gap:12px;min-height:54px}
+  .orbit-story-thumb {width:58px;height:49px;flex:0 0 58px;border:1px solid rgba(89,67,125,.17);border-radius:10px;object-fit:cover;object-position:top;background:#e6e0ee}
+  .orbit-story-person strong {font-size:15px;font-weight:700;line-height:1.25;display:block}
+  .orbit-story-person span {font-size:12px;color:#675e72;display:block;margin-top:4px;line-height:1.3}
+  .orbit-story-label {font-size:11px;font-weight:700;color:#6241a0;text-transform:uppercase;letter-spacing:.06em;line-height:1.4;margin-top:3px}
+  .orbit-story-card h3 {font-size:clamp(24px,2.25vw,34px);line-height:1.12;letter-spacing:-.043em;color:#272036}
+  .orbit-story-card.is-highlight h3 {color:#6031ba}
+  .orbit-story-copy {font-size:14px;line-height:1.6;color:#554c61}
+  .orbit-story-card .inline-link {align-self:flex-start;margin-top:auto;font-size:13px}
+  .orbit-stories-controls {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .orbit-stories-controls p {color:#6d6279;font-size:12px;line-height:1.45;max-width:470px}
+  .orbit-stories-buttons {display:flex;align-items:center;gap:8px;margin-left:auto}
+  .orbit-stories-buttons button {display:grid;place-items:center;height:42px;min-width:42px;border-radius:50%;border:1px solid #cfc4df;background:#ffffffa3;color:#30263e;transition:background .2s,color .2s}
+  .orbit-stories-buttons button:hover {background:#5836a7;color:#fff}
+  .orbit-stories-buttons button:nth-child(2) {border-radius:24px;padding-inline:13px;display:flex;gap:6px;font-size:12px;}
+  .orbit-stories-buttons button svg {width:17px;height:17px}
+  .orbit-stories-buttons button:first-child svg {transform:rotate(180deg)}
+  @media(max-width:1050px){.orbit-story-card{flex-basis:calc((100% - 16px)/2)}}
+  @media(max-width:650px){.orbit-stories-shell{padding:15px 12px;border-radius:20px}.orbit-story-card{flex-basis:88%;padding:20px;gap:12px;min-height:270px}.orbit-story-card h3{font-size:27px}.orbit-stories-track{gap:12px}.orbit-stories-controls{margin-top:10px}.orbit-stories-buttons{margin-left:0}.orbit-stories-controls p{font-size:11px}}
+`
+function ProjectStories() {
+  const trackRef = useRef(null)
+  const shellRef = useRef(null)
+  const [paused, setPaused] = useState(false)
+  const [hover, setHover] = useState(false)
+  const [focus, setFocus] = useState(false)
+  const [inView, setInView] = useState(false)
+  const [reduceMotion, setReduceMotion] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const move = direction => {
+    const track = trackRef.current
+    if (!track || !track.firstElementChild) return
+    const first = track.firstElementChild
+    const second = first.nextElementSibling
+    const step = second ? second.offsetLeft - first.offsetLeft : first.clientWidth
+    const max = Math.max(0, track.scrollWidth - track.clientWidth)
+    if (max < 2) return
+    const next = direction > 0 && track.scrollLeft >= max - 4 ? 0 :
+      direction < 0 && track.scrollLeft <= 4 ? max :
+      Math.max(0, Math.min(max, track.scrollLeft + direction * step))
+    track.scrollTo({left: next, behavior: reduceMotion ? 'auto' : 'smooth'})
+  }
+  useEffect(() => {
+    const el = shellRef.current
+    if (!el) return
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const change = e => setReduceMotion(e.matches)
+    preference.addEventListener?.('change', change)
+    if (!window.IntersectionObserver) setInView(true)
+    const observer = window.IntersectionObserver ? new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: .3 }) : null
+    observer?.observe(el)
+    return () => {observer?.disconnect(); preference.removeEventListener?.('change', change)}
+  }, [])
+  useEffect(() => {
+    if (paused || hover || focus || !inView || reduceMotion) return
+    const timer = window.setInterval(() => { if (!document.hidden) move(1) }, 5500)
+    return () => window.clearInterval(timer)
+  }, [paused, hover, focus, inView, reduceMotion])
+  return <section className="orbit-stories wrap" id="resultados" aria-labelledby="orbit-stories-heading">
+    <style>{storiesStyles}</style>
+    <Reveal className="section-heading">
+      <div><p className="section-label">Projetos e resultados</p><h2 id="orbit-stories-heading">O trabalho da Orbit na prática.</h2></div>
+      <p>Conheça algumas entregas e resultados de projetos desenvolvidos para profissionais e empresas.</p>
+    </Reveal>
+    <div ref={shellRef} className="orbit-stories-shell" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocusCapture={() => setFocus(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocus(false) }}>
+      <div id="orbit-stories-track" className="orbit-stories-track" ref={trackRef} role="region" aria-label="Projetos e resultados da Orbit Web" tabIndex={0} onTouchStart={() => setPaused(true)}>
+        {projectStories.map(story => <article key={story.name} className={'orbit-story-card'+(story.highlight ? ' is-highlight' : '')}>
+          <div className="orbit-story-person"><img className="orbit-story-thumb" src={story.image} alt="" loading="lazy" width="58" height="49"/><div><strong>{story.name}</strong><span>{story.area}</span></div></div>
+          <p className="orbit-story-label">{story.label}</p>
+          <h3>{story.headline}</h3>
+          <p className="orbit-story-copy">{story.copy}</p>
+          <a className="inline-link" href={story.url} target={story.url.startsWith('#') ? undefined : '_blank'} rel={story.url.startsWith('#') ? undefined : 'noopener noreferrer'}>Conhecer projeto <Arrow /></a>
+        </article>)}
+      </div>
+      <div className="orbit-stories-controls">
+        <p>Resultados individuais não representam garantia de desempenho em outros projetos.</p>
+        <div className="orbit-stories-buttons" role="group" aria-label="Controles do carrossel">
+          <button type="button" aria-label="Projeto anterior" aria-controls="orbit-stories-track" onClick={() => {setPaused(true);move(-1)}}><Arrow diagonal={false}/></button>
+          {!reduceMotion && <button type="button" aria-label={paused ? 'Reproduzir carrossel' : 'Pausar carrossel'} onClick={() => setPaused(value => !value)}>{paused ? 'Reproduzir' : 'Pausar'}</button>}
+          <button type="button" aria-label="Próximo projeto" aria-controls="orbit-stories-track" onClick={() => {setPaused(true);move(1)}}><Arrow diagonal={false}/></button>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
 export default function App() {
   const [menu, setMenu] = useState(false)
   const [filter, setFilter] = useState('Todos')
@@ -186,6 +289,7 @@ export default function App() {
           <a className="button-primary" href={whatsappLink('Olá! Conheci o portfólio da Orbit Web e gostaria de uma proposta de marketing digital para minha empresa.')} target="_blank" rel="noopener noreferrer">Solicitar proposta de marketing <Arrow /></a>
         </div>
       </section>
+      <ProjectStories />
       <section className="services" id="servicos">
         <div className="wrap">
           <Reveal className="section-heading">
