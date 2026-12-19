@@ -8,20 +8,25 @@ const featured = {
   id: 'alisson-souza',
   title: 'Alisson Souza',
   type: 'Site institucional · Personal trainer',
-  category: 'Fitness',
+  category: 'Personal',
   image: '/projects/alisson-souza.webp',
   url: 'https://alissonsouza.vercel.app/',
   description: 'Uma experiência digital para apresentar a consultoria, os resultados dos alunos e facilitar o contato pelo WhatsApp.',
 }
 const projects = [
   featured,
-  { id: 'procopio-team', title: 'Procópio Team', type: 'Site institucional · Nutrição esportiva', image: '/projects/procopio.jpg', url: 'https://procopioteam.com.br/', category: 'Saúde' },
+  { id: 'procopio-team', title: 'Procópio Team', type: 'Site institucional · Nutrição esportiva', image: '/projects/procopio.jpg', url: 'https://procopioteam.com.br/', category: 'Nutrição' },
   { id: 'imperio-optico', title: 'Império Óptico', type: 'Página de links · Ótica', image: '/projects/imperio-optico.jpg', url: 'https://imperiooptico.vercel.app/', category: 'Comércio' },
-  { id: 'joao-veloso', title: 'João Veloso Personal', type: 'Site institucional · Método VERTEX', image: '/projects/joao-veloso.webp', url: 'https://joaovelosopersonal.vercel.app/', category: 'Fitness' },
+  { id: 'joao-veloso', title: 'João Veloso Personal', type: 'Site institucional · Método VERTEX', image: '/projects/joao-veloso.webp', url: 'https://joaovelosopersonal.vercel.app/', category: 'Personal' },
   { id: 'albuquerque', title: 'Albuquerque Imports', type: 'Página de links · Varejo', image: '/projects/albuquerque-desktop.webp', url: 'https://albuquerqueimports.vercel.app/', category: 'Comércio' },
   { id: 'sinesios', title: 'Sinesios iPhones', type: 'Página de links · Tecnologia', image: '/projects/sinesios.webp', url: 'https://sinesiosiphone.vercel.app/', category: 'Comércio' },
-  ...originalProjects.map(p => ({ ...p, category: p.id === 'beatriz-reis' ? 'Saúde' : 'Fitness' })),
+  ...originalProjects.map(p => ({ ...p, category: p.id === 'beatriz-reis' ? 'Psicologia' : 'Personal' })),
 ]
+// A seleção inicial apresenta um exemplo de cada segmento, sem ocultar os demais projetos dos filtros.
+const featuredProjectIds = ['alisson-souza', 'procopio-team', 'beatriz-reis', 'imperio-optico']
+const featuredProjects = featuredProjectIds.map(id => projects.find(project => project.id === id)).filter(Boolean)
+const orderedProjects = [...featuredProjects, ...projects.filter(project => !featuredProjectIds.includes(project.id))]
+const portfolioFilters = ['Todos', 'Personal', 'Nutrição', 'Psicologia', 'Comércio']
 const marketingProjects = [
   { title: 'Alisson Souza', category: 'Fitness · Personal trainer', theme: 'marketing-fitness', description: 'Conteúdo educativo para fortalecer o posicionamento profissional e apresentar a metodologia de treino com clareza.', deliverables: ['Planejamento editorial','Stories e capas de Reels','Edição de vídeos'], instagram: 'https://www.instagram.com/alissondesoouza/', images: [
     {src:'/marketing/alisson-story-novas-metas.webp', width:810, height:1440, alt:'Story de Alisson Souza: uma nova semana, novas metas'},
@@ -212,8 +217,9 @@ export default function App() {
   const [quote, setQuote] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const wa = whatsappLink(whatsappMessages.general)
-  const filtered = projects.filter(p => filter === 'Todos' || p.category === filter)
-  const items = filter === 'Todos' && !expanded ? filtered.slice(0, 6) : filtered
+  const filtered = orderedProjects.filter(p => filter === 'Todos' || p.category === filter)
+  const featuredView = filter === 'Todos' && !expanded
+  const items = featuredView ? featuredProjects : filtered
   useEffect(() => {
     const close = e => { if(e.key === 'Escape') setMenu(false) }
     addEventListener('keydown', close)
@@ -260,19 +266,20 @@ export default function App() {
         </div>
         <div className="wrap orbit-project-strip">
           <p>Alguns projetos realizados</p>
-          {projects.slice(0,4).map(project => <a href={project.url} key={project.id} target="_blank" rel="noopener noreferrer" aria-label={'Visitar o site de '+project.title}>{project.title}<Arrow /></a>)}
+          {featuredProjects.map(project => <a href={project.url} key={project.id} target="_blank" rel="noopener noreferrer" aria-label={'Visitar o site de '+project.title}>{project.title}<Arrow /></a>)}
         </div>
       </section>
       <section className="portfolio wrap" id="portfolio">
         <Reveal className="section-heading">
           <div><p className="section-label">Portfólio web</p><h2>Alguns dos nossos projetos.</h2></div>
-          <p>Uma seleção dos trabalhos que desenvolvemos para empresas e profissionais de diferentes segmentos.</p>
+          <p>Conheça alguns dos nossos projetos em diferentes segmentos. Use os filtros para explorar outros trabalhos.</p>
         </Reveal>
         <div className="filters" role="group" aria-label="Filtrar projetos">
-          {['Todos','Fitness','Comércio','Saúde'].map(f => <button key={f} aria-pressed={filter === f} onClick={() => { setFilter(f); setExpanded(false) }}>{f}</button>)}
+          {portfolioFilters.map(f => <button key={f} aria-pressed={filter === f} onClick={() => { setFilter(f); setExpanded(false) }}>{f}</button>)}
         </div>
-        <div className="project-grid">{items.map((project,index) => <ProjectCard project={project} index={index} key={project.id} />)}</div>
-        {filter === 'Todos' && projects.length > 6 && <div className="more-row"><button className="button-secondary" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? 'Mostrar menos projetos' : 'Ver mais projetos'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button></div>}
+        <style>{`@media(min-width: 901px){.project-grid.featured-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}`}</style>
+        <div className={featuredView ? "project-grid featured-project-grid" : "project-grid"}>{items.map((project,index) => <ProjectCard project={project} index={index} key={project.id} />)}</div>
+        {filter === 'Todos' && projects.length > featuredProjects.length && <div className="more-row"><button className="button-secondary" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? 'Mostrar menos projetos' : 'Ver mais projetos'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button></div>}
         <a className="inline-link" href={wa} target="_blank" rel="noopener noreferrer">Quero um projeto para minha empresa <Arrow /></a>
       </section>
       <section className="marketing wrap" id="marketing" aria-labelledby="marketing-heading">
