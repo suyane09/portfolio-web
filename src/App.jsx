@@ -276,10 +276,10 @@ export default function App() {
       <section className="portfolio wrap" id="portfolio">
         <Reveal className="section-heading">
           <div><p className="section-label">Portfólio web</p><h2>Alguns dos nossos projetos.</h2></div>
-          <p>Explore uma seleção de trabalhos para diferentes segmentos e conheça os detalhes de cada projeto.</p>
+          <p>Conheça uma seleção de sites que desenvolvemos para profissionais e empresas de diferentes segmentos.</p>
         </Reveal>
         <div className="portfolio-proof" aria-label="Experiência da Orbit Web">
-          <div><strong>{projects.length}</strong><span>projetos web apresentados</span></div>
+          <div><strong>Sob medida</strong><span>design alinhado à identidade de cada marca</span></div>
           <div><strong>39</strong><span>novos alunos em menos de 24h, relato de um cliente</span></div>
           <div><strong>Todo o Brasil</strong><span>atendimento direto e remoto</span></div>
         </div>
