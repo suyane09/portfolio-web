@@ -4,6 +4,7 @@ import { site, whatsappLink, whatsappMessages } from './config/site'
 import QuoteForm from './components/QuoteForm'
 import GlassFolders from './components/GlassFolders'
 import { ProjectDetails, PrivacyInfo } from './components/PortfolioExtras'
+import WhatsAppButton from './components/WhatsAppButton'
 import { additionalProjects } from './data/additionalProjects'
 import { DeviceComposition } from './components/ProjectDevices'
 import ConversionConsent from './components/ConversionConsent'
@@ -237,10 +238,24 @@ export default function App() {
   useEffect(() => {
     const close = e => { if(e.key === 'Escape') setMenu(false) }
     addEventListener('keydown', close)
-    // On a fresh visit, React mounts the sections after the browser resolves the URL hash.
+    // Ao atualizar (ou voltar), retoma a posição salva; a âncora da URL só vale em visita nova.
+    const SCROLL_KEY = 'orbit-scroll-y'
+    const navigation = performance.getEntriesByType('navigation')[0]
+    let saved = 0
+    try { saved = Number(sessionStorage.getItem(SCROLL_KEY)) || 0 } catch {}
+    const restoring = saved > 0 && navigation && (navigation.type === 'reload' || navigation.type === 'back_forward')
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
     const id = window.location.hash.slice(1)
     let frame = 0
-    if (id) {
+    if (restoring) {
+      // A página ainda está montando e crescendo; tenta até alcançar a posição salva.
+      let tries = 0
+      const restore = () => {
+        window.scrollTo({ top: saved, behavior: 'instant' })
+        if (Math.abs(window.scrollY - saved) > 2 && tries++ < 40) frame = requestAnimationFrame(restore)
+      }
+      frame = requestAnimationFrame(restore)
+    } else if (id) {
       frame = requestAnimationFrame(() => {
         const target = document.getElementById(id === 'solucoes' ? 'portfolio' : id)
         if (target) target.scrollIntoView({block:'start', behavior:'instant'})
@@ -254,7 +269,16 @@ export default function App() {
       setActive(ids.find(id => seen.has(id)) || '')
     }, { rootMargin: '-45% 0px -50% 0px' })
     ids.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el) })
-    const onScroll = () => setShowTop(window.scrollY > 1200)
+    let pending = false
+    const onScroll = () => {
+      setShowTop(window.scrollY > 1200)
+      if (pending) return
+      pending = true
+      requestAnimationFrame(() => {
+        pending = false
+        try { sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY))) } catch {}
+      })
+    }
     addEventListener('scroll', onScroll, { passive: true })
     onScroll()
     return () => {removeEventListener('keydown', close); cancelAnimationFrame(frame); observer.disconnect(); removeEventListener('scroll', onScroll)}
@@ -405,6 +429,7 @@ export default function App() {
     </div></footer>
     {selectedProject && <ProjectDetails project={selectedProject} onDismiss={() => setSelectedProject(null)} Arrow={Arrow}/>}
     {privacyOpen && <PrivacyInfo onDismiss={() => setPrivacyOpen(false)}/>}
+    {showTop && <WhatsAppButton/>}
     {showTop && <button type="button" className="back-to-top" aria-label="Voltar ao topo" onClick={() => window.scrollTo({ top: 0 })}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>}
     <ConversionConsent onPrivacy={() => setPrivacyOpen(true)}/>
 

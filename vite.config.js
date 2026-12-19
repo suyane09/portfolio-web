@@ -47,7 +47,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), seoFiles(resolveSiteUrl(env), env.VITE_GOOGLE_SITE_VERIFICATION)],
     build: {
       rolldownOptions: {
-        input: Object.fromEntries([['main', resolve('index.html')], ...segments.map(s => [s.slug, resolve(s.slug, 'index.html')]), ['privacidade', resolve('politica-de-privacidade', 'index.html')]]),
+        input: Object.fromEntries([['main', resolve('index.html')], ...segments.map(s => [s.slug, resolve(s.slug, 'index.html')]), ['privacidade', resolve('politica-de-privacidade', 'index.html')], ['404', resolve('404.html')]]),
       },
     },
   }

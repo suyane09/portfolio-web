@@ -10,6 +10,11 @@
     />
     <meta name="theme-color" content="#faf9f6" />
     <link rel="canonical" href="__SITE_URL__/" />
+    <link rel="preload" as="image" href="/orbit-sculpture-transparent.webp" type="image/webp" fetchpriority="high" />
+    <style>
+      /* O conteúdo inicial é para buscadores; some da vista para não piscar antes do React carregar. */
+      #root > main[data-prerender] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    </style>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
@@ -51,7 +56,7 @@
   <body>
     <div id="root">
       <!-- Conteúdo inicial para buscadores e prévias de link; o React o substitui ao carregar. -->
-      <main>
+      <main data-prerender>
         <h1>Orbit Web: sites, lojas virtuais, sistemas e marketing digital</h1>
         <p>Desenvolvemos sites, sistemas e estratégias de marketing digital para fortalecer sua marca, apresentar seu trabalho e conquistar novos clientes. Atendimento direto, projetos sob medida, em todo o Brasil.</p>
         <h2>Serviços</h2>
