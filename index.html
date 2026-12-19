@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Orbit Web — Sites, sistemas e marketing digital</title>
+    <title>Orbit Web | Criação de Sites, Lojas, Sistemas e Marketing Digital</title>
     <meta
       name="description"
-      content="Desenvolvimento de sites profissionais, lojas, sistemas, gestão de redes sociais e marketing digital. Conheça os projetos da Orbit Web e solicite seu orçamento."
+      content="Criação de sites profissionais, lojas virtuais, sistemas personalizados e gestão de redes sociais. Conheça o portfólio da Orbit Web e solicite uma proposta."
     />
     <meta name="theme-color" content="#faf9f6" />
     <link rel="canonical" href="__SITE_URL__/" />
@@ -15,7 +15,7 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content="OrbitWeb" />
+    <meta property="og:site_name" content="Orbit Web" />
     <meta property="og:title" content="Orbit Web — Sites, sistemas e marketing digital" />
     <meta
       property="og:description"
@@ -25,24 +25,48 @@
     <meta property="og:image" content="__SITE_URL__/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Orbit Web — desenvolvimento web e marketing digital" />
+    <meta name="twitter:title" content="Orbit Web | Sites, Sistemas e Marketing Digital" />
+    <meta name="twitter:description" content="Conheça projetos de desenvolvimento web, sistemas, catálogos e marketing digital." />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
-        "name": "OrbitWeb",
+        "name": "Orbit Web",
+        "alternateName": "OrbitWeb",
         "description": "Criação de sites, lojas virtuais, sistemas e marketing digital para negócios brasileiros.",
         "url": "__SITE_URL__/",
         "image": "__SITE_URL__/og-image.png",
-        "areaServed": "BR",
+        "areaServed": {"@type": "Country", "name": "Brasil"},
+        "sameAs": ["https://www.instagram.com/orbitweb_/"],
+        "founder": {"@type": "Person", "name": "Suyane Cardoso"},
+        "contactPoint": {"@type": "ContactPoint", "telephone": "+55 82 98214-3150", "contactType": "customer service", "availableLanguage": "Portuguese"},
         "serviceType": ["Criação de sites", "Lojas virtuais", "Sistemas personalizados", "Gestão de redes sociais", "Marketing digital"]
       }
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>Este site precisa de JavaScript para funcionar. Fale comigo pelo WhatsApp para pedir um orçamento.</noscript>
+    <noscript><p>Orbit Web — criação de sites, lojas virtuais, sistemas e marketing digital. <a href="https://wa.me/5582982143150">Fale pelo WhatsApp para solicitar uma proposta.</a></p></noscript>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.va('beforeSend', function (event) {
+        try {
+          if (localStorage.getItem('orbit-analytics-opt-out') === '1') return null;
+          if (event.url) {
+            var url = new URL(event.url, window.location.origin);
+            url.search = '';
+            url.hash = '';
+            return Object.assign({}, event, { url: url.toString() });
+          }
+        } catch (error) { /* Keep the page functional if storage is unavailable. */ }
+        return event;
+      });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

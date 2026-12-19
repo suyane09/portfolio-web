@@ -3,6 +3,7 @@ import { projects as originalProjects } from './data/projects'
 import { site, whatsappLink, whatsappMessages } from './config/site'
 import QuoteForm from './components/QuoteForm'
 import GlassFolders from './components/GlassFolders'
+import { DigitalSolutions, ProjectDetails, PrivacyInfo, catalogProjects } from './components/PortfolioExtras'
 
 const featured = {
   id: 'alisson-souza',
@@ -99,12 +100,12 @@ function Reveal({ children, className = '', delay = 0, motion = 'up' }) {
   }, [])
   return <div ref={ref} className={`reveal ${className}`} data-reveal={motion} style={{'--reveal-delay': `${delay}ms`}}>{children}</div>
 }
-function ProjectCard({ project, index = 0 }) {
+function ProjectCard({ project, index = 0, onProject }) {
   return <Reveal className="project" delay={(index % 3) * 85}>
-    <a href={project.url} className="project-link" target="_blank" rel="noopener noreferrer" aria-label={`Visitar site de ${project.title}`}>
-      <div className="project-image"><img src={project.image} alt={`Captura real do site de ${project.title}`} loading="lazy" width="1400" height="960" /><span className="project-open"><Arrow /></span></div>
-      <div className="project-info"><div><p>{project.type}</p><h3>{project.title}</h3></div><Arrow /></div>
-    </a>
+    <button type="button" className="project-link project-case-button" onClick={() => onProject(project)} aria-label={'Ver detalhes de '+project.title}>
+      <div className="project-image"><img src={project.image} alt={project.imageAlt || 'Captura real do site de '+project.title} loading="lazy" decoding="async" width="1400" height="960" /><span className="project-open"><Arrow /></span></div>
+      <div className="project-info"><div><p>{project.id === 'beatriz-reis' ? 'Site institucional · Neuropsicologia' : project.type}</p><h3>{project.title}</h3></div><span className="project-case-arrow"><span>Ver detalhes</span><Arrow /></span></div>
+    </button>
   </Reveal>
 }
 
@@ -214,7 +215,8 @@ function ProjectStories() {
 export default function App() {
   const [menu, setMenu] = useState(false)
   const [filter, setFilter] = useState('Todos')
-  const [quote, setQuote] = useState(false)
+  const [selectedProject, setSelectedProject] = useState(null)
+  const [privacyOpen, setPrivacyOpen] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const wa = whatsappLink(whatsappMessages.general)
   const filtered = orderedProjects.filter(p => filter === 'Todos' || p.category === filter)
@@ -254,7 +256,7 @@ export default function App() {
             <h1 id="orbit-home-title">Sua marca em <em>outra órbita.</em></h1>
             <p className="hero-lead">Desenvolvemos sites, sistemas e estratégias de marketing digital para fortalecer sua marca, apresentar seu trabalho e conquistar novos clientes.</p>
             <div className="hero-actions orbit-home-actions">
-              <a className="button-primary" href={wa} target="_blank" rel="noopener noreferrer">Começar um projeto <Arrow /></a>
+              <a className="button-primary" href="#contato">Começar um projeto <Arrow /></a>
               <a className="orbit-work-link" href="#portfolio"><span className="orbit-work-icon"><Arrow diagonal={false}/></span> Conhecer projetos</a>
             </div>
             <p className="hero-note">Atendimento direto · Projetos sob medida · Todo o Brasil</p>
@@ -272,16 +274,22 @@ export default function App() {
       <section className="portfolio wrap" id="portfolio">
         <Reveal className="section-heading">
           <div><p className="section-label">Portfólio web</p><h2>Alguns dos nossos projetos.</h2></div>
-          <p>Conheça alguns dos nossos projetos em diferentes segmentos. Use os filtros para explorar outros trabalhos.</p>
+          <p>Explore uma seleção de trabalhos para diferentes segmentos e conheça os detalhes de cada projeto.</p>
         </Reveal>
+        <div className="portfolio-proof" aria-label="Experiência da Orbit Web">
+          <div><strong>{projects.length + catalogProjects.length}</strong><span>projetos web apresentados</span></div>
+          <div><strong>39</strong><span>novos alunos em menos de 24h, relato de um cliente</span></div>
+          <div><strong>Todo o Brasil</strong><span>atendimento direto e remoto</span></div>
+        </div>
         <div className="filters" role="group" aria-label="Filtrar projetos">
           {portfolioFilters.map(f => <button key={f} aria-pressed={filter === f} onClick={() => { setFilter(f); setExpanded(false) }}>{f}</button>)}
         </div>
         <style>{`@media(min-width: 901px){.project-grid.featured-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}`}</style>
-        <div className={featuredView ? "project-grid featured-project-grid" : "project-grid"}>{items.map((project,index) => <ProjectCard project={project} index={index} key={project.id} />)}</div>
+        <div className={featuredView ? "project-grid featured-project-grid" : "project-grid"}>{items.map((project,index) => <ProjectCard project={project} index={index} key={project.id} onProject={setSelectedProject}/>)}</div>
         {filter === 'Todos' && projects.length > featuredProjects.length && <div className="more-row"><button className="button-secondary" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? 'Mostrar menos projetos' : 'Ver mais projetos'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button></div>}
         <a className="inline-link" href={wa} target="_blank" rel="noopener noreferrer">Quero um projeto para minha empresa <Arrow /></a>
       </section>
+      <DigitalSolutions onProject={setSelectedProject} Arrow={Arrow} />
       <section className="marketing wrap" id="marketing" aria-labelledby="marketing-heading">
         <Reveal className="section-heading">
           <div><p className="section-label">Marketing &amp; social media</p><h2 id="marketing-heading">Alguns dos nossos trabalhos de marketing.</h2></div>
@@ -290,7 +298,7 @@ export default function App() {
         <div className="marketing-grid">
           {marketingProjects.map((project,index) => <Reveal className="marketing-card" delay={index * 85} key={project.title}>
             <div className={'marketing-artwork '+project.theme}>
-              {project.images.map(image => <a key={image.src} href={image.src} target="_blank" rel="noopener noreferrer" aria-label={'Ampliar '+image.alt}><img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" /><span className="art-expand"><Arrow /></span></a>)}
+              {project.images.map(image => <a key={image.src} href={image.src} target="_blank" rel="noopener noreferrer" aria-label={'Ampliar '+image.alt}><img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" /><span className="art-expand"><Arrow /></span></a>)}
             </div>
             <div className="marketing-card-copy">
               <p className="marketing-category">{project.category}</p>
@@ -300,6 +308,11 @@ export default function App() {
               <a className="inline-link" href={project.instagram} target="_blank" rel="noopener noreferrer">Conhecer perfil <Arrow /></a>
             </div>
           </Reveal>)}
+        </div>
+        <div className="marketing-scope" aria-label="O que o acompanhamento de marketing pode incluir">
+          <div><h3>Planejamento</h3><p>Diagnóstico do perfil, linha editorial e definição de temas conforme o objetivo da marca.</p></div>
+          <div><h3>Produção</h3><p>Artes, legendas, stories e edição de vídeos alinhados à identidade e à rotina do negócio.</p></div>
+          <div><h3>Acompanhamento</h3><p>Análise dos indicadores disponíveis e ajustes de conteúdo para orientar as próximas ações.</p></div>
         </div>
         <div className="marketing-contact">
           <p>Quer uma comunicação profissional para o seu negócio?</p>
@@ -345,19 +358,27 @@ export default function App() {
         <Reveal className="section-heading"><div><p className="section-label">Dúvidas frequentes</p><h2>O que você precisa saber.</h2></div><p>Informações para ajudar você a escolher o serviço ideal e iniciar seu projeto com clareza.</p></Reveal>
         <Reveal className="faq-list" motion="soft">{questions.map(([question,answer]) => <details key={question}><summary>{question}<span aria-hidden="true"></span></summary><p>{answer}</p></details>)}</Reveal>
       </section>
-      <section className="contact" id="contato"><div className="wrap">
-        <Reveal className="contact-grid glass-contact" motion="soft">
-          <div><p className="section-label">Vamos trabalhar juntos?</p><h2>Vamos construir o próximo passo da sua marca.</h2></div>
-          <div className="contact-copy"><p>Me conte um pouco sobre o seu negócio e receba uma proposta personalizada.</p><a className="button-primary" href={wa} target="_blank" rel="noopener noreferrer">Conversar no WhatsApp <Arrow /></a><button className="inline-link" onClick={() => setQuote(!quote)} aria-expanded={quote} aria-controls="quote-form">{quote ? 'Fechar formulário −' : 'Prefiro preencher um formulário +'}</button></div>
+      <section className="contact" id="contato"><div className="wrap contact-layout-pro">
+        <Reveal className="contact-copy-pro" motion="soft">
+          <p className="section-label">Vamos trabalhar juntos?</p>
+          <h2>Vamos construir o próximo passo da sua marca.</h2>
+          <p>Me conte o que você precisa e receba uma proposta personalizada, com escopo e condições definidos antes da contratação.</p>
+          <div className="contact-direct"><a className="button-secondary" href={wa} target="_blank" rel="noopener noreferrer">Prefiro conversar direto <Arrow /></a><span>Atendimento pelo WhatsApp · Todo o Brasil</span></div>
         </Reveal>
-        {quote && <div id="quote-form" className="quote-panel"><QuoteForm /></div>}
+        <div id="quote-form" className="quote-panel"><QuoteForm /></div>
       </div></section>
     </main>
-    <footer className="footer"><div className="wrap footer-inner">
-      <Brand /><p>Sites · Sistemas · Marketing digital</p>
-      <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram <Arrow /></a>
-      <a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp <Arrow /></a>
-      <span>© {new Date().getFullYear()} Orbit Web</span>
+    <footer className="footer site-footer-pro"><div className="wrap">
+      <div className="footer-columns">
+        <div className="footer-brand-column"><Brand /><p>Desenvolvimento web, sistemas e marketing digital com atendimento personalizado.</p><a className="footer-social-link" href={site.instagram} target="_blank" rel="noopener noreferrer">@orbitweb_ <Arrow /></a></div>
+        <div><h3>Conheça</h3><a href="#portfolio">Portfólio web</a><a href="#solucoes">Catálogos e sistemas</a><a href="#marketing">Marketing</a><a href="#resultados">Depoimentos</a><a href="#sobre">Sobre a Orbit</a></div>
+        <div><h3>Serviços</h3><a href="#servicos">Sites profissionais</a><a href="#solucoes">Lojas e catálogos</a><a href="#solucoes">Sistemas personalizados</a><a href="#marketing">Gestão de redes sociais</a></div>
+        <div><h3>Contato</h3><a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp (82) 98214-3150</a><a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram da Orbit</a><a href="#contato">Solicitar orçamento</a><span>Atendimento em todo o Brasil</span></div>
+      </div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} Orbit Web. Todos os direitos reservados.</span><button type="button" onClick={() => setPrivacyOpen(true)}>Política de privacidade</button><a href="#inicio">Voltar ao início ↑</a></div>
     </div></footer>
+    {selectedProject && <ProjectDetails project={selectedProject} onDismiss={() => setSelectedProject(null)} Arrow={Arrow}/>}
+    {privacyOpen && <PrivacyInfo onDismiss={() => setPrivacyOpen(false)}/>}
+
   </>
 }

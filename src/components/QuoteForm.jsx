@@ -3,37 +3,18 @@ import { site, whatsappLink } from '../config/site'
 import { deadlines, projectTypes } from '../data/process'
 import { WhatsAppIcon } from './Icons.jsx'
 
-const initial = { name: '', phone: '', type: '', deadline: '', details: '' }
-
-function formatPhone(value) {
-  const d = value.replace(/\D/g, '').slice(0, 11)
-  if (d.length <= 2) return d
-  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`
-  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`
-  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
-}
-
-function validate(v) {
-  const errors = {}
-  if (v.name.trim().length < 2) errors.name = 'Informe seu nome.'
-  const digits = v.phone.replace(/\D/g, '')
-  if (digits.length < 10 || digits.length > 11) {
-    errors.phone = 'Informe seu WhatsApp com DDD. Exemplo: (11) 91234-5678.'
-  }
-  if (!v.type) errors.type = 'Escolha o tipo de projeto.'
-  return errors
-}
+const initial = { name: '', business: '', segment: '', type: '', goal: '', deadline: '', budget: '', details: '' }
+const segments = ['Personal trainer / academia','Nutrição','Psicologia / saúde','Comércio / loja','Gastronomia / eventos','Arquitetura / construção','Serviços profissionais','Outro segmento']
+const goals = ['Conquistar novos clientes','Apresentar minha empresa ou serviços','Vender produtos online','Organizar atendimentos ou processos','Melhorar minha presença nas redes sociais','Outro objetivo']
+const budgets = ['Até R$ 500','R$ 500 a R$ 1.000','R$ 1.000 a R$ 2.000','R$ 2.000 a R$ 5.000','Acima de R$ 5.000','Quero receber uma orientação']
 
 function buildMessage(v) {
-  const lines = [
-    `Olá, ${site.name}! Vim pelo site e gostaria de pedir um orçamento.`,
-    '',
-    `Nome: ${v.name.trim()}`,
-    `WhatsApp: ${v.phone}`,
-    `Tipo de projeto: ${v.type}`,
-  ]
-  if (v.deadline) lines.push(`Prazo: ${v.deadline}`)
-  if (v.details.trim()) lines.push('', `Detalhes: ${v.details.trim()}`)
+  const lines = ['Olá, '+site.name+'! Vim pelo site e gostaria de solicitar um orçamento.', '', 'Nome: '+v.name.trim(), 'Segmento: '+v.segment, 'Serviço: '+v.type]
+  if (v.business.trim()) lines.push('Negócio/perfil: '+v.business.trim())
+  if (v.goal) lines.push('Objetivo: '+v.goal)
+  if (v.deadline) lines.push('Prazo desejado: '+v.deadline)
+  if (v.budget) lines.push('Faixa de investimento: '+v.budget)
+  if (v.details.trim()) lines.push('', 'Detalhes: '+v.details.trim())
   return lines.join('\n')
 }
 
@@ -42,16 +23,17 @@ export default function QuoteForm() {
   const [errors, setErrors] = useState({})
   const [sentLink, setSentLink] = useState('')
   const fields = useRef({})
-
-  const set = (name) => (e) => {
-    const value = name === 'phone' ? formatPhone(e.target.value) : e.target.value
-    setValues((v) => ({ ...v, [name]: value }))
-    if (errors[name]) setErrors((er) => ({ ...er, [name]: undefined }))
+  const set = name => e => {
+    setValues(v => ({ ...v, [name]: e.target.value }))
+    if (errors[name]) setErrors(previous => ({ ...previous, [name]: undefined }))
+    setSentLink('')
   }
-
-  const onSubmit = (e) => {
+  const onSubmit = e => {
     e.preventDefault()
-    const found = validate(values)
+    const found = {}
+    if (values.name.trim().length < 2) found.name = 'Informe seu nome.'
+    if (!values.segment) found.segment = 'Selecione o segmento do seu negócio.'
+    if (!values.type) found.type = 'Escolha o serviço de interesse.'
     setErrors(found)
     const first = Object.keys(found)[0]
     if (first) {
@@ -62,75 +44,29 @@ export default function QuoteForm() {
     setSentLink(link)
     window.open(link, '_blank', 'noopener,noreferrer')
   }
-
-  const field = (name) => ({
-    id: `f-${name}`,
-    name,
-    value: values[name],
-    onChange: set(name),
-    ref: (el) => (fields.current[name] = el),
-    'aria-invalid': errors[name] ? 'true' : undefined,
-    'aria-describedby': errors[name] ? `e-${name}` : undefined,
+  const field = name => ({
+    id:'f-'+name, name, value:values[name], onChange:set(name),
+    ref:el => { fields.current[name] = el },
+    'aria-invalid':errors[name] ? 'true' : undefined,
+    'aria-describedby':errors[name] ? 'e-'+name : undefined,
   })
-
-  return (
-    <form className="form" onSubmit={onSubmit} noValidate>
-      <h3 className="form__title">Pedir orçamento</h3>
-
-      <div className="form__row">
-        <label htmlFor="f-name">Seu nome</label>
-        <input type="text" autoComplete="name" {...field('name')} />
-        {errors.name && <p className="form__error" id="e-name">{errors.name}</p>}
-      </div>
-
-      <div className="form__row">
-        <label htmlFor="f-phone">Seu WhatsApp</label>
-        <input type="tel" inputMode="tel" autoComplete="tel-national" placeholder="(11) 91234-5678" {...field('phone')} />
-        {errors.phone && <p className="form__error" id="e-phone">{errors.phone}</p>}
-      </div>
-
-      <div className="form__grid">
-        <div className="form__row">
-          <label htmlFor="f-type">Tipo de projeto</label>
-          <select {...field('type')}>
-            <option value="">Selecione</option>
-            {projectTypes.map((t) => (
-              <option key={t} value={t}>{t}</option>
-            ))}
-          </select>
-          {errors.type && <p className="form__error" id="e-type">{errors.type}</p>}
-        </div>
-        <div className="form__row">
-          <label htmlFor="f-deadline">Prazo desejado <span className="form__opt">(opcional)</span></label>
-          <select {...field('deadline')}>
-            <option value="">Selecione</option>
-            {deadlines.map((d) => (
-              <option key={d} value={d}>{d}</option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div className="form__row">
-        <label htmlFor="f-details">Conte sobre o projeto <span className="form__opt">(opcional)</span></label>
-        <textarea rows="4" {...field('details')} />
-      </div>
-
-      <button type="submit" className="btn btn--primary btn--block">
-        <WhatsAppIcon /> Enviar pelo WhatsApp
-      </button>
-      <p className="form__note">
-        Ao enviar, o WhatsApp abre com sua mensagem pronta. Seus dados não ficam guardados neste site.
-      </p>
-
-      <div className="form__status" role="status" aria-live="polite">
-        {sentLink && (
-          <p>
-            Mensagem pronta! Se o WhatsApp não abriu,{' '}
-            <a href={sentLink} target="_blank" rel="noopener noreferrer">toque aqui para abrir</a>.
-          </p>
-        )}
-      </div>
-    </form>
-  )
+  function error(name) { return errors[name] && <p className="form__error" id={'e-'+name}>{errors[name]}</p> }
+  function select(name,label,options,required = false) {
+    return <div className="form__row"><label htmlFor={'f-'+name}>{label}{!required && <span className="form__opt"> (opcional)</span>}</label><select {...field(name)} required={required}><option value="">Selecione</option>{options.map(option => <option key={option} value={option}>{option}</option>)}</select>{error(name)}</div>
+  }
+  return <form className="form orbit-quote-form" onSubmit={onSubmit} noValidate>
+    <h3 className="form__title">Solicite uma proposta</h3>
+    <p className="quote-intro">Conte um pouco sobre o seu negócio. Você escolhe se deseja enviar a mensagem pelo WhatsApp.</p>
+    <div className="form__grid">
+      <div className="form__row"><label htmlFor="f-name">Seu nome</label><input type="text" autoComplete="name" maxLength="100" required placeholder="Como podemos chamar você?" {...field('name')}/>{error('name')}</div>
+      <div className="form__row"><label htmlFor="f-business">Empresa ou Instagram <span className="form__opt">(opcional)</span></label><input type="text" autoComplete="organization" maxLength="120" placeholder="Nome ou @perfil" {...field('business')}/></div>
+    </div>
+    <div className="form__grid">{select('segment','Segmento',segments,true)}{select('type','Qual serviço você precisa?',projectTypes,true)}</div>
+    {select('goal','Objetivo principal',goals)}
+    <div className="form__grid">{select('deadline','Prazo desejado',deadlines)}{select('budget','Faixa de investimento',budgets)}</div>
+    <div className="form__row"><label htmlFor="f-details">Detalhes do projeto <span className="form__opt">(opcional)</span></label><textarea rows="3" maxLength="1500" placeholder="O que você gostaria de criar ou melhorar?" {...field('details')}/></div>
+    <button type="submit" className="button-primary quote-submit"><WhatsAppIcon/> Continuar no WhatsApp</button>
+    <p className="form__note">O site não armazena seus dados. O WhatsApp abrirá com uma mensagem pronta; o envio é feito por você.</p>
+    <div className="form__status" role="status" aria-live="polite">{sentLink && <p>Mensagem preparada! Se o WhatsApp não abriu, <a href={sentLink} target="_blank" rel="noopener noreferrer">toque aqui para abrir.</a></p>}</div>
+  </form>
 }
