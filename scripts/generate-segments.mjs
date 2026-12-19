@@ -81,20 +81,3 @@ ${privacySections.map(([h,b])=>`<article class="legal-block"><h2>${esc(h)}</h2><
 <div id="segment-controls"></div>
 ${analytics}<script type="module" src="/src/segment-page.jsx"></script></body></html>`
 mkdirSync('politica-de-privacidade',{recursive:true}); writeFileSync('politica-de-privacidade/index.html',privacyHtml)
-
-const notFoundHtml = `<!doctype html>
-<html lang="pt-BR"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Página não encontrada | Orbit Web</title><meta name="robots" content="noindex">
-<meta name="theme-color" content="#faf9f6"><link rel="icon" href="/favicon.png" type="image/png">
-</head><body class="segment-page">
-${header}
-<main class="wrap legal-page" id="conteudo">
-<section class="segment-section"><p class="section-label">Erro 404</p><h1>Essa página saiu de órbita.</h1><p class="segment-intro">O endereço que você abriu não existe ou foi alterado. Volte para o início ou conheça os projetos da Orbit Web.</p>
-<div class="legal-actions"><a class="button-primary" href="/">Voltar ao início${arrow}</a> <a class="button-secondary" href="/#portfolio">Ver projetos${arrow}</a></div>
-</section>
-</main>
-<footer class="segment-footer wrap">${brand}<span>Desenvolvimento web e marketing digital · Todo o Brasil</span><a href="/politica-de-privacidade/">Política de privacidade</a></footer>
-<div id="segment-controls"></div>
-<script type="module" src="/src/segment-page.jsx"></script></body></html>`
-writeFileSync('404.html',notFoundHtml)

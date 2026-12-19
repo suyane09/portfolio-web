@@ -607,6 +607,3 @@ summary:focus-visible,[tabindex='0']:focus-visible{outline:3px solid #8858f0;out
 @media(max-width:650px){.back-to-top{left:12px;bottom:12px;width:44px;height:44px}.conversion-consent{left:10px;right:10px;bottom:10px;width:auto;padding:13px;gap:10px}.conversion-consent p{font-size:12px;gap:4px}.conversion-consent p strong{font-size:14px}.conversion-consent>div>button{min-height:40px;padding:8px;font-size:12px}}
 
 body:has(.conversion-consent) .back-to-top{display:none}
-body:has(.conversion-consent) .wa-float{display:none}
-@media(max-width:560px){.advantages-grid,.steps{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;margin-inline:-18px;padding:4px 18px 14px;scrollbar-width:none}.advantages-grid::-webkit-scrollbar,.steps::-webkit-scrollbar{display:none}.advantages-grid>*,.steps>*{flex:0 0 82%;scroll-snap-align:start}}
-

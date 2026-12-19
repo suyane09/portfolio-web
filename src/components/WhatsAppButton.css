@@ -8,18 +8,18 @@
   gap: 10px;
   height: 56px;
   padding: 0 15px;
-  border: 2px solid #faf9f6;
+  border: 2px solid var(--bg);
   border-radius: 999px;
-  background: #14833f;
+  background: var(--wa);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 8px 24px rgba(20, 131, 63, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
   transition: transform 0.18s, background-color 0.18s;
 }
 
 .wa-float:hover {
-  background: #0f6a33;
+  background: #0f8a40;
   transform: translateY(-2px);
 }
 
