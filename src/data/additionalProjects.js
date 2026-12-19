@@ -18,7 +18,7 @@ export const additionalProjects = [
   },
   {
     "id": "muvfitness",
-    "title": "MÜV Fitness",
+    "title": "MUV Fitness",
     "type": "Loja virtual · Moda fitness",
     "category": "Comércio",
     "url": "https://muvfiitness.com.br/",
@@ -30,7 +30,7 @@ export const additionalProjects = [
       "Navegação adaptada ao celular"
     ],
     "image": "/projects/orbit-muvfitness.webp",
-    "imageAlt": "Captura real do site de MÜV Fitness"
+    "imageAlt": "Captura real do site de MUV Fitness"
   },
   {
     "id": "fernando",
@@ -127,35 +127,5 @@ export const additionalProjects = [
     ],
     "image": "/projects/orbit-guedes.webp",
     "imageAlt": "Captura real do site de Guedes Shirts"
-  },
-  {
-    "id": "lumini",
-    "title": "Lumini Semijoias",
-    "type": "Site comercial · Semijoias",
-    "category": "Comércio",
-    "url": "https://luminisemijoias.vercel.app/",
-    "description": "Site comercial e vitrine de semijoias, com imagens e informações das peças e acesso ao atendimento.",
-    "features": [
-      "Vitrine de produtos",
-      "Categorias e detalhes das peças",
-      "Contato pelo WhatsApp"
-    ],
-    "image": "/projects/orbit-lumini.webp",
-    "imageAlt": "Captura real do site de Lumini Semijoias"
-  },
-  {
-    "id": "sushi",
-    "title": "Sushi by Fábio",
-    "type": "Site comercial · Buffet de eventos",
-    "category": "Comércio",
-    "url": "https://sushibyfabio.vercel.app/",
-    "description": "Site para divulgar o buffet japonês, apresentar o serviço de eventos e organizar o cardápio para solicitação de orçamento.",
-    "features": [
-      "Apresentação dos serviços",
-      "Cardápio por categorias",
-      "Solicitação de orçamento"
-    ],
-    "image": "/projects/orbit-sushi.webp",
-    "imageAlt": "Captura real do site de Sushi by Fábio"
   }
 ]
