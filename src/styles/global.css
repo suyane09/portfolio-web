@@ -590,3 +590,11 @@ main, .orbit-home, .portfolio, .services, .contact, .footer { min-width:0; max-w
 
 .conversion-consent{position:fixed;z-index:45;bottom:16px;right:16px;width:min(420px,calc(100% - 32px));padding:19px;background:#fcfafc;border:1px solid #ddd3e9;border-radius:16px;box-shadow:0 12px 45px #261b3a2d;display:grid;gap:14px;color:#27202e}
 .conversion-consent p{font-size:13px;line-height:1.45;display:grid;gap:7px}.conversion-consent p strong{font-size:16px}.conversion-consent>div{display:flex;gap:7px;flex-wrap:wrap}.conversion-consent>div>button{flex:1;min-width:100px;padding:9px 10px;font-size:13px;border:1px solid #cfc5dc;border-radius:9px;font-weight:600}.consent-accept{background:#3c285f;color:#fff}.consent-decline{background:#f5f1f9;color:#30243b}.consent-policy,.quote-reopen{background:none;border:0;padding:0;text-decoration:underline;color:#6040a2;text-align:left;font:inherit;justify-self:start}
+
+/* Accessibility and responsive interaction refinements */
+summary:focus-visible,[tabindex='0']:focus-visible{outline:3px solid #8858f0;outline-offset:4px}
+.skip-link:focus{color:#181717;box-shadow:0 0 0 3px #6740cc}
+.filters button,.menu-toggle,.device-gallery-controls button,.orbit-stories-buttons button{min-height:44px}
+@media(min-width:901px){.process .steps{grid-template-columns:repeat(3,minmax(0,1fr))}.advantages .advantages-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal-pending{opacity:1!important;transform:none!important}}
+@media(max-width:650px){.orbit-story-card{backdrop-filter:none;-webkit-backdrop-filter:none}.form input,.form select,.form textarea{font-size:16px}}
