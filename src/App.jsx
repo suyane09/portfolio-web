@@ -106,6 +106,8 @@ function ProjectCard({ project, index = 0 }) {
 const projectStories = [
   { id: 'feedback-alunos', name: 'Cliente da Orbit Web', area: 'Site para consultoria fitness', label: 'Mensagem recebida pelo WhatsApp', quotes: ['Quero agradecer por ter feito o site pra mim. Através dele, em menos de 24 horas, com o link consegui 39 novos alunos que elogiaram bastante a praticidade.'], highlight: true },
   { id: 'feedback-indicacao', name: 'Cliente da Orbit Web', area: 'Site para consultoria fitness', label: 'Mensagens recebidas pelo WhatsApp', quotes: ['Mostrei seu trabalho! Estou sempre falando de você aqui.', 'Enquanto tô voando com seu site...'] },
+  { id: 'feedback-praticidade', name: 'Cliente da Orbit Web', area: 'Desenvolvimento de site', label: 'Feedback resumido pela Orbit', headline: 'Praticidade e uma imagem mais profissional', copy: 'O cliente destacou a praticidade do site, a organização das informações e uma presença online mais profissional, que facilitou a chegada de novos clientes.' },
+  { id: 'feedback-atendimento', name: 'Cliente da Orbit Web', area: 'Desenvolvimento de site', label: 'Feedback resumido pela Orbit', headline: 'Mais clientes e atendimento facilitado', copy: 'O cliente relatou que o link ajudou a conquistar mais clientes. Mesmo quando não conseguia responder na hora, o site permitia que as pessoas conhecessem os serviços e esclarecessem suas principais dúvidas.' },
   { id: 'resultado-consultorias', name: 'Cliente da Orbit Web', area: 'Site para personal trainer', label: 'Resultado informado pela Orbit', headline: '3 consultorias em menos de 24 horas', copy: 'Consultorias fechadas após a publicação do site do profissional. Um resultado informado pela Orbit Web, não uma mensagem direta do cliente.' },
 ]
 const storiesStyles = `
@@ -118,8 +120,8 @@ const storiesStyles = `
   .orbit-stories-track::-webkit-scrollbar-thumb {background:#c8b9df;border-radius:9px}
   .orbit-story-card {flex:0 0 calc((100% - 16px)/2);min-width:0;display:flex;flex-direction:column;gap:14px;scroll-snap-align:start;padding:22px;border:1px solid rgba(255,255,255,.82);border-radius:20px;background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.43));box-shadow:0 7px 16px rgba(46,25,78,.07),inset 0 0 0 1px rgba(114,78,172,.09);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
   .orbit-story-card.is-highlight {background:linear-gradient(150deg,#fdfaff,#e7ddf8);border-color:#fff;box-shadow:0 8px 18px rgba(80,43,133,.12),inset 0 0 0 1px rgba(119,70,190,.13)}
-  .orbit-story-person {display:flex;align-items:center;gap:12px;min-height:54px}
-  .orbit-story-quote-icon {width:51px;height:51px;flex:0 0 51px;display:grid;place-items:center;border-radius:14px;border:1px solid rgba(117,73,177,.14);background:rgba(116,68,192,.09);color:#6e45bd;font-family:Georgia,serif;font-size:50px;font-weight:700;line-height:1;padding-top:15px}
+  .orbit-story-person {display:flex;align-items:center;gap:10px;min-height:38px}
+  .orbit-story-brand {width:36px;height:34px;flex:0 0 36px;display:block;object-fit:contain;object-position:center;max-width:36px;filter:drop-shadow(0 1px 2px rgba(82,43,141,.12))}
   .orbit-story-quote {margin:0;display:flex;flex-direction:column;gap:13px;font-size:clamp(20px,2.05vw,29px);font-weight:540;line-height:1.38;letter-spacing:-.028em;color:#30263e;overflow-wrap:break-word}
   .orbit-story-quote p {margin:0}
   .orbit-story-card.is-highlight .orbit-story-quote {color:#4e2b94}
@@ -182,18 +184,18 @@ function ProjectStories() {
     <style>{storiesStyles}</style>
     <Reveal className="section-heading">
       <div><p className="section-label">Depoimentos e resultados</p><h2 id="orbit-stories-heading">O que nossos clientes dizem.</h2></div>
-      <p>Mensagens de profissionais que já confiaram à Orbit Web o desenvolvimento de sua presença digital.</p>
+      <p>Mensagens e feedbacks de profissionais que já confiaram à Orbit Web o desenvolvimento de sua presença digital.</p>
     </Reveal>
     <div ref={shellRef} className="orbit-stories-shell" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocusCapture={() => setFocus(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocus(false) }}>
       <div id="orbit-stories-track" className="orbit-stories-track" ref={trackRef} role="region" aria-label="Depoimentos e resultados da Orbit Web" tabIndex={0} onTouchStart={() => setPaused(true)}>
         {projectStories.map(story => <article key={story.id} className={'orbit-story-card'+(story.highlight ? ' is-highlight' : '')}>
-          <div className="orbit-story-person"><span className="orbit-story-quote-icon" aria-hidden="true">{story.quotes ? '“' : '↗'}</span><div><strong>{story.name}</strong><span>{story.area}</span></div></div>
+          <div className="orbit-story-person"><img className="orbit-story-brand" src="/orbit-symbol-purple.png" alt="" width="36" height="34" /><div><strong>{story.name}</strong><span>{story.area}</span></div></div>
           <p className="orbit-story-label">{story.label}</p>
           {story.quotes ? <blockquote className="orbit-story-quote">{story.quotes.map(quote => <p key={quote}>“{quote}”</p>)}</blockquote> : <><h3>{story.headline}</h3><p className="orbit-story-copy">{story.copy}</p></>}
         </article>)}
       </div>
       <div className="orbit-stories-controls">
-        <p>Trechos de mensagens reais com nomes omitidos e pequenos ajustes de escrita. Resultados individuais podem variar.</p>
+        <p>Mensagens e resumos de feedbacks informados à Orbit, com nomes omitidos. Resultados individuais podem variar.</p>
         <div className="orbit-stories-buttons" role="group" aria-label="Controles do carrossel">
           <button type="button" aria-label="Card anterior" aria-controls="orbit-stories-track" onClick={() => {setPaused(true);move(-1)}}><Arrow diagonal={false}/></button>
           {!reduceMotion && <button type="button" aria-label={paused ? 'Reproduzir carrossel' : 'Pausar carrossel'} onClick={() => setPaused(value => !value)}>{paused ? 'Reproduzir' : 'Pausar'}</button>}
