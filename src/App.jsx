@@ -4,6 +4,7 @@ import { site, whatsappLink, whatsappMessages } from './config/site'
 import QuoteForm from './components/QuoteForm'
 import GlassFolders from './components/GlassFolders'
 import { ProjectDetails, PrivacyInfo } from './components/PortfolioExtras'
+import WhatsAppButton from './components/WhatsAppButton'
 import { additionalProjects } from './data/additionalProjects'
 import { DeviceComposition } from './components/ProjectDevices'
 import ConversionConsent from './components/ConversionConsent'
@@ -301,7 +302,7 @@ export default function App() {
         </Reveal>
         <div className="portfolio-proof" aria-label="Experiência da Orbit Web">
           <div><strong>Sob medida</strong><span>design alinhado à identidade de cada marca</span></div>
-          <div><strong>39</strong><span>novos alunos em menos de 24h, relato de um cliente</span></div>
+          <div><strong>{orderedProjects.length}</strong><span>projetos reais de diferentes segmentos</span></div>
           <div><strong>Todo o Brasil</strong><span>atendimento direto e remoto</span></div>
         </div>
         <div className="filters" role="group" aria-label="Filtrar projetos">
@@ -405,6 +406,7 @@ export default function App() {
     </div></footer>
     {selectedProject && <ProjectDetails project={selectedProject} onDismiss={() => setSelectedProject(null)} Arrow={Arrow}/>}
     {privacyOpen && <PrivacyInfo onDismiss={() => setPrivacyOpen(false)}/>}
+    {showTop && <WhatsAppButton/>}
     {showTop && <button type="button" className="back-to-top" aria-label="Voltar ao topo" onClick={() => window.scrollTo({ top: 0 })}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>}
     <ConversionConsent onPrivacy={() => setPrivacyOpen(true)}/>
 
