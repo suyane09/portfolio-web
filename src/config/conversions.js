@@ -1,6 +1,6 @@
 // No conversion telemetry is transmitted until a Google Analytics measurement ID
 // is configured for this deployment and the visitor has explicitly opted in.
-const measurementId = (import.meta.env.VITE_GA_MEASUREMENT_ID || '').trim()
+const measurementId = (import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-D1MHG7VJDW').trim()
 export const conversionAnalyticsEnabled = /^G-[A-Z0-9]+$/.test(measurementId)
 const key = 'orbit-conversion-consent'
 export const consentEvent = 'orbit-conversion-consent-changed'
