@@ -104,11 +104,9 @@ function ProjectCard({ project, index = 0 }) {
 }
 
 const projectStories = [
-  { name: 'Alisson Souza', area: 'Personal trainer', label: 'Resultado informado pela Orbit', headline: '3 consultorias em menos de 24h', copy: 'Resultado registrado após a publicação. O site apresenta sua metodologia, os serviços de consultoria e o contato direto pelo WhatsApp.', image: '/projects/alisson-souza.webp', url: 'https://alissonsouza.vercel.app/', highlight: true },
-  { name: 'João Veloso Personal', area: 'Personal trainer', label: 'Projeto realizado', headline: 'Método e serviços em um só lugar', copy: 'Site institucional para apresentar o método VERTEX, os serviços e a identidade do profissional.', image: '/projects/joao-veloso.webp', url: 'https://joaovelosopersonal.vercel.app/' },
-  { name: 'Procópio Team', area: 'Nutrição esportiva', label: 'Projeto realizado', headline: 'Uma presença digital própria', copy: 'Site institucional desenvolvido com a identidade da marca para apresentar seu trabalho em nutrição esportiva.', image: '/projects/procopio.jpg', url: 'https://procopioteam.com.br/' },
-  { name: 'Império Óptico', area: 'Comércio', label: 'Projeto realizado', headline: 'Informações e contatos organizados', copy: 'Página de links personalizada para centralizar os principais canais de contato da ótica.', image: '/projects/imperio-optico.jpg', url: 'https://imperiooptico.vercel.app/' },
-  { name: 'Lumini Semijoias', area: 'Marketing e social media', label: 'Trabalho realizado', headline: 'Conteúdo alinhado à identidade da marca', copy: 'Artes de produto e campanha sazonal desenvolvidas para apresentar as coleções e valorizar os detalhes das peças.', image: '/marketing/lumini-conjunto-azul.webp', url: '#marketing' },
+  { id: 'feedback-alunos', name: 'Cliente da Orbit Web', area: 'Site para consultoria fitness', label: 'Mensagem recebida pelo WhatsApp', quotes: ['Quero agradecer por ter feito o site pra mim. Através dele, em menos de 24 horas, com o link consegui 39 novos alunos que elogiaram bastante a praticidade.'], highlight: true },
+  { id: 'feedback-indicacao', name: 'Cliente da Orbit Web', area: 'Site para consultoria fitness', label: 'Mensagens recebidas pelo WhatsApp', quotes: ['Mostrei seu trabalho! Estou sempre falando de você aqui.', 'Enquanto tô voando com seu site...'] },
+  { id: 'resultado-consultorias', name: 'Cliente da Orbit Web', area: 'Site para personal trainer', label: 'Resultado informado pela Orbit', headline: '3 consultorias em menos de 24 horas', copy: 'Consultorias fechadas após a publicação do site do profissional. Um resultado informado pela Orbit Web, não uma mensagem direta do cliente.' },
 ]
 const storiesStyles = `
   .orbit-stories {padding-block:clamp(52px,7vw,94px);border-top:1px solid var(--line);min-width:0}
@@ -118,10 +116,13 @@ const storiesStyles = `
   .orbit-stories-track {display:flex;gap:16px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#c8b9df transparent;padding:3px 2px 14px;min-width:0;max-width:100%;align-items:stretch;-webkit-overflow-scrolling:touch}
   .orbit-stories-track::-webkit-scrollbar {height:5px}
   .orbit-stories-track::-webkit-scrollbar-thumb {background:#c8b9df;border-radius:9px}
-  .orbit-story-card {flex:0 0 calc((100% - 32px)/3);min-width:0;display:flex;flex-direction:column;gap:14px;scroll-snap-align:start;padding:22px;border:1px solid rgba(255,255,255,.82);border-radius:20px;background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.43));box-shadow:0 7px 16px rgba(46,25,78,.07),inset 0 0 0 1px rgba(114,78,172,.09);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .orbit-story-card {flex:0 0 calc((100% - 16px)/2);min-width:0;display:flex;flex-direction:column;gap:14px;scroll-snap-align:start;padding:22px;border:1px solid rgba(255,255,255,.82);border-radius:20px;background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.43));box-shadow:0 7px 16px rgba(46,25,78,.07),inset 0 0 0 1px rgba(114,78,172,.09);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
   .orbit-story-card.is-highlight {background:linear-gradient(150deg,#fdfaff,#e7ddf8);border-color:#fff;box-shadow:0 8px 18px rgba(80,43,133,.12),inset 0 0 0 1px rgba(119,70,190,.13)}
   .orbit-story-person {display:flex;align-items:center;gap:12px;min-height:54px}
-  .orbit-story-thumb {width:58px;height:49px;flex:0 0 58px;border:1px solid rgba(89,67,125,.17);border-radius:10px;object-fit:cover;object-position:top;background:#e6e0ee}
+  .orbit-story-quote-icon {width:51px;height:51px;flex:0 0 51px;display:grid;place-items:center;border-radius:14px;border:1px solid rgba(117,73,177,.14);background:rgba(116,68,192,.09);color:#6e45bd;font-family:Georgia,serif;font-size:50px;font-weight:700;line-height:1;padding-top:15px}
+  .orbit-story-quote {margin:0;display:flex;flex-direction:column;gap:13px;font-size:clamp(20px,2.05vw,29px);font-weight:540;line-height:1.38;letter-spacing:-.028em;color:#30263e;overflow-wrap:break-word}
+  .orbit-story-quote p {margin:0}
+  .orbit-story-card.is-highlight .orbit-story-quote {color:#4e2b94}
   .orbit-story-person strong {font-size:15px;font-weight:700;line-height:1.25;display:block}
   .orbit-story-person span {font-size:12px;color:#675e72;display:block;margin-top:4px;line-height:1.3}
   .orbit-story-label {font-size:11px;font-weight:700;color:#6241a0;text-transform:uppercase;letter-spacing:.06em;line-height:1.4;margin-top:3px}
@@ -138,7 +139,7 @@ const storiesStyles = `
   .orbit-stories-buttons button svg {width:17px;height:17px}
   .orbit-stories-buttons button:first-child svg {transform:rotate(180deg)}
   @media(max-width:1050px){.orbit-story-card{flex-basis:calc((100% - 16px)/2)}}
-  @media(max-width:650px){.orbit-stories-shell{padding:15px 12px;border-radius:20px}.orbit-story-card{flex-basis:88%;padding:20px;gap:12px;min-height:270px}.orbit-story-card h3{font-size:27px}.orbit-stories-track{gap:12px}.orbit-stories-controls{margin-top:10px}.orbit-stories-buttons{margin-left:0}.orbit-stories-controls p{font-size:11px}}
+  @media(max-width:650px){.orbit-stories-shell{padding:15px 12px;border-radius:20px}.orbit-story-card{flex-basis:88%;padding:20px;gap:12px;min-height:270px}.orbit-story-card h3{font-size:27px}.orbit-story-quote{font-size:20px;line-height:1.45}.orbit-stories-track{gap:12px}.orbit-stories-controls{margin-top:10px}.orbit-stories-buttons{margin-left:0}.orbit-stories-controls p{font-size:11px}}
 `
 function ProjectStories() {
   const trackRef = useRef(null)
@@ -180,25 +181,23 @@ function ProjectStories() {
   return <section className="orbit-stories wrap" id="resultados" aria-labelledby="orbit-stories-heading">
     <style>{storiesStyles}</style>
     <Reveal className="section-heading">
-      <div><p className="section-label">Projetos e resultados</p><h2 id="orbit-stories-heading">O trabalho da Orbit na prática.</h2></div>
-      <p>Conheça algumas entregas e resultados de projetos desenvolvidos para profissionais e empresas.</p>
+      <div><p className="section-label">Depoimentos e resultados</p><h2 id="orbit-stories-heading">O que nossos clientes dizem.</h2></div>
+      <p>Mensagens de profissionais que já confiaram à Orbit Web o desenvolvimento de sua presença digital.</p>
     </Reveal>
     <div ref={shellRef} className="orbit-stories-shell" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocusCapture={() => setFocus(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocus(false) }}>
-      <div id="orbit-stories-track" className="orbit-stories-track" ref={trackRef} role="region" aria-label="Projetos e resultados da Orbit Web" tabIndex={0} onTouchStart={() => setPaused(true)}>
-        {projectStories.map(story => <article key={story.name} className={'orbit-story-card'+(story.highlight ? ' is-highlight' : '')}>
-          <div className="orbit-story-person"><img className="orbit-story-thumb" src={story.image} alt="" loading="lazy" width="58" height="49"/><div><strong>{story.name}</strong><span>{story.area}</span></div></div>
+      <div id="orbit-stories-track" className="orbit-stories-track" ref={trackRef} role="region" aria-label="Depoimentos e resultados da Orbit Web" tabIndex={0} onTouchStart={() => setPaused(true)}>
+        {projectStories.map(story => <article key={story.id} className={'orbit-story-card'+(story.highlight ? ' is-highlight' : '')}>
+          <div className="orbit-story-person"><span className="orbit-story-quote-icon" aria-hidden="true">{story.quotes ? '“' : '↗'}</span><div><strong>{story.name}</strong><span>{story.area}</span></div></div>
           <p className="orbit-story-label">{story.label}</p>
-          <h3>{story.headline}</h3>
-          <p className="orbit-story-copy">{story.copy}</p>
-          <a className="inline-link" href={story.url} target={story.url.startsWith('#') ? undefined : '_blank'} rel={story.url.startsWith('#') ? undefined : 'noopener noreferrer'}>Conhecer projeto <Arrow /></a>
+          {story.quotes ? <blockquote className="orbit-story-quote">{story.quotes.map(quote => <p key={quote}>“{quote}”</p>)}</blockquote> : <><h3>{story.headline}</h3><p className="orbit-story-copy">{story.copy}</p></>}
         </article>)}
       </div>
       <div className="orbit-stories-controls">
-        <p>Resultados individuais não representam garantia de desempenho em outros projetos.</p>
+        <p>Trechos de mensagens reais com nomes omitidos e pequenos ajustes de escrita. Resultados individuais podem variar.</p>
         <div className="orbit-stories-buttons" role="group" aria-label="Controles do carrossel">
-          <button type="button" aria-label="Projeto anterior" aria-controls="orbit-stories-track" onClick={() => {setPaused(true);move(-1)}}><Arrow diagonal={false}/></button>
+          <button type="button" aria-label="Card anterior" aria-controls="orbit-stories-track" onClick={() => {setPaused(true);move(-1)}}><Arrow diagonal={false}/></button>
           {!reduceMotion && <button type="button" aria-label={paused ? 'Reproduzir carrossel' : 'Pausar carrossel'} onClick={() => setPaused(value => !value)}>{paused ? 'Reproduzir' : 'Pausar'}</button>}
-          <button type="button" aria-label="Próximo projeto" aria-controls="orbit-stories-track" onClick={() => {setPaused(true);move(1)}}><Arrow diagonal={false}/></button>
+          <button type="button" aria-label="Próximo card" aria-controls="orbit-stories-track" onClick={() => {setPaused(true);move(1)}}><Arrow diagonal={false}/></button>
         </div>
       </div>
     </div>
@@ -233,7 +232,7 @@ export default function App() {
       <div className="wrap header-inner">
         <Brand />
         <nav id="mobile-links" className={menu ? 'navigation open' : 'navigation'} aria-label="Menu principal">
-          {[['#portfolio','Portfólio'],['#marketing','Marketing'],['#resultados','Resultados'],['#servicos','Serviços'],['#sobre','Sobre'],['#duvidas','Dúvidas']].map(([href,label]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>)}
+          {[['#portfolio','Portfólio'],['#marketing','Marketing'],['#resultados','Depoimentos'],['#servicos','Serviços'],['#sobre','Sobre'],['#duvidas','Dúvidas']].map(([href,label]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>)}
           <a className="nav-contact" href="#contato" onClick={() => setMenu(false)}>Pedir orçamento <Arrow /></a>
         </nav>
         <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="mobile-links">{menu ? 'Fechar −' : 'Menu +'}</button>
