@@ -302,7 +302,7 @@ export default function App() {
         </Reveal>
         <div className="portfolio-proof" aria-label="Experiência da Orbit Web">
           <div><strong>Sob medida</strong><span>design alinhado à identidade de cada marca</span></div>
-          <div><strong>{orderedProjects.length}</strong><span>projetos reais de diferentes segmentos</span></div>
+          <div><strong>Responsivo</strong><span>pensado para celular e computador</span></div>
           <div><strong>Todo o Brasil</strong><span>atendimento direto e remoto</span></div>
         </div>
         <div className="filters" role="group" aria-label="Filtrar projetos">
