@@ -388,7 +388,7 @@ export default function App() {
         <div><h3>Serviços</h3><a href="#servicos">Sites profissionais</a><a href="#servicos">Lojas e catálogos</a><a href="#servicos">Sistemas personalizados</a><a href="#marketing">Gestão de redes sociais</a></div>
         <div><h3>Contato</h3><a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp (82) 98214-3150</a><a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram da Orbit</a><a href="#contato">Solicitar orçamento</a><span>Atendimento em todo o Brasil</span></div>
       </div>
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} Orbit Web. Todos os direitos reservados.</span><button type="button" onClick={() => setPrivacyOpen(true)}>Política de privacidade</button><a href="#inicio">Voltar ao início ↑</a></div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} Orbit Web. Todos os direitos reservados.</span><a href="/politica-de-privacidade/">Política de privacidade</a><a href="#inicio">Voltar ao início ↑</a></div>
     </div></footer>
     {selectedProject && <ProjectDetails project={selectedProject} onDismiss={() => setSelectedProject(null)} Arrow={Arrow}/>}
     {privacyOpen && <PrivacyInfo onDismiss={() => setPrivacyOpen(false)}/>}

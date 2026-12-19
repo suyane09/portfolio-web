@@ -49,7 +49,29 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Conteúdo inicial para buscadores e prévias de link; o React o substitui ao carregar. -->
+      <main>
+        <h1>Orbit Web: sites, lojas virtuais, sistemas e marketing digital</h1>
+        <p>Desenvolvemos sites, sistemas e estratégias de marketing digital para fortalecer sua marca, apresentar seu trabalho e conquistar novos clientes. Atendimento direto, projetos sob medida, em todo o Brasil.</p>
+        <h2>Serviços</h2>
+        <ul>
+          <li>Sites institucionais</li>
+          <li>Lojas virtuais</li>
+          <li>Sistemas para restaurantes e lanchonetes</li>
+          <li>Páginas para eventos e campanhas</li>
+          <li>Gestão de redes sociais e marketing digital</li>
+        </ul>
+        <h2>Sites por segmento</h2>
+        <nav aria-label="Sites por segmento">
+          <a href="/sites-para-personal-trainers/">Sites para personal trainers</a>
+          <a href="/sites-para-nutricionistas/">Sites para nutricionistas</a>
+          <a href="/sites-para-psicologos/">Sites para psicólogos</a>
+          <a href="/sites-para-lojas/">Sites para lojas</a>
+        </nav>
+        <p><a href="https://wa.me/5582982143150">Fale pelo WhatsApp para solicitar uma proposta.</a> · <a href="/politica-de-privacidade/">Política de privacidade</a></p>
+      </main>
+    </div>
     <noscript><nav aria-label="Sites por segmento"><a href="/sites-para-personal-trainers/">Sites para personal trainers</a> · <a href="/sites-para-nutricionistas/">Sites para nutricionistas</a> · <a href="/sites-para-psicologos/">Sites para psicólogos</a> · <a href="/sites-para-lojas/">Sites para lojas</a></nav><p>Orbit Web — criação de sites, lojas virtuais, sistemas e marketing digital. <a href="https://wa.me/5582982143150">Fale pelo WhatsApp para solicitar uma proposta.</a></p></noscript>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -65,8 +87,11 @@
         } catch (error) { /* Keep the page functional if storage is unavailable. */ }
         return event;
       });
+      var insights = document.createElement('script');
+      insights.defer = true;
+      insights.src = '/_vercel/insights/script.js';
+      document.head.appendChild(insights);
     </script>
-    <script defer src="/_vercel/insights/script.js"></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -35,7 +35,7 @@ function seoFiles(siteUrl, verificationToken) {
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',
-        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${siteUrl}/</loc></url>\n  ${segments.map(segment => `<url><loc>${siteUrl}${segmentPath(segment.slug)}</loc></url>`).join('\n  ')}\n</urlset>\n`,
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${siteUrl}/</loc></url>\n  ${segments.map(segment => `<url><loc>${siteUrl}${segmentPath(segment.slug)}</loc></url>`).join('\n  ')}\n  <url><loc>${siteUrl}/politica-de-privacidade/</loc></url>\n</urlset>\n`,
       })
     },
   }
@@ -47,7 +47,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), seoFiles(resolveSiteUrl(env), env.VITE_GOOGLE_SITE_VERIFICATION)],
     build: {
       rolldownOptions: {
-        input: Object.fromEntries([['main', resolve('index.html')], ...segments.map(s => [s.slug, resolve(s.slug, 'index.html')])]),
+        input: Object.fromEntries([['main', resolve('index.html')], ...segments.map(s => [s.slug, resolve(s.slug, 'index.html')]), ['privacidade', resolve('politica-de-privacidade', 'index.html')]]),
       },
     },
   }

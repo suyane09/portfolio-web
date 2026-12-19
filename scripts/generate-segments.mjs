@@ -6,7 +6,8 @@ const brand = '<a class="brand" href="/" aria-label="Orbit Web, início"><img sr
 const analytics = `<script>
 window.va = window.va || function(){(window.vaq=window.vaq||[]).push(arguments)};
 window.va('beforeSend', function(event){try{if(localStorage.getItem('orbit-analytics-opt-out')==='1')return null;if(event.url){var url=new URL(event.url,window.location.origin);url.search='';url.hash='';return Object.assign({},event,{url:url.toString()})}}catch(e){}return event});
-</script><script defer src="/_vercel/insights/script.js"></script>`
+var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s);
+</script>`
 for (const s of segments) {
  const path = segmentPath(s.slug), title = s.title+' | Orbit Web', canonical = '__SITE_URL__'+path
  const schema = JSON.stringify({'@context':'https://schema.org','@type':'Service',name:s.title,description:s.description,url:canonical,areaServed:{'@type':'Country',name:'Brasil'},provider:{'@type':'Organization',name:'Orbit Web',url:'__SITE_URL__/'}}).replaceAll('<','\\u003c')
@@ -36,8 +37,47 @@ for (const s of segments) {
 <section class="segment-cta"><div><h2>Vamos conversar sobre o seu projeto?</h2><p>Atendimento personalizado em todo o Brasil, com proposta conforme o que você precisa.</p></div><a class="button-primary" href="/#contato">Solicitar orçamento${arrow}</a></section>
 <nav class="segment-other" aria-label="Outros segmentos"><h2>Conheça também</h2>${segments.filter(x=>x.slug!==s.slug).map(x=>`<a href="${segmentPath(x.slug)}">${esc(x.label)}${arrow}</a>`).join('')}<a href="/#portfolio">Todos os projetos${arrow}</a></nav>
 </main>
-<footer class="segment-footer wrap">${brand}<span>Desenvolvimento web e marketing digital · Todo o Brasil</span><a href="https://www.instagram.com/orbitweb_/" target="_blank" rel="noopener noreferrer">@orbitweb_</a><button type="button" id="segment-privacy">Política de privacidade</button></footer>
+<footer class="segment-footer wrap">${brand}<span>Desenvolvimento web e marketing digital · Todo o Brasil</span><a href="https://www.instagram.com/orbitweb_/" target="_blank" rel="noopener noreferrer">@orbitweb_</a><a href="/politica-de-privacidade/">Política de privacidade</a></footer>
 <div id="segment-controls"></div>
 ${analytics}<script type="module" src="/src/segment-page.jsx"></script></body></html>`
  mkdirSync(s.slug,{recursive:true}); writeFileSync(s.slug+'/index.html',html)
 }
+
+const header = '<a class="segment-skip" href="#conteudo">Pular para o conteúdo</a>\n<header class="segment-header wrap">'+brand+'<nav aria-label="Menu principal"><a href="/#portfolio">Portfólio</a><a href="/#servicos">Serviços</a><a class="button-primary" href="/#contato">Pedir orçamento'+arrow+'</a></nav></header>'
+const privacyTitle = 'Política de privacidade | Orbit Web'
+const privacyDescription = 'Como a Orbit Web trata dados no site, no formulário de orçamento, nas métricas de acesso e nos contatos por WhatsApp, conforme a LGPD.'
+const privacyUrl = '__SITE_URL__/politica-de-privacidade/'
+const privacySections = [
+ ['Quem é o responsável','A Orbit Web, de Suyane Cardoso, é a responsável pelas informações tratadas neste site. Para qualquer assunto sobre seus dados, o canal de atendimento é o WhatsApp (82) 98214-3150.'],
+ ['Quais informações tratamos','Informações que você escolhe enviar ao pedir um orçamento: nome, segmento, serviço de interesse, objetivo, prazo, faixa de investimento e os detalhes que você escrever. Dados de navegação, como páginas visitadas e tipo de dispositivo, medidos de forma agregada pelas ferramentas de métricas descritas abaixo.'],
+ ['Orçamentos e contato','O formulário apenas prepara uma mensagem para você enviar pelo WhatsApp. O site não possui banco de dados de formulários e não guarda o que você digita. Quando você envia a mensagem, ela passa a ser tratada para responder ao seu pedido, elaborar propostas e prestar atendimento.'],
+ ['Métricas de acesso','Usamos a Vercel Web Analytics para acompanhar visitas e entender o uso geral do portfólio. Os endereços são registrados sem parâmetros e sem o conteúdo do formulário.'],
+ ['Métricas opcionais de conversão','Somente se você autorizar, usamos o Google Analytics para registrar visitas, cliques em links comerciais do WhatsApp e a preparação de pedidos de orçamento. Não enviamos números de telefone, textos de mensagens nem os dados preenchidos no formulário, e os recursos de publicidade do Google ficam desativados. Você pode recusar ou retirar a autorização quando quiser.'],
+ ['Serviços de terceiros','A hospedagem é feita pela Vercel. Ao abrir links para WhatsApp, Instagram ou para os sites de projetos apresentados, você passa a usar serviços com políticas de privacidade próprias.'],
+ ['Seus direitos','Conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode pedir confirmação de que tratamos seus dados, acesso, correção, anonimização, exclusão e informações sobre o compartilhamento. Basta falar com a gente pelo WhatsApp.'],
+ ['Atualizações','Esta política pode ser atualizada quando o site mudar. Última atualização: 19 de dezembro de 2026.'],
+]
+const privacySchema = JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name:'Política de privacidade',url:privacyUrl,inLanguage:'pt-BR',isPartOf:{'@type':'WebSite',name:'Orbit Web',url:'__SITE_URL__/'}}).replaceAll('<','\\u003c')
+const privacyHtml = `<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(privacyTitle)}</title><meta name="description" content="${esc(privacyDescription)}">
+<meta name="theme-color" content="#faf9f6">
+<link rel="canonical" href="${privacyUrl}"><link rel="icon" href="/favicon.png" type="image/png">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Orbit Web">
+<meta property="og:title" content="${esc(privacyTitle)}"><meta property="og:description" content="${esc(privacyDescription)}"><meta property="og:url" content="${privacyUrl}">
+<meta property="og:image" content="__SITE_URL__/og-orbit-portfolio.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${privacySchema}</script>
+</head><body class="segment-page">
+${header}
+<main class="wrap legal-page" id="conteudo">
+<nav class="segment-breadcrumb" aria-label="Localização"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Política de privacidade</span></nav>
+<section class="segment-section"><p class="section-label">Orbit Web</p><h1>Política de privacidade.</h1><p class="segment-intro">Como tratamos as informações durante a sua visita e o primeiro contato.</p>
+${privacySections.map(([h,b])=>`<article class="legal-block"><h2>${esc(h)}</h2><p>${esc(b)}</p></article>`).join('\n')}
+<div class="legal-actions"><button type="button" class="button-secondary" id="segment-privacy">Gerenciar preferências de métricas</button></div>
+</section>
+</main>
+<footer class="segment-footer wrap">${brand}<span>Desenvolvimento web e marketing digital · Todo o Brasil</span><a href="https://www.instagram.com/orbitweb_/" target="_blank" rel="noopener noreferrer">@orbitweb_</a></footer>
+<div id="segment-controls"></div>
+${analytics}<script type="module" src="/src/segment-page.jsx"></script></body></html>`
+mkdirSync('politica-de-privacidade',{recursive:true}); writeFileSync('politica-de-privacidade/index.html',privacyHtml)
