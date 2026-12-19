@@ -296,7 +296,7 @@ export default function App() {
         </div>
         <style>{`@media(min-width: 901px){.project-grid.featured-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}`}</style>
         <div id="portfolio-projects" className={featuredView ? "project-grid featured-project-grid" : "project-grid"}>{items.map((project,index) => <ProjectCard project={project} index={index} key={project.id} onProject={setSelectedProject}/>)}</div>
-        {filter === 'Todos' && projects.length > featuredProjects.length && <div className="more-row"><button className="button-secondary" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} aria-controls="portfolio-projects">{expanded ? 'Mostrar menos projetos' : 'Ver mais projetos'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button></div>}
+        {filter === 'Todos' && projects.length > featuredProjects.length && <div className="more-row"><button className="button-secondary" onClick={() => { if (expanded) { document.getElementById('portfolio')?.scrollIntoView({ block: 'start', behavior: 'instant' }); setExpanded(false); requestAnimationFrame(() => document.getElementById('portfolio')?.scrollIntoView({ block: 'start', behavior: 'instant' })); } else { setExpanded(true); } }} aria-expanded={expanded} aria-controls="portfolio-projects">{expanded ? 'Mostrar menos projetos' : 'Ver mais projetos'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button></div>}
         <a className="inline-link" href={wa} target="_blank" rel="noopener noreferrer">Quero um projeto para minha empresa <Arrow /></a>
         <nav className="orbit-segment-links" id="segmentos" aria-label="Sites por segmento">
           <h3>Encontre uma solução para o seu segmento.</h3>
