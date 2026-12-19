@@ -3,7 +3,8 @@ import { projects as originalProjects } from './data/projects'
 import { site, whatsappLink, whatsappMessages } from './config/site'
 import QuoteForm from './components/QuoteForm'
 import GlassFolders from './components/GlassFolders'
-import { DigitalSolutions, ProjectDetails, PrivacyInfo, catalogProjects } from './components/PortfolioExtras'
+import { ProjectDetails, PrivacyInfo } from './components/PortfolioExtras'
+import { additionalProjects } from './data/additionalProjects'
 
 const featured = {
   id: 'alisson-souza',
@@ -21,6 +22,7 @@ const projects = [
   { id: 'joao-veloso', title: 'João Veloso Personal', type: 'Site institucional · Método VERTEX', image: '/projects/joao-veloso.webp', url: 'https://joaovelosopersonal.vercel.app/', category: 'Personal' },
   { id: 'albuquerque', title: 'Albuquerque Imports', type: 'Página de links · Varejo', image: '/projects/albuquerque-desktop.webp', url: 'https://albuquerqueimports.vercel.app/', category: 'Comércio' },
   { id: 'sinesios', title: 'Sinesios iPhones', type: 'Página de links · Tecnologia', image: '/projects/sinesios.webp', url: 'https://sinesiosiphone.vercel.app/', category: 'Comércio' },
+  ...additionalProjects,
   ...originalProjects.map(p => ({ ...p, category: p.id === 'beatriz-reis' ? 'Psicologia' : 'Personal' })),
 ]
 // A seleção inicial apresenta um exemplo de cada segmento, sem ocultar os demais projetos dos filtros.
@@ -230,7 +232,7 @@ export default function App() {
     let frame = 0
     if (id) {
       frame = requestAnimationFrame(() => {
-        const target = document.getElementById(id)
+        const target = document.getElementById(id === 'solucoes' ? 'portfolio' : id)
         if (target) target.scrollIntoView({block:'start', behavior:'instant'})
       })
     }
@@ -277,7 +279,7 @@ export default function App() {
           <p>Explore uma seleção de trabalhos para diferentes segmentos e conheça os detalhes de cada projeto.</p>
         </Reveal>
         <div className="portfolio-proof" aria-label="Experiência da Orbit Web">
-          <div><strong>{projects.length + catalogProjects.length}</strong><span>projetos web apresentados</span></div>
+          <div><strong>{projects.length}</strong><span>projetos web apresentados</span></div>
           <div><strong>39</strong><span>novos alunos em menos de 24h, relato de um cliente</span></div>
           <div><strong>Todo o Brasil</strong><span>atendimento direto e remoto</span></div>
         </div>
@@ -289,7 +291,6 @@ export default function App() {
         {filter === 'Todos' && projects.length > featuredProjects.length && <div className="more-row"><button className="button-secondary" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? 'Mostrar menos projetos' : 'Ver mais projetos'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button></div>}
         <a className="inline-link" href={wa} target="_blank" rel="noopener noreferrer">Quero um projeto para minha empresa <Arrow /></a>
       </section>
-      <DigitalSolutions onProject={setSelectedProject} Arrow={Arrow} />
       <section className="marketing wrap" id="marketing" aria-labelledby="marketing-heading">
         <Reveal className="section-heading">
           <div><p className="section-label">Marketing &amp; social media</p><h2 id="marketing-heading">Alguns dos nossos trabalhos de marketing.</h2></div>
@@ -371,8 +372,8 @@ export default function App() {
     <footer className="footer site-footer-pro"><div className="wrap">
       <div className="footer-columns">
         <div className="footer-brand-column"><Brand /><p>Desenvolvimento web, sistemas e marketing digital com atendimento personalizado.</p><a className="footer-social-link" href={site.instagram} target="_blank" rel="noopener noreferrer">@orbitweb_ <Arrow /></a></div>
-        <div><h3>Conheça</h3><a href="#portfolio">Portfólio web</a><a href="#solucoes">Catálogos e sistemas</a><a href="#marketing">Marketing</a><a href="#resultados">Depoimentos</a><a href="#sobre">Sobre a Orbit</a></div>
-        <div><h3>Serviços</h3><a href="#servicos">Sites profissionais</a><a href="#solucoes">Lojas e catálogos</a><a href="#solucoes">Sistemas personalizados</a><a href="#marketing">Gestão de redes sociais</a></div>
+        <div><h3>Conheça</h3><a href="#portfolio">Portfólio web</a><a href="#marketing">Marketing</a><a href="#resultados">Depoimentos</a><a href="#sobre">Sobre a Orbit</a></div>
+        <div><h3>Serviços</h3><a href="#servicos">Sites profissionais</a><a href="#servicos">Lojas e catálogos</a><a href="#servicos">Sistemas personalizados</a><a href="#marketing">Gestão de redes sociais</a></div>
         <div><h3>Contato</h3><a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp (82) 98214-3150</a><a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram da Orbit</a><a href="#contato">Solicitar orçamento</a><span>Atendimento em todo o Brasil</span></div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Orbit Web. Todos os direitos reservados.</span><button type="button" onClick={() => setPrivacyOpen(true)}>Política de privacidade</button><a href="#inicio">Voltar ao início ↑</a></div>

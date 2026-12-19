@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { whatsappLink } from '../config/site'
 
-export const catalogProjects = [
-  { id: 'life-catalogo', title: 'Life Activewear', type: 'Loja virtual · Moda fitness', description: 'Loja virtual com coleções, categorias, detalhes dos produtos e sacola de compras, com finalização do pedido pelo WhatsApp.', features: ['Coleções e categorias', 'Vitrine e detalhes dos produtos', 'Sacola e pedido pelo WhatsApp'], image: 'https://lifeactivewear.vercel.app/assets/img/i7306.jpg', imageAlt: 'Fotografia da coleção de moda fitness Life Activewear', url: 'https://lifeactivewear.vercel.app/' },
-  { id: 'lumini-catalogo', title: 'Lumini Semijoias', type: 'Catálogo digital · Semijoias', description: 'Uma vitrine de semijoias que reúne as peças, fotos e informações de cada produto em um catálogo digital da própria marca.', features: ['Produtos organizados', 'Fotos e detalhes das peças', 'Experiência adaptada ao celular'], image: '/marketing/lumini-conjunto-azul.webp', imageAlt: 'Imagem de produto da Lumini Semijoias', url: 'https://luminisemijoias.vercel.app/' },
-  { id: 'sushi-catalogo', title: 'Sushi by Fábio', type: 'Site comercial · Cardápio para eventos', description: 'Projeto de site para apresentar o buffet japonês, os serviços para eventos e o cardápio organizado por categoria, com solicitação de orçamento.', features: ['Cardápio por categoria', 'Apresentação dos serviços para eventos', 'Solicitação de orçamento'], image: 'https://sushibyfabio.vercel.app/assets/sushi-final-01.png', imageAlt: 'Fotografia de pratos do cardápio Sushi by Fábio', url: 'https://sushibyfabio.vercel.app/' },
-]
-
 const caseDetails = {
   'alisson-souza': {
     goal: 'Apresentar a consultoria do personal trainer com clareza e facilitar o contato de novos alunos.',
@@ -70,7 +64,7 @@ export function ProjectDetails({ project, onDismiss, Arrow }) {
       <h2>{project.title}</h2>
       <p>{goal}</p>
     </div>
-    <div className={'case-dialog-image'+(project.id.endsWith('-catalogo') ? ' case-product-photo' : '')}><img src={project.image} alt={project.imageAlt || 'Captura real do site de '+project.title} width="1400" height="960"/></div>
+    <div className="case-dialog-image"><img src={project.image} alt={project.imageAlt || 'Captura real do site de '+project.title} width="1400" height="960"/></div>
     <div className="case-dialog-body">
       <div><h3>O que desenvolvemos</h3><p>{solution}</p></div>
       <div><h3>Funcionalidades</h3><ul>{features.map(feature => <li key={feature}>{feature}</li>)}</ul></div>
@@ -78,59 +72,6 @@ export function ProjectDetails({ project, onDismiss, Arrow }) {
     </div>
     <div className="case-actions"><a className="button-primary" href={project.url} target="_blank" rel="noopener noreferrer">Visitar site <Arrow /></a><a className="button-secondary" href={whatsappLink('Olá! Vi o projeto '+project.title+' no portfólio da Orbit Web e quero conversar sobre meu próprio projeto.')} target="_blank" rel="noopener noreferrer">Quero um projeto assim <Arrow /></a></div>
   </SiteDialog>
-}
-
-const initialAppointments = [
-  { id: 'a1', hour: '09:00', service: 'Avaliação inicial', status: 'Confirmado' },
-  { id: 'a2', hour: '11:30', service: 'Consulta de retorno', status: 'Pendente' },
-  { id: 'a3', hour: '15:00', service: 'Novo atendimento', status: 'Pendente' },
-]
-
-function SystemDemo({ Arrow }) {
-  const [items, setItems] = useState(initialAppointments)
-  const [filter, setFilter] = useState('Todos')
-  const [message, setMessage] = useState('')
-  const confirmed = items.filter(item => item.status === 'Confirmado').length
-  const pending = items.length - confirmed
-  const visibleItems = filter === 'Todos' ? items : items.filter(item => item.status === filter)
-  function confirmAppointment(id) {
-    setItems(current => current.map(item => item.id === id ? {...item, status:'Confirmado'} : item))
-    setMessage('Agendamento de exemplo confirmado.')
-  }
-  function reset() {
-    setItems(initialAppointments)
-    setFilter('Todos')
-    setMessage('Demonstração reiniciada.')
-  }
-  return <article className="system-showcase">
-    <div className="system-copy">
-      <p className="section-label">Demonstração interativa · Dados fictícios</p>
-      <h3>Sistemas que simplificam a rotina.</h3>
-      <p>Além de sites, desenvolvemos ferramentas sob medida, como painéis de agendamento, gestão de clientes e controle de pedidos. Experimente o modelo ao lado.</p>
-      <a className="inline-link" href={whatsappLink('Olá! Quero conversar sobre um sistema personalizado para meu negócio.')} target="_blank" rel="noopener noreferrer">Solicitar um sistema <Arrow /></a>
-    </div>
-    <div className="system-demo" aria-label="Demonstração de agenda digital">
-      <div className="system-demo-heading"><div><p>Agenda digital</p><h4>Atendimentos de exemplo</h4></div><button type="button" onClick={reset} className="demo-reset">Reiniciar</button></div>
-      <div className="demo-statline"><div><strong>{items.length}</strong><span>Atendimentos</span></div><div><strong>{confirmed}</strong><span>Confirmados</span></div><div><strong>{pending}</strong><span>Pendentes</span></div></div>
-      <div className="demo-filters" role="group" aria-label="Filtrar agenda demonstrativa">{['Todos','Pendente','Confirmado'].map(item => <button type="button" key={item} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item === 'Pendente' ? 'Pendentes' : item === 'Confirmado' ? 'Confirmados' : item}</button>)}</div>
-      <div className="demo-appointments">
-        {visibleItems.length === 0 ? <p className="demo-empty">Nenhum atendimento nesta situação.</p> : visibleItems.map(item => <div className="demo-appointment" key={item.id}><time>{item.hour}</time><div><strong>{item.service}</strong><span>{item.status}</span></div>{item.status === 'Pendente' && <button type="button" onClick={() => confirmAppointment(item.id)} aria-label={'Confirmar '+item.service}>Confirmar</button>}{item.status === 'Confirmado' && <span className="demo-ok">Confirmado</span>}</div>)}
-      </div>
-      <p className="demo-note">Exemplo funcional local. Nenhum dado real é coletado ou armazenado.</p>
-      <span className="demo-sr-only" role="status">{message}</span>
-    </div>
-  </article>
-}
-
-export function DigitalSolutions({ onProject, Arrow }) {
-  return <section className="digital-solutions wrap" id="solucoes" aria-labelledby="solutions-heading">
-    <div className="section-heading"><div><p className="section-label">Soluções digitais</p><h2 id="solutions-heading">Catálogos e sistemas.</h2></div><p>Do produto à operação, soluções pensadas para o dia a dia do seu negócio.</p></div>
-    <div className="catalog-grid">{catalogProjects.map(project => <article className="catalog-card" key={project.id}>
-      <button type="button" className="catalog-cover" onClick={() => onProject(project)} aria-label={'Ver projeto '+project.title}><img src={project.image} alt={project.imageAlt} width="700" height="450" loading="lazy" decoding="async"/><span>Conhecer projeto <Arrow /></span></button>
-      <div className="catalog-body"><p className="section-label">{project.type}</p><h3>{project.title}</h3><p>{project.description}</p><a href={project.url} className="inline-link" target="_blank" rel="noopener noreferrer">Visitar site <Arrow /></a></div>
-    </article>)}</div>
-    <SystemDemo Arrow={Arrow}/>
-  </section>
 }
 
 export function PrivacyInfo({ onDismiss }) {
