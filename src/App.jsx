@@ -5,6 +5,8 @@ import QuoteForm from './components/QuoteForm'
 import GlassFolders from './components/GlassFolders'
 import { ProjectDetails, PrivacyInfo } from './components/PortfolioExtras'
 import { additionalProjects } from './data/additionalProjects'
+import { DeviceComposition } from './components/ProjectDevices'
+import ConversionConsent from './components/ConversionConsent'
 
 const featured = {
   id: 'alisson-souza',
@@ -105,7 +107,7 @@ function Reveal({ children, className = '', delay = 0, motion = 'up' }) {
 function ProjectCard({ project, index = 0, onProject }) {
   return <Reveal className="project" delay={(index % 3) * 85}>
     <button type="button" className="project-link project-case-button" onClick={() => onProject(project)} aria-label={'Ver detalhes de '+project.title}>
-      <div className="project-image"><img src={project.image} alt={project.imageAlt || 'Captura real do site de '+project.title} loading="lazy" decoding="async" width="1400" height="960" /><span className="project-open"><Arrow /></span></div>
+      <div className="project-image project-device-image"><DeviceComposition project={project}/></div>
       <div className="project-info"><div><p>{project.id === 'beatriz-reis' ? 'Site institucional · Neuropsicologia' : project.type}</p><h3>{project.title}</h3></div><span className="project-case-arrow"><span>Ver detalhes</span><Arrow /></span></div>
     </button>
   </Reveal>
@@ -380,6 +382,7 @@ export default function App() {
     </div></footer>
     {selectedProject && <ProjectDetails project={selectedProject} onDismiss={() => setSelectedProject(null)} Arrow={Arrow}/>}
     {privacyOpen && <PrivacyInfo onDismiss={() => setPrivacyOpen(false)}/>}
+    <ConversionConsent onPrivacy={() => setPrivacyOpen(true)}/>
 
   </>
 }

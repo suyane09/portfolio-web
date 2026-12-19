@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { site, whatsappLink } from '../config/site'
 import { deadlines, projectTypes } from '../data/process'
 import { WhatsAppIcon } from './Icons.jsx'
+import { trackConversion } from '../config/conversions'
 
 const initial = { name: '', business: '', segment: '', type: '', goal: '', deadline: '', budget: '', details: '' }
 const segments = ['Personal trainer / academia','Nutrição','Psicologia / saúde','Comércio / loja','Gastronomia / eventos','Arquitetura / construção','Serviços profissionais','Outro segmento']
@@ -42,6 +43,7 @@ export default function QuoteForm() {
     }
     const link = whatsappLink(buildMessage(values))
     setSentLink(link)
+    trackConversion('quote_prepared','quote_form')
     window.open(link, '_blank', 'noopener,noreferrer')
   }
   const field = name => ({
@@ -67,6 +69,6 @@ export default function QuoteForm() {
     <div className="form__row"><label htmlFor="f-details">Detalhes do projeto <span className="form__opt">(opcional)</span></label><textarea rows="3" maxLength="1500" placeholder="O que você gostaria de criar ou melhorar?" {...field('details')}/></div>
     <button type="submit" className="button-primary quote-submit"><WhatsAppIcon/> Continuar no WhatsApp</button>
     <p className="form__note">O site não armazena seus dados. O WhatsApp abrirá com uma mensagem pronta; o envio é feito por você.</p>
-    <div className="form__status" role="status" aria-live="polite">{sentLink && <p>Mensagem preparada! Se o WhatsApp não abriu, <a href={sentLink} target="_blank" rel="noopener noreferrer">toque aqui para abrir.</a></p>}</div>
+    <div className="form__status" role="status" aria-live="polite">{sentLink && <p>Mensagem preparada! Se o WhatsApp não abriu, <button type="button" className="quote-reopen" onClick={()=>{trackConversion('whatsapp_click','quote_form');window.open(sentLink, '_blank', 'noopener,noreferrer')}}>toque aqui para abrir.</button></p>}</div>
   </form>
 }

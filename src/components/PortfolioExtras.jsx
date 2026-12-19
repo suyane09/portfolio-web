@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { whatsappLink } from '../config/site'
+import { ProjectDeviceGallery } from './ProjectDevices'
+import { conversionAnalyticsEnabled, getConversionConsent, setConversionConsent } from '../config/conversions'
 
 const caseDetails = {
   'alisson-souza': {
@@ -64,7 +66,7 @@ export function ProjectDetails({ project, onDismiss, Arrow }) {
       <h2>{project.title}</h2>
       <p>{goal}</p>
     </div>
-    <div className="case-dialog-image"><img src={project.image} alt={project.imageAlt || 'Captura real do site de '+project.title} width="1400" height="960"/></div>
+    <ProjectDeviceGallery project={project}/>
     <div className="case-dialog-body">
       <div><h3>O que desenvolvemos</h3><p>{solution}</p></div>
       <div><h3>Funcionalidades</h3><ul>{features.map(feature => <li key={feature}>{feature}</li>)}</ul></div>
@@ -76,6 +78,8 @@ export function ProjectDetails({ project, onDismiss, Arrow }) {
 
 export function PrivacyInfo({ onDismiss }) {
   const [disabled, setDisabled] = useState(() => {try{return localStorage.getItem('orbit-analytics-opt-out') === '1'}catch{return false}})
+  const [extraConsent,setExtraConsent] = useState(getConversionConsent)
+  function toggleConversionMetrics(){const value=extraConsent === 'accepted' ? 'declined' : 'accepted';setConversionConsent(value);setExtraConsent(getConversionConsent())}
   function toggleMetrics() {
     try {
       if (disabled) localStorage.removeItem('orbit-analytics-opt-out')
@@ -90,6 +94,7 @@ export function PrivacyInfo({ onDismiss }) {
       <h3>Métricas de acesso</h3><p>Utilizamos Vercel Web Analytics para acompanhar visitas e entender o uso geral do portfólio. Os dados preenchidos no formulário de orçamento não são enviados como métricas. Você pode desativar a mensuração neste navegador.</p>
       <button type="button" className="button-secondary" onClick={toggleMetrics} aria-pressed={disabled}>{disabled ? 'Ativar métricas neste navegador' : 'Desativar métricas neste navegador'}</button>
       <p className="privacy-status" role="status">{disabled ? 'Métricas desativadas para este navegador.' : 'Métricas ativadas para este navegador.'}</p>
+      {conversionAnalyticsEnabled && <><h3>Métricas opcionais de conversão</h3><p>Com sua autorização, o Google Analytics registra visitas, cliques em links comerciais do WhatsApp e a preparação de pedidos de orçamento. Não enviamos os dados preenchidos no formulário, números de telefone ou textos das mensagens. Você pode recusar ou retirar sua autorização a qualquer momento.</p><button type="button" className="button-secondary" onClick={toggleConversionMetrics} aria-pressed={extraConsent === 'accepted'}>{extraConsent === 'accepted' ? 'Desativar métricas de conversão' : 'Autorizar métricas de conversão'}</button><p className="privacy-status" role="status">{extraConsent === 'accepted' ? 'Métricas de conversão autorizadas.' : 'Métricas de conversão desativadas.'}</p></>}
       <h3>Serviços externos</h3><p>Ao visitar páginas de terceiros, como WhatsApp, Instagram e os projetos apresentados, você passa a usar serviços que possuem suas próprias políticas de privacidade. A hospedagem é realizada pela Vercel.</p>
       <h3>Dúvidas e solicitações</h3><p>Para conversar sobre informações compartilhadas com a Orbit Web, <a href={whatsappLink('Olá! Gostaria de conversar sobre privacidade e meus dados.')} target="_blank" rel="noopener noreferrer">fale diretamente conosco pelo WhatsApp.</a></p>
     </div>
