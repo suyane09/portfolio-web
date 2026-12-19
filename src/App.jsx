@@ -216,7 +216,16 @@ export default function App() {
   useEffect(() => {
     const close = e => { if(e.key === 'Escape') setMenu(false) }
     addEventListener('keydown', close)
-    return () => removeEventListener('keydown', close)
+    // On a fresh visit, React mounts the sections after the browser resolves the URL hash.
+    const id = window.location.hash.slice(1)
+    let frame = 0
+    if (id) {
+      frame = requestAnimationFrame(() => {
+        const target = document.getElementById(id)
+        if (target) target.scrollIntoView({block:'start', behavior:'instant'})
+      })
+    }
+    return () => {removeEventListener('keydown', close); cancelAnimationFrame(frame)}
   }, [])
   return <>
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -224,7 +233,7 @@ export default function App() {
       <div className="wrap header-inner">
         <Brand />
         <nav id="mobile-links" className={menu ? 'navigation open' : 'navigation'} aria-label="Menu principal">
-          {[['#portfolio','Portfólio'],['#marketing','Marketing'],['#servicos','Serviços'],['#sobre','Sobre'],['#duvidas','Dúvidas']].map(([href,label]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>)}
+          {[['#portfolio','Portfólio'],['#marketing','Marketing'],['#resultados','Resultados'],['#servicos','Serviços'],['#sobre','Sobre'],['#duvidas','Dúvidas']].map(([href,label]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>)}
           <a className="nav-contact" href="#contato" onClick={() => setMenu(false)}>Pedir orçamento <Arrow /></a>
         </nav>
         <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="mobile-links">{menu ? 'Fechar −' : 'Menu +'}</button>
