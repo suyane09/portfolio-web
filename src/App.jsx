@@ -7,6 +7,8 @@ import { ProjectDetails, PrivacyInfo } from './components/PortfolioExtras'
 import { additionalProjects } from './data/additionalProjects'
 import { DeviceComposition } from './components/ProjectDevices'
 import ConversionConsent from './components/ConversionConsent'
+import { segments, segmentPath } from './data/segments'
+import './styles/segments.css'
 
 const featured = {
   id: 'alisson-souza',
@@ -73,7 +75,7 @@ function Arrow({ diagonal = true }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={diagonal ? 'M6 18 18 6M6 6h12v12' : 'M3 12h17m-7-7 7 7-7 7'} /></svg>
 }
 function Brand() {
-  return <a href="#inicio" className="brand" aria-label="Orbit Web, início"><img src="/orbit-symbol-purple.png" width="62" height="44" alt="" /><span>orbit<span className="brand-accent">web.</span></span></a>
+  return <a href="#inicio" className="brand" aria-label="Orbit Web, início"><img src="/orbit-symbol-small.webp" width="62" height="44" alt="" /><span>orbit<span className="brand-accent">web.</span></span></a>
 }
 function Reveal({ children, className = '', delay = 0, motion = 'up' }) {
   const ref = useRef(null)
@@ -199,7 +201,7 @@ function ProjectStories() {
     <div ref={shellRef} className="orbit-stories-shell" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocusCapture={() => setFocus(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocus(false) }}>
       <div id="orbit-stories-track" className="orbit-stories-track" ref={trackRef} role="region" aria-label="Depoimentos e resultados da Orbit Web" tabIndex={0} onTouchStart={() => setPaused(true)}>
         {projectStories.map(story => <article key={story.id} className={'orbit-story-card'+(story.highlight ? ' is-highlight' : '')}>
-          <div className="orbit-story-person"><img className="orbit-story-brand" src="/orbit-symbol-purple.png" alt="" width="36" height="34" /><div><strong>{story.name}</strong><span>{story.area}</span></div></div>
+          <div className="orbit-story-person"><img className="orbit-story-brand" src="/orbit-symbol-small.webp" alt="" width="36" height="34" /><div><strong>{story.name}</strong><span>{story.area}</span></div></div>
           <p className="orbit-story-label">{story.label}</p>
           {story.quotes ? <blockquote className="orbit-story-quote">{story.quotes.map(quote => <p key={quote}>“{quote}”</p>)}</blockquote> : <><h3>{story.headline}</h3><p className="orbit-story-copy">{story.copy}</p></>}
         </article>)}
@@ -292,6 +294,10 @@ export default function App() {
         <div className={featuredView ? "project-grid featured-project-grid" : "project-grid"}>{items.map((project,index) => <ProjectCard project={project} index={index} key={project.id} onProject={setSelectedProject}/>)}</div>
         {filter === 'Todos' && projects.length > featuredProjects.length && <div className="more-row"><button className="button-secondary" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? 'Mostrar menos projetos' : 'Ver mais projetos'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></button></div>}
         <a className="inline-link" href={wa} target="_blank" rel="noopener noreferrer">Quero um projeto para minha empresa <Arrow /></a>
+        <nav className="orbit-segment-links" id="segmentos" aria-label="Sites por segmento">
+          <h3>Encontre uma solução para o seu segmento.</h3>
+          <div className="orbit-segment-list">{segments.map(segment => <a key={segment.slug} href={segmentPath(segment.slug)}>{segment.label}<Arrow /></a>)}</div>
+        </nav>
       </section>
       <section className="marketing wrap" id="marketing" aria-labelledby="marketing-heading">
         <Reveal className="section-heading">
@@ -386,3 +392,4 @@ export default function App() {
 
   </>
 }
+

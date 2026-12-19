@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { whatsappLink } from '../config/site'
 import { ProjectDeviceGallery } from './ProjectDevices'
+import { segments, segmentPath } from '../data/segments'
 import { conversionAnalyticsEnabled, getConversionConsent, setConversionConsent } from '../config/conversions'
 
 const caseDetails = {
@@ -57,6 +58,7 @@ export function SiteDialog({ title, onDismiss, children, className = '' }) {
 
 export function ProjectDetails({ project, onDismiss, Arrow }) {
   const detail = caseDetails[project.id]
+  const segment = segments.find(s => s.caseId === project.id)
   const goal = detail?.goal || project.description || 'Apresentar o trabalho da marca e facilitar o contato com o público.'
   const solution = detail?.solution || project.description || 'Uma presença digital personalizada para organizar as informações e os canais de contato.'
   const features = detail?.features || project.features || project.tags || ['Identidade personalizada', 'Apresentação profissional', 'Contato direto']
@@ -70,6 +72,7 @@ export function ProjectDetails({ project, onDismiss, Arrow }) {
     <div className="case-dialog-body">
       <div><h3>O que desenvolvemos</h3><p>{solution}</p></div>
       <div><h3>Funcionalidades</h3><ul>{features.map(feature => <li key={feature}>{feature}</li>)}</ul></div>
+      {segment && <div><a className="inline-link" href={segmentPath(segment.slug)+"#estudo-de-caso"}>Ver estudo do projeto e soluções para {segment.label.toLowerCase()} <Arrow /></a></div>}
       {detail?.result && <div className="case-result"><h3>Resultado relatado</h3><p>{detail.result}</p></div>}
     </div>
     <div className="case-actions"><a className="button-primary" href={project.url} target="_blank" rel="noopener noreferrer">Visitar site <Arrow /></a><a className="button-secondary" href={whatsappLink('Olá! Vi o projeto '+project.title+' no portfólio da Orbit Web e quero conversar sobre meu próprio projeto.')} target="_blank" rel="noopener noreferrer">Quero um projeto assim <Arrow /></a></div>
@@ -100,3 +103,4 @@ export function PrivacyInfo({ onDismiss }) {
     </div>
   </SiteDialog>
 }
+
