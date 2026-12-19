@@ -228,6 +228,8 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState(null)
   const [privacyOpen, setPrivacyOpen] = useState(false)
   const [expanded, setExpanded] = useState(false)
+  const [active, setActive] = useState('')
+  const [showTop, setShowTop] = useState(false)
   const wa = whatsappLink(whatsappMessages.general)
   const filtered = orderedProjects.filter(p => filter === 'Todos' || p.category === filter)
   const featuredView = filter === 'Todos' && !expanded
@@ -244,7 +246,18 @@ export default function App() {
         if (target) target.scrollIntoView({block:'start', behavior:'instant'})
       })
     }
-    return () => {removeEventListener('keydown', close); cancelAnimationFrame(frame)}
+    // Marca no menu a seção que cruza o meio da tela e mostra "voltar ao topo" depois de rolar.
+    const ids = ['portfolio','marketing','resultados','servicos','sobre','duvidas']
+    const seen = new Set()
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id))
+      setActive(ids.find(id => seen.has(id)) || '')
+    }, { rootMargin: '-45% 0px -50% 0px' })
+    ids.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el) })
+    const onScroll = () => setShowTop(window.scrollY > 1200)
+    addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => {removeEventListener('keydown', close); cancelAnimationFrame(frame); observer.disconnect(); removeEventListener('scroll', onScroll)}
   }, [])
   return <>
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -252,7 +265,7 @@ export default function App() {
       <div className="wrap header-inner">
         <Brand />
         <nav id="mobile-links" className={menu ? 'navigation open' : 'navigation'} aria-label="Menu principal">
-          {[['#portfolio','Portfólio'],['#marketing','Marketing'],['#resultados','Depoimentos'],['#servicos','Serviços'],['#sobre','Sobre'],['#duvidas','Dúvidas']].map(([href,label]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>)}
+          {[['#portfolio','Portfólio'],['#marketing','Marketing'],['#resultados','Depoimentos'],['#servicos','Serviços'],['#sobre','Sobre'],['#duvidas','Dúvidas']].map(([href,label]) => <a key={href} href={href} aria-current={active === href.slice(1) ? 'true' : undefined} onClick={() => setMenu(false)}>{label}</a>)}
           <a className="nav-contact" href="#contato" onClick={() => setMenu(false)}>Pedir orçamento <Arrow /></a>
         </nav>
         <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="mobile-links">{menu ? 'Fechar −' : 'Menu +'}</button>
@@ -392,6 +405,7 @@ export default function App() {
     </div></footer>
     {selectedProject && <ProjectDetails project={selectedProject} onDismiss={() => setSelectedProject(null)} Arrow={Arrow}/>}
     {privacyOpen && <PrivacyInfo onDismiss={() => setPrivacyOpen(false)}/>}
+    {showTop && <button type="button" className="back-to-top" aria-label="Voltar ao topo" onClick={() => window.scrollTo({ top: 0 })}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>}
     <ConversionConsent onPrivacy={() => setPrivacyOpen(true)}/>
 
   </>
