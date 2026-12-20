@@ -6,6 +6,9 @@ import './styles/global.css'
 import './styles/segments.css'
 import { PrivacyInfo } from './components/PortfolioExtras'
 import ConversionConsent from './components/ConversionConsent'
+import { initPageBehavior } from './page-behavior.js'
+
+initPageBehavior()
 
 function SegmentControls() {
   const [privacy, setPrivacy] = useState(false)

@@ -79,8 +79,16 @@ const steps = [
 function Arrow({ diagonal = true }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={diagonal ? 'M6 18 18 6M6 6h12v12' : 'M3 12h17m-7-7 7 7-7 7'} /></svg>
 }
-function Brand() {
-  return <a href="#inicio" className="brand" aria-label="Orbit Web, início"><img src="/orbit-symbol-small.webp" width="62" height="44" alt="" /><span>orbit<span className="brand-accent">web.</span></span></a>
+function Brand({ onNavigate }) {
+  // Na home o logo leva ao topo com rolagem suave e sem deixar "#inicio" na URL.
+  const goTop = event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    onNavigate?.()
+    window.scrollTo({ top: 0 })
+    if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search)
+  }
+  return <a href="#inicio" className="brand" aria-label="Orbit Web, início" onClick={goTop}><img src="/orbit-symbol-small.webp" width="62" height="44" alt="" /><span>orbit<span className="brand-accent">web.</span></span></a>
 }
 function Reveal({ children, className = '', delay = 0, motion = 'up' }) {
   const ref = useRef(null)
@@ -287,7 +295,7 @@ export default function App() {
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header className="header">
       <div className="wrap header-inner">
-        <Brand />
+        <Brand onNavigate={() => setMenu(false)} />
         <nav id="mobile-links" className={menu ? 'navigation open' : 'navigation'} aria-label="Menu principal">
           {[['#portfolio','Portfólio'],['#marketing','Marketing'],['#resultados','Depoimentos'],['#servicos','Serviços'],['#sobre','Sobre'],['#duvidas','Dúvidas']].map(([href,label]) => <a key={href} href={href} aria-current={active === href.slice(1) ? 'true' : undefined} onClick={() => setMenu(false)}>{label}</a>)}
           <a className="nav-contact" href="#contato" onClick={() => setMenu(false)}>Pedir orçamento <Arrow /></a>
@@ -418,7 +426,18 @@ export default function App() {
         <div id="quote-form" className="quote-panel"><QuoteForm /></div>
       </div></section>
     </main>
-    <footer className="footer site-footer-pro"><div className="wrap">
+    <footer className="footer site-footer-pro">
+      <div className="wrap footer-cta">
+        <div className="footer-cta__copy">
+          <p className="section-label">Pronto para começar?</p>
+          <h2>Vamos colocar sua marca em outra órbita.</h2>
+        </div>
+        <div className="footer-cta__actions">
+          <a className="button-primary" href="#contato">Pedir orçamento <Arrow /></a>
+          <a className="button-secondary" href={wa} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp <Arrow /><span className="sr-only"> (abre em nova aba)</span></a>
+        </div>
+      </div>
+      <div className="wrap">
       <div className="footer-columns">
         <div className="footer-brand-column"><Brand /><p>Desenvolvimento web, sistemas e marketing digital com atendimento personalizado.</p><a className="footer-social-link" href={site.instagram} target="_blank" rel="noopener noreferrer">@orbitweb_ <Arrow /></a></div>
         <div><h3>Conheça</h3><a href="#portfolio">Portfólio web</a><a href="#marketing">Marketing</a><a href="#resultados">Depoimentos</a><a href="#sobre">Sobre a Orbit</a></div>
@@ -426,7 +445,9 @@ export default function App() {
         <div><h3>Contato</h3><a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp (82) 98214-3150</a><a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram da Orbit</a><a href="#contato">Solicitar orçamento</a><span>Atendimento em todo o Brasil</span></div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Orbit Web. Todos os direitos reservados.</span><a href="/politica-de-privacidade/">Política de privacidade</a></div>
-    </div></footer>
+      </div>
+      <div className="footer-wordmark" aria-hidden="true"><span>orbit<em>web.</em></span></div>
+    </footer>
     {selectedProject && <ProjectDetails project={selectedProject} onDismiss={() => setSelectedProject(null)} Arrow={Arrow}/>}
     {privacyOpen && <PrivacyInfo onDismiss={() => setPrivacyOpen(false)}/>}
     {showTop && <WhatsAppButton/>}

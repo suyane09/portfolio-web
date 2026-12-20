@@ -1,8 +1,20 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { segments, segmentPath } from '../src/data/segments.js'
+import { whatsappLink, whatsappMessages } from '../src/config/site.js'
 const esc = v => String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const arrow = ' <span aria-hidden="true">↗</span>'
 const brand = '<a class="brand" href="/" aria-label="Orbit Web, início"><img src="/orbit-symbol-small.webp" width="52" height="46" alt=""><span>orbit<span class="brand-accent">web.</span></span></a>'
+// Ícones do site: .ico (16/32/48), PNGs, apple-touch e manifest, todos gerados a partir do logotipo.
+const icons = '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">'
+const waLink = whatsappLink(whatsappMessages.general)
+// Footer escuro com chamada para ação e wordmark gigante, igual ao da home.
+const siteFooter = links => `<footer class="footer site-footer-pro footer--compact">
+<div class="wrap footer-cta"><div class="footer-cta__copy"><p class="section-label">Pronto para começar?</p><h2>Vamos colocar sua marca em outra órbita.</h2></div><div class="footer-cta__actions"><a class="button-primary" href="/#contato">Pedir orçamento${arrow}</a><a class="button-secondary" href="${waLink}" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp${arrow}<span class="sr-only"> (abre em nova aba)</span></a></div></div>
+<div class="wrap footer-bottom">${brand}<span>Desenvolvimento web e marketing digital · Todo o Brasil</span>${links}</div>
+<div class="footer-wordmark" aria-hidden="true"><span>orbit<em>web.</em></span></div>
+</footer>`
+const instagramLink = '<a href="https://www.instagram.com/orbitweb_/" target="_blank" rel="noopener noreferrer">@orbitweb_</a>'
+const privacyLink = '<a href="/politica-de-privacidade/">Política de privacidade</a>'
 const analytics = `<script>
 window.va = window.va || function(){(window.vaq=window.vaq||[]).push(arguments)};
 window.va('beforeSend', function(event){try{if(localStorage.getItem('orbit-analytics-opt-out')==='1')return null;if(event.url){var url=new URL(event.url,window.location.origin);url.search='';url.hash='';return Object.assign({},event,{url:url.toString()})}}catch(e){}return event});
@@ -16,11 +28,11 @@ for (const s of segments) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(s.description)}">
 <meta name="theme-color" content="#faf9f6">
-<link rel="canonical" href="${canonical}"><link rel="icon" href="/favicon.png" type="image/png">
+<link rel="canonical" href="${canonical}">${icons}
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Orbit Web">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(s.description)}"><meta property="og:url" content="${canonical}">
-<meta property="og:image" content="__SITE_URL__/og-orbit-portfolio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Orbit Web — sites profissionais e marketing digital">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(s.description)}"><meta name="twitter:image" content="__SITE_URL__/og-orbit-portfolio.jpg">
+<meta property="og:image" content="__SITE_URL__/og-orbit-portfolio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Orbit Web — sites profissionais e marketing digital">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(s.description)}"><meta name="twitter:image" content="__SITE_URL__/og-orbit-portfolio.jpg"><meta name="twitter:image:alt" content="Orbit Web — sites profissionais e marketing digital">
 <script type="application/ld+json">${schema}</script>
 </head><body class="segment-page">
 <a class="segment-skip" href="#conteudo">Pular para o conteúdo</a>
@@ -37,7 +49,7 @@ for (const s of segments) {
 <section class="segment-cta"><div><h2>Vamos conversar sobre o seu projeto?</h2><p>Atendimento personalizado em todo o Brasil, com proposta conforme o que você precisa.</p></div><a class="button-primary" href="/#contato">Solicitar orçamento${arrow}</a></section>
 <nav class="segment-other" aria-label="Outros segmentos"><h2>Conheça também</h2>${segments.filter(x=>x.slug!==s.slug).map(x=>`<a href="${segmentPath(x.slug)}">${esc(x.label)}${arrow}</a>`).join('')}<a href="/#portfolio">Todos os projetos${arrow}</a></nav>
 </main>
-<footer class="segment-footer wrap">${brand}<span>Desenvolvimento web e marketing digital · Todo o Brasil</span><a href="https://www.instagram.com/orbitweb_/" target="_blank" rel="noopener noreferrer">@orbitweb_</a><a href="/politica-de-privacidade/">Política de privacidade</a></footer>
+${siteFooter(instagramLink+privacyLink)}
 <div id="segment-controls"></div>
 ${analytics}<script type="module" src="/src/segment-page.jsx"></script></body></html>`
  mkdirSync(s.slug,{recursive:true}); writeFileSync(s.slug+'/index.html',html)
@@ -63,10 +75,11 @@ const privacyHtml = `<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(privacyTitle)}</title><meta name="description" content="${esc(privacyDescription)}">
 <meta name="theme-color" content="#faf9f6">
-<link rel="canonical" href="${privacyUrl}"><link rel="icon" href="/favicon.png" type="image/png">
+<link rel="canonical" href="${privacyUrl}">${icons}
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Orbit Web">
 <meta property="og:title" content="${esc(privacyTitle)}"><meta property="og:description" content="${esc(privacyDescription)}"><meta property="og:url" content="${privacyUrl}">
-<meta property="og:image" content="__SITE_URL__/og-orbit-portfolio.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="__SITE_URL__/og-orbit-portfolio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Orbit Web — sites profissionais e marketing digital">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(privacyTitle)}"><meta name="twitter:description" content="${esc(privacyDescription)}"><meta name="twitter:image" content="__SITE_URL__/og-orbit-portfolio.jpg"><meta name="twitter:image:alt" content="Orbit Web — sites profissionais e marketing digital">
 <script type="application/ld+json">${privacySchema}</script>
 </head><body class="segment-page">
 ${header}
@@ -77,7 +90,7 @@ ${privacySections.map(([h,b])=>`<article class="legal-block"><h2>${esc(h)}</h2><
 <div class="legal-actions"><button type="button" class="button-secondary" id="segment-privacy">Gerenciar preferências de métricas</button></div>
 </section>
 </main>
-<footer class="segment-footer wrap">${brand}<span>Desenvolvimento web e marketing digital · Todo o Brasil</span><a href="https://www.instagram.com/orbitweb_/" target="_blank" rel="noopener noreferrer">@orbitweb_</a></footer>
+${siteFooter(instagramLink)}
 <div id="segment-controls"></div>
 ${analytics}<script type="module" src="/src/segment-page.jsx"></script></body></html>`
 mkdirSync('politica-de-privacidade',{recursive:true}); writeFileSync('politica-de-privacidade/index.html',privacyHtml)
@@ -86,7 +99,7 @@ const notFoundHtml = `<!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página não encontrada | Orbit Web</title><meta name="robots" content="noindex">
-<meta name="theme-color" content="#faf9f6"><link rel="icon" href="/favicon.png" type="image/png">
+<meta name="theme-color" content="#faf9f6">${icons}
 </head><body class="segment-page">
 ${header}
 <main class="wrap legal-page" id="conteudo">
@@ -94,7 +107,7 @@ ${header}
 <div class="legal-actions"><a class="button-primary" href="/">Voltar ao início${arrow}</a> <a class="button-secondary" href="/#portfolio">Ver projetos${arrow}</a></div>
 </section>
 </main>
-<footer class="segment-footer wrap">${brand}<span>Desenvolvimento web e marketing digital · Todo o Brasil</span><a href="/politica-de-privacidade/">Política de privacidade</a></footer>
+${siteFooter(privacyLink)}
 <div id="segment-controls"></div>
 <script type="module" src="/src/segment-page.jsx"></script></body></html>`
 writeFileSync('404.html',notFoundHtml)

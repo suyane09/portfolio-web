@@ -38,12 +38,14 @@ index.html                 home: SEO, JSON-LD e conteúdo inicial para buscadore
 scripts/generate-segments.mjs   gera as páginas de segmento e /politica-de-privacidade/
 vite.config.js             React, robots.txt e sitemap.xml (gerados no build)
 vercel.json                cabeçalhos de segurança e cache
-public/                    favicon, imagens de compartilhamento e fotos dos projetos
+public/                    favicon.ico, ícones PNG (16 a 512 px), apple-touch-icon, site.webmanifest,
+                           imagem de compartilhamento (og-orbit-portfolio.jpg, 1200x630) e fotos dos projetos
 src/
   config/                  site.js (contatos) e conversions.js (Google Analytics com consentimento)
   data/                    projetos, serviços, etapas e segmentos
   components/              seções da home, formulário de orçamento, janelas de projeto
   styles/                  global.css e segments.css
+  page-behavior.js         navbar que esconde ao rolar, scrollbar discreta e FAQ animado (home e páginas estáticas)
 ```
 
 ## Como o formulário funciona
