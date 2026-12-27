@@ -37,8 +37,8 @@ const orderedProjects = [...featuredProjects, ...projects.filter(project => !fea
 const portfolioFilters = ['Todos', 'Personal', 'Nutrição', 'Psicologia', 'Comércio']
 const marketingProjects = [
   { title: 'Alisson Souza', category: 'Fitness · Personal trainer', theme: 'marketing-fitness', description: 'Conteúdo educativo para fortalecer o posicionamento profissional e apresentar a metodologia de treino com clareza.', deliverables: ['Planejamento editorial','Stories e capas de Reels','Edição de vídeos'], instagram: 'https://www.instagram.com/alissondesoouza/', images: [
-    {src:'/marketing/alisson-story-novas-metas.webp', width:810, height:1440, alt:'Story de Alisson Souza: uma nova semana, novas metas'},
-    {src:'/marketing/alisson-capa-reel-descanso.webp', width:810, height:1440, alt:'Capa de Reel de Alisson Souza sobre descanso entre as séries'},
+    {src:'/marketing/alisson-quem-sou-eu.webp', width:1080, height:1350, alt:'Arte de apresentação de Alisson Souza: Quem sou eu?'},
+    {src:'/marketing/alisson-execucao-e-carga.webp', width:1080, height:1350, alt:'Arte educativa de Alisson Souza sobre execução e carga no treino'},
   ]},
   { title: 'Lumini Semijoias', category: 'Moda · Acessórios', theme: 'marketing-jewelry', description: 'Direção visual para valorizar as peças, apresentar coleções e criar campanhas sazonais com a identidade da marca.', deliverables: ['Conteúdo de produto','Artes para feed e stories','Campanhas sazonais'], instagram: 'https://www.instagram.com/luminii.semijoias/', images: [
     {src:'/marketing/lumini-riviera-natal.webp', width:960, height:1440, alt:'Riviera vermelha da Lumini Semijoias em composição natalina'},
